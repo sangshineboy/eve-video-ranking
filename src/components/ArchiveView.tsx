@@ -31,7 +31,7 @@ export function ArchiveView({ issues, currentIssueId, onSelectIssue }: ArchiveVi
           return (
             <article
               key={issue.id}
-              className={`hud-panel hud-card-hover p-5 flex flex-col justify-between ${
+              className={`hud-panel hud-card-hover min-w-0 p-5 flex flex-col justify-between ${
                 isCurrent ? 'border-sky-500 dark:border-sky-400' : ''
               }`}
             >
@@ -95,7 +95,7 @@ export function ArchiveView({ issues, currentIssueId, onSelectIssue }: ArchiveVi
         })}
 
         {/* Placeholder Card for Future Periodic Issue */}
-        <article className="hud-panel p-5 border-dashed flex flex-col justify-between bg-slate-50/70 dark:bg-slate-900/40">
+        <article className="hud-panel min-w-0 p-5 border-dashed flex flex-col justify-between bg-slate-50/70 dark:bg-slate-900/40">
           <div>
             <span className="font-mono-num text-[11px] px-2 py-0.5 border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400">
               NEXT SCHEDULED ISSUE

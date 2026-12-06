@@ -59,7 +59,7 @@ export function TopThreePodium({ works }: TopThreePodiumProps) {
               className={`hud-panel hud-card-hover block overflow-hidden border ${style.ring}`}
             >
               <div className="relative">
-                <VideoThumbnail work={work} compact />
+                <VideoThumbnail work={work} compact hideTopMeta />
                 <div
                   className={`font-mono-num absolute top-2.5 left-2.5 z-20 px-2.5 py-1 text-xs font-extrabold border shadow ${style.badge}`}
                 >

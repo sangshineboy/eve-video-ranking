@@ -143,12 +143,12 @@ export function HeroStage({
 
       {/* Bottom Ticker Bar */}
       <div className="px-4 sm:px-6 py-2.5 border-t border-slate-200 dark:border-sky-400/20 bg-slate-50/90 dark:bg-slate-950/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-        <span className="truncate font-medium text-slate-800 dark:text-slate-200">
+        <span className="min-w-0 max-w-full truncate font-medium text-slate-800 dark:text-slate-200">
           ▸ {issue.title}
         </span>
-        <span className="font-mono-num flex items-center gap-2 shrink-0">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
-          <span>收录区间：{issue.period.label}</span>
+        <span className="font-mono-num flex items-center gap-2 shrink-0 max-w-full">
+          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          <span className="truncate">收录区间：{issue.period.label}</span>
         </span>
       </div>
     </section>

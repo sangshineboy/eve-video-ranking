@@ -134,13 +134,13 @@ export function RankingView({
             <div className="hud-panel p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 {/* Platform Filter */}
-                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap items-center gap-1 w-full sm:w-auto bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
                   {(['全部', '端游', '手游'] as PlatformFilter[]).map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setPlatform(p)}
-                      className={`px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`flex-1 sm:flex-none whitespace-nowrap px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                         platform === p
                           ? 'bg-sky-600 text-white'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -156,7 +156,7 @@ export function RankingView({
                 </div>
 
                 {/* Search Input */}
-                <label className="relative flex-1 min-w-[200px] max-w-sm">
+                <label className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     ref={searchInputRef}
@@ -202,7 +202,7 @@ export function RankingView({
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 ml-auto">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
                   <label className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                     <ArrowUpDown className="w-3.5 h-3.5 text-sky-500" />
                     <select

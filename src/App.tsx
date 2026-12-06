@@ -216,7 +216,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 text-xs font-semibold bg-slate-900 dark:bg-sky-950 text-white border border-sky-400/60 shadow-xl"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] text-center px-4 py-2.5 text-xs font-semibold bg-slate-900 dark:bg-sky-950 text-white border border-sky-400/60 shadow-xl"
         >
           {notice}
         </div>

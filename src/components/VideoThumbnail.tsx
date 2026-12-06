@@ -6,6 +6,7 @@ import { formatDuration, hashString, sectorCodeFromBvid } from '../utils/format'
 interface VideoThumbnailProps {
   work: RankedWork
   compact?: boolean
+  hideTopMeta?: boolean
 }
 
 const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badge: string }> = {
@@ -17,7 +18,7 @@ const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badg
   视觉摄影: { primary: '#22d3ee', secondary: '#fde047', badge: 'DEEP SPACE' },
 }
 
-export function VideoThumbnail({ work, compact = false }: VideoThumbnailProps) {
+export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: VideoThumbnailProps) {
   const [imgFailed, setImgFailed] = useState(false)
   const imageSrc = !imgFailed ? work.cover_local || work.pic : ''
   const palette = CATEGORY_ACCENT[work.category] || CATEGORY_ACCENT['科普攻略']
@@ -126,19 +127,23 @@ export function VideoThumbnail({ work, compact = false }: VideoThumbnailProps) {
 
       {/* Overlay Tactical Metadata */}
       <div className="relative z-10 h-full w-full p-2.5 flex flex-col justify-between">
-        <div className="flex items-center justify-between gap-1 text-[10px] font-mono-num">
-          <span
-            className="px-1.5 py-0.5 font-semibold tracking-wider border"
-            style={{
-              color: palette.primary,
-              borderColor: `${palette.primary}55`,
-              backgroundColor: 'rgba(7, 14, 29, 0.82)',
-            }}
-          >
-            {palette.badge}
-          </span>
-          <span className="text-slate-400 tracking-wider">{sector}</span>
-        </div>
+        {hideTopMeta ? (
+          <div className="h-5" aria-hidden="true" />
+        ) : (
+          <div className="flex items-center justify-between gap-1 text-[10px] font-mono-num">
+            <span
+              className="px-1.5 py-0.5 font-semibold tracking-wider border"
+              style={{
+                color: palette.primary,
+                borderColor: `${palette.primary}55`,
+                backgroundColor: 'rgba(7, 14, 29, 0.82)',
+              }}
+            >
+              {palette.badge}
+            </span>
+            <span className="text-slate-400 tracking-wider">{sector}</span>
+          </div>
+        )}
 
         <div className="my-auto pr-4">
           <p

@@ -153,22 +153,22 @@ export function RulesView({ rule, onBackToRanking }: RulesViewProps) {
             </section>
 
             <section className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Terminal className="w-4 h-4 text-sky-500" />
+                  <Terminal className="w-4 h-4 text-sky-500 shrink-0" />
                   <span>B 站浏览器控制台快照导出脚本（免 412 风控）</span>
                 </h2>
                 <button
                   type="button"
                   onClick={copySnippet}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-xs border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 cursor-pointer"
                 >
                   {copiedSnippet ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedSnippet ? '已复制脚本' : '复制脚本'}</span>
                 </button>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                在已登录状态的 B 站网页按 F12 打开 Console 运行，间隔 2.5 秒安全拉取最新数据并下载 JSON 快照（含真实封面 <code className="font-mono-num">pic</code>），保存至 <code className="font-mono-num">data/snapshots/</code> 后运行 <code className="font-mono-num">pnpm run data:build</code> 即可更新全站。
+                在已登录状态的 B 站网页按 F12 打开 Console 运行，间隔 2.5 秒安全拉取最新数据并下载 JSON 快照（含真实封面 <code className="font-mono-num">pic</code>），保存至 <code className="font-mono-num">data/snapshots/</code> 后运行 <code className="font-mono-num">pnpm run data:build</code> 即可更新全站。提示：该脚本复用浏览器登录态，请仅低频个人使用，勿随意调小请求间隔，以免触发 B 站临时风控（-352 / -412）。
               </p>
               <pre className="p-3 bg-slate-950 text-slate-300 font-mono-num text-[11px] overflow-x-auto max-h-52 border border-slate-800">
                 {BROWSER_EXPORT_SNIPPET}
@@ -247,7 +247,7 @@ export function RulesView({ rule, onBackToRanking }: RulesViewProps) {
             </div>
 
             {/* Coefficients Matrix */}
-            <div className="grid grid-cols-5 gap-1.5 text-center font-mono-num">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center font-mono-num">
               {[
                 ['P', calcResult.breakdown.P.toFixed(3)],
                 ['A', calcResult.breakdown.A.toFixed(3)],

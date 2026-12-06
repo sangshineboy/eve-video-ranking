@@ -156,7 +156,7 @@ export function buildWeeklyProductionEpisode(issue, siteConfig, limit = 25) {
     branding: {
       producer: siteConfig.producer,
       website_name: siteConfig.main_name || siteConfig.site_name,
-      website_url: siteConfig.site_url || siteConfig.main_url || 'https://sangshineboy.github.io/EVE-meme-guide/',
+      website_url: siteConfig.site_url || siteConfig.main_url || '',
       update_schedule: siteConfig.schedule,
     },
   }

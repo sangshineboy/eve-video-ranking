@@ -110,7 +110,7 @@ export function ShareModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="分享图导出预览"
@@ -121,8 +121,8 @@ export function ShareModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-sky-400/25 bg-slate-100 dark:bg-sky-950/50 flex items-center justify-between gap-3">
-          <strong className="text-sm font-bold text-slate-900 dark:text-white">
+        <div className="shrink-0 px-4 py-3 border-b border-slate-200 dark:border-sky-400/25 bg-slate-100 dark:bg-sky-950/50 flex items-center justify-between gap-3">
+          <strong className="text-sm font-bold text-slate-900 dark:text-white min-w-0 truncate">
             {mode === 'work' && work
               ? `单条作品分享卡 · NO.${String(work.rank).padStart(2, '0')} ${work.bvid}`
               : `整期榜单长图导出 · ISSUE #${issue.number}`}
@@ -131,14 +131,14 @@ export function ShareModal({
             type="button"
             onClick={onClose}
             aria-label="关闭弹窗"
-            className="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            className="shrink-0 p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Options Bar */}
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 flex flex-wrap items-center gap-3 text-xs">
+        <div className="shrink-0 max-h-[30vh] overflow-y-auto px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
           <div className="flex items-center gap-1 border border-slate-300 dark:border-slate-700 p-0.5">
             {(['dark', 'light'] as ThemeMode[]).map((t) => (
               <button
@@ -198,7 +198,7 @@ export function ShareModal({
         </div>
 
         {/* Preview Stage */}
-        <div className="flex-1 overflow-y-auto p-5 bg-slate-200/70 dark:bg-[#04070e] flex items-start justify-center min-h-[340px]">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-5 bg-slate-200/70 dark:bg-[#04070e] flex items-start justify-center min-h-[180px] sm:min-h-[340px]">
           {rendering ? (
             <div className="my-auto flex flex-col items-center gap-2 text-slate-500 dark:text-sky-300 text-xs">
               <Loader2 className="w-6 h-6 animate-spin" />
@@ -214,11 +214,11 @@ export function ShareModal({
         </div>
 
         {/* Action Footer */}
-        <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
+        <div className="shrink-0 px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
           <span className="text-[11px] text-slate-500 dark:text-slate-400">
             保留名次、综合得分、作者与原作信息 · 纯前端高清导出，不上传任何数据
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               type="button"
               disabled={!previewUrl || rendering}

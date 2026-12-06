@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-10T19:01:52.132+08:00",
+  "built_at": "2026-12-10T19:01:52.818+08:00",
   "site": {
     "site_name": "新伊甸视频榜",
     "site_en": "NEW EDEN VIDEO RANKING",
@@ -12,8 +12,8 @@
     "schedule": "全历史总榜不定期刷新 · 常规周期榜筹备中",
     "site_url": "",
     "main_name": "EVE 梗指南",
-    "main_url": "https://sangshineboy.github.io/EVE-meme-guide/",
-    "bilibili_url": "https://space.bilibili.com/",
+    "main_url": "",
+    "bilibili_url": "",
     "host": {
       "id": "manuel-holo",
       "name": "曼努尔（全息舰长）",

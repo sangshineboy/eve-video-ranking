@@ -52,22 +52,22 @@ export function Header({
           <button
             type="button"
             onClick={() => onTabChange('ranking')}
-            className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none"
+            className="min-w-0 flex items-center gap-2.5 sm:gap-3 text-left group cursor-pointer focus:outline-none"
           >
-            <div className="relative w-10 h-10 flex items-center justify-center bg-slate-900 dark:bg-sky-950/80 border border-sky-500/60 text-sky-400 shadow-sm group-hover:border-amber-400 transition-colors">
+            <div className="shrink-0 relative w-10 h-10 flex items-center justify-center bg-slate-900 dark:bg-sky-950/80 border border-sky-500/60 text-sky-400 shadow-sm group-hover:border-amber-400 transition-colors">
               <span className="font-mono-num text-xs font-extrabold tracking-tighter">EVE</span>
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-400" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
                   {site.site_name}
                 </span>
-                <span className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono-num font-semibold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/30">
+                <span className="hidden md:inline-block shrink-0 px-1.5 py-0.5 text-[10px] font-mono-num font-semibold bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/30">
                   {site.producer}
                 </span>
               </div>
-              <p className="font-mono-num text-[10px] tracking-[0.2em] text-slate-500 dark:text-slate-400 uppercase">
+              <p className="font-mono-num text-[10px] tracking-[0.12em] sm:tracking-[0.2em] text-slate-500 dark:text-slate-400 uppercase truncate">
                 {site.site_en}
               </p>
             </div>
@@ -105,7 +105,7 @@ export function Header({
           </nav>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-2">
+          <div className="shrink-0 flex items-center gap-2">
             {/* EVE UTC Clock */}
             <div
               className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono-num bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/70 text-slate-600 dark:text-sky-300/90"
@@ -144,7 +144,10 @@ export function Header({
         </div>
 
         {/* Mobile Nav Bar */}
-        <nav className="flex md:hidden items-center gap-1 pb-2.5 overflow-x-auto" aria-label="移动端导航">
+        <nav
+          className="grid grid-cols-4 md:hidden gap-1 pb-2.5"
+          aria-label="移动端导航"
+        >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon
             const active = activeTab === item.id
@@ -153,14 +156,14 @@ export function Header({
                 key={item.id}
                 type="button"
                 onClick={() => onTabChange(item.id)}
-                className={`shrink-0 px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                className={`min-w-0 px-1 py-1.5 text-[11px] font-medium flex items-center justify-center gap-1 border transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300'
                     : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{item.label}</span>
+                <Icon className="w-3 h-3 shrink-0" />
+                <span className="truncate">{item.label}</span>
               </button>
             )
           })}

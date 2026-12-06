@@ -252,22 +252,22 @@ export function StudioView({
       {tab === 'wechat' && (
         <div className="space-y-6">
           <div className="hud-panel p-4 sm:p-5 flex flex-wrap items-end gap-4">
-            <label className="block">
+            <label className="block flex-1 sm:flex-none min-w-[120px]">
               <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">刊名第一行</span>
               <input
                 type="text"
                 value={titleTop}
                 onChange={(e) => setTitleTop(e.target.value)}
-                className="w-36 px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                className="w-full sm:w-36 px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
               />
             </label>
-            <label className="block">
+            <label className="block flex-1 sm:flex-none min-w-[120px]">
               <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">刊名第二行</span>
               <input
                 type="text"
                 value={titleBottom}
                 onChange={(e) => setTitleBottom(e.target.value)}
-                className="w-36 px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                className="w-full sm:w-36 px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
               />
             </label>
             <label className="block flex-1 min-w-[200px]">
@@ -299,7 +299,7 @@ export function StudioView({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* 2.35:1 Landscape Preview */}
               <div className="lg:col-span-8 hud-panel overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100 dark:bg-sky-950/40 flex items-center justify-between text-xs font-mono-num">
+                <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100 dark:bg-sky-950/40 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num">
                   <span className="font-semibold text-slate-800 dark:text-sky-300">
                     2.35:1 整图母版（2538 × 1080 JPEG · 唯一上传文件）
                   </span>
@@ -309,24 +309,32 @@ export function StudioView({
                       triggerDownload(wechatBundle.masterDataUrl, `cover-wechat-master-${issue.id}.jpg`)
                       onNotify('已下载公众号唯一上传母版 cover-wechat-master.jpg (2538×1080)')
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>下载母版 JPG</span>
                   </button>
                 </div>
                 <div className="p-4 bg-slate-950/90">
+                  {showGuides && (
+                    <div className="relative h-5 mb-1 select-none" aria-hidden="true">
+                      <div
+                        className="absolute inset-y-0 border-x border-t border-amber-400/80 bg-amber-400/15 flex items-center justify-center"
+                        style={{ left: `${(729 / 2538) * 100}%`, width: `${(1080 / 2538) * 100}%` }}
+                      >
+                        <span className="font-mono-num text-[9px] sm:text-[10px] font-bold text-amber-300 whitespace-nowrap">
+                          1:1 安全区<span className="hidden sm:inline"> (1080×1080)</span>
+                        </span>
+                      </div>
+                    </div>
+                  )}
                   <div className="relative overflow-hidden border border-sky-500/30">
                     <img src={wechatBundle.landscapeDataUrl} alt="2.35:1 公众号横版预览" className="w-full h-auto block" />
                     {showGuides && (
                       <div
-                        className="absolute inset-y-0 border-x-2 border-dashed border-amber-400 pointer-events-none flex items-start justify-center"
+                        className="absolute inset-y-0 border-x-2 border-dashed border-amber-400/90 pointer-events-none"
                         style={{ left: `${(729 / 2538) * 100}%`, width: `${(1080 / 2538) * 100}%` }}
-                      >
-                        <span className="mt-1 px-2 py-0.5 bg-amber-400/90 text-slate-950 font-mono-num text-[10px] font-bold">
-                          1:1 SAFE ZONE (1080×1080)
-                        </span>
-                      </div>
+                      />
                     )}
                   </div>
                   <p className="mt-2.5 text-[11px] text-slate-400">
@@ -337,7 +345,7 @@ export function StudioView({
 
               {/* 1:1 Square Direct Crop Preview */}
               <div className="lg:col-span-4 hud-panel overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100 dark:bg-sky-950/40 flex items-center justify-between text-xs font-mono-num">
+                <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100 dark:bg-sky-950/40 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num">
                   <span className="font-semibold text-slate-800 dark:text-sky-300">1:1 居中像素裁切预览</span>
                   <button
                     type="button"
@@ -345,7 +353,7 @@ export function StudioView({
                       triggerDownload(wechatBundle.squareDataUrl, `cover-wechat-preview-1x1-${issue.id}.png`)
                       onNotify('已下载 1:1 裁切预览 PNG')
                     }}
-                    className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>预览图</span>
@@ -426,7 +434,7 @@ export function StudioView({
                 triggerDownload(longDataUrl, name)
                 onNotify(`已保存长图 ${name}`)
               }}
-              className="ml-auto inline-flex items-center gap-1.5 px-4 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold disabled:opacity-50 cursor-pointer"
+              className="sm:ml-auto w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold disabled:opacity-50 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>下载高清长图 PNG</span>
@@ -454,12 +462,12 @@ export function StudioView({
       {tab === 'work' && (
         <div className="space-y-5">
           <div className="hud-panel p-4 flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-2 flex-1 min-w-[240px]">
+            <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 flex-1 min-w-0 w-full sm:min-w-[240px]">
               <span className="shrink-0 text-slate-500 dark:text-slate-400">选择作品：</span>
               <select
                 value={selectedBvid}
                 onChange={(e) => setSelectedBvid(e.target.value)}
-                className="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-slate-900 dark:text-white"
+                className="w-full min-w-0 flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-slate-900 dark:text-white"
               >
                 {issue.works.map((w) => (
                   <option key={w.bvid} value={w.bvid}>
@@ -486,7 +494,7 @@ export function StudioView({
                 triggerDownload(workDataUrl, name)
                 onNotify(`已保存作品卡 ${name}`)
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold disabled:opacity-50 cursor-pointer"
+              className="sm:ml-auto w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold disabled:opacity-50 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>下载作品卡 PNG</span>

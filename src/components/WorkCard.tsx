@@ -198,7 +198,7 @@ export function WorkCard({
           </p>
 
           {/* 4 Key Metrics Grid */}
-          <dl className="mt-3.5 pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 grid grid-cols-4 gap-2">
+          <dl className="mt-3.5 pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
               <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
                 <Eye className="w-3 h-3 text-sky-500" />
@@ -275,7 +275,7 @@ export function WorkCard({
                 </div>
 
                 {/* Five Coefficients */}
-                <div className="grid grid-cols-5 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                   {[
                     ['P (分P)', work.breakdown.P.toFixed(3)],
                     ['A (播放)', work.breakdown.A.toFixed(4)],
@@ -295,7 +295,7 @@ export function WorkCard({
 
                 {/* Contribution Bar */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                     <span>乘以 D ({work.breakdown.D}) 前四项加权占比</span>
                     <span className="font-mono-num">
                       取整前：{work.breakdown.rawScore.toLocaleString('zh-CN')} → {formatNumber(work.score)}
