@@ -1,0 +1,40 @@
+{
+  "excluded_bvids": [],
+  "works": {
+    "DEMO-1": {
+      "platform": "端游",
+      "category": "会战史话",
+      "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+      "force_include": true,
+      "hide_cover": true
+    },
+    "DEMO-2": {
+      "platform": "手游",
+      "category": "科普攻略",
+      "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+      "force_include": true,
+      "hide_cover": true
+    },
+    "DEMO-3": {
+      "platform": "端游",
+      "category": "视觉摄影",
+      "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+      "force_include": true,
+      "hide_cover": true
+    },
+    "DEMO-4": {
+      "platform": "端游",
+      "category": "高燃语音",
+      "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+      "force_include": true,
+      "hide_cover": true
+    },
+    "DEMO-5": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+      "force_include": true,
+      "hide_cover": true
+    }
+  }
+}

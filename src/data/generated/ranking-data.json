@@ -1,0 +1,316 @@
+{
+  "schema": "eve-video-ranking/site-data-v1",
+  "built_at": "2026-12-10T19:01:52.132+08:00",
+  "site": {
+    "site_name": "新伊甸视频榜",
+    "site_en": "NEW EDEN VIDEO RANKING",
+    "tagline": "星海留影，传奇上榜。",
+    "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》高热视频，公开计分明细、透明排榜归档。",
+    "producer": "EVE 曼努尔",
+    "producer_bio": "十年新伊甸老舰长（桑星程 / 曼努尔），纯用爱发电维护 EVE 梗指南与新伊甸视频档案。",
+    "qq_group": "684345223",
+    "schedule": "全历史总榜不定期刷新 · 常规周期榜筹备中",
+    "site_url": "",
+    "main_name": "EVE 梗指南",
+    "main_url": "https://sangshineboy.github.io/EVE-meme-guide/",
+    "bilibili_url": "https://space.bilibili.com/",
+    "host": {
+      "id": "manuel-holo",
+      "name": "曼努尔（全息舰长）",
+      "badge": "HOST // MANUEL",
+      "image": "./assets/host/default.svg",
+      "note": "当前为 EVE 矢量全息舰长占位形象，可将透明 PNG 立绘放入 public/assets/host/ 并在此处替换路径。"
+    },
+    "qr": {
+      "enabled": false,
+      "source": "website",
+      "custom_url": ""
+    }
+  },
+  "rule": {
+    "id": "aigirl-weekly-score-v1",
+    "name": "周刊哔哩哔哩排行榜 #852 综合公式",
+    "formula": "S = (V × P × A + R × B × 50 + K × C × 20 + F × C) × D",
+    "coefficients": {
+      "P": "round(4 / (N + 3), 3)  // 分 P 修正，三位小数",
+      "A": "min(1, (1,000,000 + V) / (2 × V))  // 高播放衰减，上限 1，不提前舍入",
+      "B": "round(min(1, (20 × F + 10 × K) / (V + 10 × K + 50 × R)), 2)  // 评论权重修正",
+      "C": "round(min(1, (50 × R + M) / (2 × V + 10 × F + 20 × K)), 2)  // 投币/收藏修正",
+      "D": "round(log10(R + M + 10) / log10(V + F + K + 10), 3)  // 互动密度修正"
+    },
+    "rounding": "采用十进制 ROUND_HALF_UP 四舍五入：P、D 保留 3 位小数，B、C 保留 2 位小数，A 保留原精度不提前舍入，最终综合得分 S 四舍五入取整数。",
+    "tie_break": "按最终整数得分降序排列；得分完全相同时，按区分大小写的 BV 号字典升序排列，不使用未公布的二次加权。",
+    "zero_handling": "V = 0 时 A 取 1；B 或 C 的分母为 0 时该修正取 0；五项计分指标全为 0 时总分为 0。缺项、分 P 数 < 1 或计分指标为负时禁止直接排名。",
+    "delta_policy": "常规周榜/月榜先计算播放、评论、弹幕、收藏、投币五项指标的周期净增量，再代入同一公式；禁止用两次累计综合得分直接相减。周期内新投稿期初基线为 0；旧稿缺失期初快照或出现负增量时进入异常复核，不自动补 0。",
+    "sources": [
+      "https://www.bilibili.com/video/BV1bQnL6LEpz/?t=36",
+      "https://github.com/lmy414/weekly-production/blob/main/RANKING.md"
+    ]
+  },
+  "issues": [
+    {
+      "id": "eve-alltime-001",
+      "number": "001",
+      "title": "新伊甸全历史热门视频榜（端游＋手游）",
+      "label": "创刊全历史特辑",
+      "metric_basis": "cumulative",
+      "basis_label": "全历史累计榜",
+      "period": {
+        "begin": "2006-06-01T00:00:00+08:00",
+        "end": "2026-11-25T21:31:46+08:00",
+        "label": "2006.06 — 2026.11（全历史累计）",
+        "timezone": "Asia/Shanghai"
+      },
+      "published_at": "2026-11-25T22:00:00+08:00",
+      "date": "2026.11.25",
+      "observed_at": "2026-11-25T21:31:46+08:00",
+      "deck": "使用示例数据回顾 EVE 视频榜的开发过程。",
+      "intro": "本版本使用虚构作品与示例指标演示筛选、计分和图表。",
+      "stats": {
+        "total_works": 5,
+        "pc_works": 4,
+        "mobile_works": 1,
+        "pending_works": 0,
+        "authors": 4,
+        "total_views": 1130000,
+        "excluded_noise": 0,
+        "skipped_invalid": 0
+      },
+      "top_authors": [
+        {
+          "name": "示例创作者 1",
+          "count": 2
+        },
+        {
+          "name": "示例创作者 2",
+          "count": 1
+        },
+        {
+          "name": "示例创作者 3",
+          "count": 1
+        },
+        {
+          "name": "示例创作者 4",
+          "count": 1
+        }
+      ],
+      "works": [
+        {
+          "rank": 1,
+          "score": 132471,
+          "bvid": "DEMO-4",
+          "aid": 0,
+          "title": "EVE 示例：舰队集结与语音演练",
+          "short_title": "EVE 示例：舰队集结与语音演练",
+          "author": "示例创作者 4",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+          "tags": [],
+          "meme_ref": null,
+          "source_url": "#",
+          "published_at": "2024-06-01T12:00:00+08:00",
+          "published_date": "2024-06-01",
+          "observed_at": "2026-11-25T21:31:46+08:00",
+          "duration": 225,
+          "part_count": 1,
+          "pic": "",
+          "cover_local": "",
+          "metrics": {
+            "view": 305000,
+            "reply": 58,
+            "danmaku": 172,
+            "favorite": 1100,
+            "coin": 193,
+            "like": 943,
+            "share": 80
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0,
+            "D": 0.434,
+            "viewTerm": 305000,
+            "replyTerm": 232,
+            "coinTerm": 0,
+            "favoriteTerm": 0,
+            "rawScore": 132470.69
+          }
+        },
+        {
+          "rank": 2,
+          "score": 129596,
+          "bvid": "DEMO-1",
+          "aid": 0,
+          "title": "EVE 示例：一场虚构的欧服会战",
+          "short_title": "EVE 示例：一场虚构的欧服会战",
+          "author": "示例创作者 1",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+          "tags": [],
+          "meme_ref": null,
+          "source_url": "#",
+          "published_at": "2017-06-01T12:00:00+08:00",
+          "published_date": "2017-06-01",
+          "observed_at": "2026-11-25T21:31:46+08:00",
+          "duration": 165,
+          "part_count": 1,
+          "pic": "",
+          "cover_local": "",
+          "metrics": {
+            "view": 323000,
+            "reply": 52,
+            "danmaku": 100,
+            "favorite": 1100,
+            "coin": 100,
+            "like": 700,
+            "share": 50
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0,
+            "D": 0.401,
+            "viewTerm": 323000,
+            "replyTerm": 182,
+            "coinTerm": 0,
+            "favoriteTerm": 0,
+            "rawScore": 129595.98
+          }
+        },
+        {
+          "rank": 3,
+          "score": 94296,
+          "bvid": "DEMO-2",
+          "aid": 0,
+          "title": "EVE 示例：手游新手采矿练习",
+          "short_title": "EVE 示例：手游新手采矿练习",
+          "author": "示例创作者 2",
+          "platform": "手游",
+          "category": "科普攻略",
+          "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+          "tags": [],
+          "meme_ref": null,
+          "source_url": "#",
+          "published_at": "2021-06-01T12:00:00+08:00",
+          "published_date": "2021-06-01",
+          "observed_at": "2026-11-25T21:31:46+08:00",
+          "duration": 185,
+          "part_count": 1,
+          "pic": "",
+          "cover_local": "",
+          "metrics": {
+            "view": 226000,
+            "reply": 37,
+            "danmaku": 124,
+            "favorite": 730,
+            "coin": 131,
+            "like": 781,
+            "share": 60
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0,
+            "D": 0.417,
+            "viewTerm": 226000,
+            "replyTerm": 129.5,
+            "coinTerm": 0,
+            "favoriteTerm": 0,
+            "rawScore": 94296
+          }
+        },
+        {
+          "rank": 4,
+          "score": 68868,
+          "bvid": "DEMO-3",
+          "aid": 0,
+          "title": "EVE 示例：虚构星系的航行镜头",
+          "short_title": "EVE 示例：虚构星系的航行镜头",
+          "author": "示例创作者 3",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+          "tags": [],
+          "meme_ref": null,
+          "source_url": "#",
+          "published_at": "2022-06-01T12:00:00+08:00",
+          "published_date": "2022-06-01",
+          "observed_at": "2026-11-25T21:31:46+08:00",
+          "duration": 205,
+          "part_count": 1,
+          "pic": "",
+          "cover_local": "",
+          "metrics": {
+            "view": 157000,
+            "reply": 32,
+            "danmaku": 148,
+            "favorite": 850,
+            "coin": 162,
+            "like": 862,
+            "share": 70
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.01,
+            "D": 0.438,
+            "viewTerm": 157000,
+            "replyTerm": 192,
+            "coinTerm": 32.4,
+            "favoriteTerm": 8.5,
+            "rawScore": 68868.01
+          }
+        },
+        {
+          "rank": 5,
+          "score": 57181,
+          "bvid": "DEMO-5",
+          "aid": 0,
+          "title": "EVE 示例：矿船队的一次整活",
+          "short_title": "EVE 示例：矿船队的一次整活",
+          "author": "示例创作者 1",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "这一条是为开发历史整理的虚构示例，演示视频榜怎样组合题材、平台与公开的计分字段。也可以在页面中对照排序和筛选，查看相同数据在不同布局下的呈现方式。",
+          "tags": [],
+          "meme_ref": null,
+          "source_url": "#",
+          "published_at": "2024-06-01T12:00:00+08:00",
+          "published_date": "2024-06-01",
+          "observed_at": "2026-11-25T21:31:46+08:00",
+          "duration": 245,
+          "part_count": 1,
+          "pic": "",
+          "cover_local": "",
+          "metrics": {
+            "view": 119000,
+            "reply": 65,
+            "danmaku": 196,
+            "favorite": 540,
+            "coin": 224,
+            "like": 1024,
+            "share": 90
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.1,
+            "C": 0.01,
+            "D": 0.479,
+            "viewTerm": 119000,
+            "replyTerm": 325,
+            "coinTerm": 44.8,
+            "favoriteTerm": 5.4,
+            "rawScore": 57180.72
+          }
+        }
+      ]
+    }
+  ]
+}

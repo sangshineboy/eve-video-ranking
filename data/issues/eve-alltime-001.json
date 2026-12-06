@@ -1,0 +1,16 @@
+{
+  "id": "eve-alltime-001",
+  "number": "001",
+  "title": "新伊甸全历史热门视频榜（端游＋手游）",
+  "label": "创刊全历史特辑",
+  "metric_basis": "cumulative",
+  "snapshot": "data/examples/alltime.json",
+  "period": {
+    "begin": "2006-06-01T00:00:00+08:00",
+    "end": "2026-11-25T21:31:46+08:00",
+    "label": "2006.06 — 2026.11（全历史累计）"
+  },
+  "published_at": "2026-11-25T22:00:00+08:00",
+  "deck": "使用示例数据回顾 EVE 视频榜的开发过程。",
+  "intro": "本版本使用虚构作品与示例指标演示筛选、计分和图表。"
+}

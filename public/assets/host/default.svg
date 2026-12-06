@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" fill="none">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#070b14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hullMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Holographic Backlight & Tactical Orbit Rings -->
+  <circle cx="280" cy="276" r="245" fill="url(#coreGlow)"/>
+  <circle cx="280" cy="276" r="218" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="10 8"/>
+  <circle cx="280" cy="276" r="186" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="28 12 4 12"/>
+  <circle cx="280" cy="276" r="152" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Stargate Cardinal Ticks -->
+  <g stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round">
+    <line x1="280" y1="36" x2="280" y2="62"/>
+    <line x1="280" y1="490" x2="280" y2="516"/>
+    <line x1="40" y1="276" x2="66" y2="276"/>
+    <line x1="494" y1="276" x2="520" y2="276"/>
+  </g>
+
+  <!-- Background Orbital Fleet Silhouettes -->
+  <g opacity="0.72">
+    <!-- Upper-left Battleship silhouette -->
+    <path d="M98 158 L148 144 L172 150 L154 162 L114 166 Z" fill="#38bdf8" fill-opacity="0.45" stroke="#7dd3fc" stroke-width="1.2"/>
+    <line x1="72" y1="164" x2="102" y2="159" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6"/>
+    <!-- Upper-right Titan-like silhouette -->
+    <path d="M402 126 L468 112 L492 122 L478 136 L422 140 L396 134 Z" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.2"/>
+    <circle cx="482" cy="124" r="3" fill="#fde68a"/>
+  </g>
+
+  <!-- Commander Shoulders & Naval Jacket (Capsuleer Suit) -->
+  <path d="M126 598 C134 490 166 432 222 410 L280 434 L338 410 C394 432 426 490 434 598 Z" fill="url(#suitGrad)" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2"/>
+  <!-- Shoulder Epaulettes -->
+  <path d="M150 456 L216 416 L226 436 L160 478 Z" fill="#0f172a" stroke="url(#goldTrim)" stroke-width="2"/>
+  <path d="M410 456 L344 416 L334 436 L400 478 Z" fill="#0f172a" stroke="url(#goldTrim)" stroke-width="2"/>
+  <!-- Gold Rank Bars -->
+  <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+    <line x1="170" y1="454" x2="180" y2="466"/>
+    <line x1="184" y1="446" x2="194" y2="458"/>
+    <line x1="198" y1="438" x2="208" y2="450"/>
+    <line x1="390" y1="454" x2="380" y2="466"/>
+    <line x1="376" y1="446" x2="366" y2="458"/>
+    <line x1="362" y1="438" x2="352" y2="450"/>
+  </g>
+
+  <!-- High Tactical Collar & Chest Telemetry Core -->
+  <path d="M222 410 L246 376 L280 404 L314 376 L338 410 L280 464 Z" fill="#0b1220" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M242 486 L280 468 L318 486 L306 544 L280 558 L254 544 Z" fill="#070d19" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.8"/>
+  <polygon points="280,486 300,508 280,536 260,508" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.8"/>
+  <circle cx="280" cy="508" r="7" fill="#38bdf8"/>
+  <circle cx="280" cy="508" r="14" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Neck & Neural Plug Lines -->
+  <path d="M250 344 L250 392 L280 412 L310 392 L310 344 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <path d="M262 362 V388 M298 362 V388" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Capsuleer Head / Tactical Helmet Silhouette -->
+  <path d="M204 236 C204 166 238 134 280 134 C322 134 356 166 356 236 L348 312 C344 342 314 366 280 366 C246 366 216 342 212 312 Z" fill="url(#hullMetal)" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Inner Faceplate -->
+  <path d="M218 242 C218 188 244 162 280 162 C316 162 342 188 342 242 L335 304 C331 330 308 350 280 350 C252 350 229 330 225 304 Z" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Iconic Glowing Tactical Visor (Homage to EVE Capsuleer Eyewear) -->
+  <path d="M214 232 L262 224 L280 232 L298 224 L346 232 L338 264 L296 270 L280 258 L264 270 L222 264 Z" fill="url(#visorGrad)" stroke="#e0f2fe" stroke-width="2"/>
+  <!-- Visor HUD Reflection Lines -->
+  <path d="M228 242 H262 M298 242 H332" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="246" cy="249" r="3" fill="#ffffff"/>
+  <circle cx="314" cy="249" r="3" fill="#ffffff"/>
+
+  <!-- Comms Headset & Mic Boom -->
+  <rect x="192" y="222" width="16" height="58" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="352" y="222" width="16" height="58" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M358 274 C358 308 334 324 294 324" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="290" cy="324" r="4" fill="#38bdf8"/>
+
+  <!-- Floating HUD Callout Chips -->
+  <g font-family="Consolas, monospace" font-size="11" fill="#7dd3fc">
+    <rect x="46" y="344" width="112" height="36" rx="4" fill="#070b14" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="58" y="360" font-weight="bold">HOST // MANUEL</text>
+    <text x="58" y="373" fill="#fbbf24" font-size="9.5">NEW EDEN ARCHIVE</text>
+
+    <rect x="404" y="366" width="112" height="36" rx="4" fill="#070b14" fill-opacity="0.88" stroke="#f59e0b" stroke-opacity="0.65"/>
+    <text x="416" y="382" fill="#fde68a" font-weight="bold">SIGNAL // LIVE</text>
+    <text x="416" y="395" fill="#7dd3fc" font-size="9.5">SCORE v1 · #852</text>
+  </g>
+
+  <!-- Subtle Bottom Vignette Line -->
+  <path d="M112 598 H448" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2"/>
+</svg>

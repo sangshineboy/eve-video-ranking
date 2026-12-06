@@ -1,0 +1,26 @@
+{
+  "site_name": "新伊甸视频榜",
+  "site_en": "NEW EDEN VIDEO RANKING",
+  "tagline": "星海留影，传奇上榜。",
+  "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》高热视频，公开计分明细、透明排榜归档。",
+  "producer": "EVE 曼努尔",
+  "producer_bio": "十年新伊甸老舰长（桑星程 / 曼努尔），纯用爱发电维护 EVE 梗指南与新伊甸视频档案。",
+  "qq_group": "684345223",
+  "schedule": "全历史总榜不定期刷新 · 常规周期榜筹备中",
+  "site_url": "",
+  "main_name": "EVE 梗指南",
+  "main_url": "https://sangshineboy.github.io/EVE-meme-guide/",
+  "bilibili_url": "https://space.bilibili.com/",
+  "host": {
+    "id": "manuel-holo",
+    "name": "曼努尔（全息舰长）",
+    "badge": "HOST // MANUEL",
+    "image": "./assets/host/default.svg",
+    "note": "当前为 EVE 矢量全息舰长占位形象，可将透明 PNG 立绘放入 public/assets/host/ 并在此处替换路径。"
+  },
+  "qr": {
+    "enabled": false,
+    "source": "website",
+    "custom_url": ""
+  }
+}
