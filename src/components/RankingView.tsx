@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpDown, Filter, Link2, Search, X } from 'lucide-react'
-import type { RankedWork, RankingIssue } from '../types/ranking'
+import { ArrowRight, ArrowUpDown, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
+import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
@@ -8,35 +8,106 @@ import { RankingSidebar } from './RankingSidebar'
 type PlatformFilter = '全部' | '端游' | '手游'
 type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date'
 type LimitKey = 'all' | '25' | '10'
+type ViewMode = 'list' | 'grid' | 'grid3'
+
+const VIEW_MODE_STORAGE_KEY = 'eve-ranking-view-mode-v1'
+
+function getInitialViewMode(): ViewMode {
+  try {
+    const saved = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY)
+    if (saved === 'list' || saved === 'grid' || saved === 'grid3') return saved
+  } catch {
+    // ignore storage errors
+  }
+  return 'list'
+}
+
+const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
+const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date'])
+const VALID_LIMITS = new Set<LimitKey>(['all', '25', '10'])
+
+function readInitialFilters(validCategories: Set<string>) {
+  try {
+    const sp = new URLSearchParams(window.location.search)
+    const p = sp.get('platform') as PlatformFilter | null
+    const c = sp.get('cat')
+    const s = sp.get('sort') as SortKey | null
+    const l = sp.get('limit') as LimitKey | null
+    const q = sp.get('q') || ''
+    return {
+      platform: p && VALID_PLATFORMS.has(p) ? p : ('全部' as PlatformFilter),
+      category: c && validCategories.has(c) ? c : '全部',
+      sortBy: s && VALID_SORTS.has(s) ? s : ('score' as SortKey),
+      limit: l && VALID_LIMITS.has(l) ? l : ('all' as LimitKey),
+      query: q,
+    }
+  } catch {
+    return {
+      platform: '全部' as PlatformFilter,
+      category: '全部',
+      sortBy: 'score' as SortKey,
+      limit: 'all' as LimitKey,
+      query: '',
+    }
+  }
+}
 
 interface RankingViewProps {
   issue: RankingIssue
-  onOpenIssueShare: () => void
-  onOpenRules: () => void
-  onOpenLinks: () => void
-  onShareWork: (work: RankedWork) => void
-  onCopyPermalink: (bvid: string) => void
+  rulesHref: string
+  linksHref: string
 }
 
 export function RankingView({
   issue,
-  onOpenIssueShare,
-  onOpenRules,
-  onOpenLinks,
-  onShareWork,
-  onCopyPermalink,
+  rulesHref,
+  linksHref,
 }: RankingViewProps) {
-  const [platform, setPlatform] = useState<PlatformFilter>('全部')
-  const [category, setCategory] = useState<string>('全部')
-  const [sortBy, setSortBy] = useState<SortKey>('score')
-  const [limit, setLimit] = useState<LimitKey>('all')
-  const [query, setQuery] = useState('')
-  const searchInputRef = useRef<HTMLInputElement>(null)
-
   const categories = useMemo(
     () => ['全部', ...Array.from(new Set(issue.works.map((w) => w.category)))],
     [issue.works],
   )
+  const initialFilters = useMemo(
+    () => readInitialFilters(new Set(categories)),
+    [categories],
+  )
+
+  const [platform, setPlatform] = useState<PlatformFilter>(initialFilters.platform)
+  const [category, setCategory] = useState<string>(initialFilters.category)
+  const [sortBy, setSortBy] = useState<SortKey>(initialFilters.sortBy)
+  const [limit, setLimit] = useState<LimitKey>(initialFilters.limit)
+  const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
+  const [query, setQuery] = useState(initialFilters.query)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
+  // 用 replaceState 同步筛选条件到地址栏，不额外压入历史栈（不干扰浏览器返回），同时支持刷新与分享
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams()
+      if (platform !== '全部') sp.set('platform', platform)
+      if (category !== '全部') sp.set('cat', category)
+      if (sortBy !== 'score') sp.set('sort', sortBy)
+      if (limit !== 'all') sp.set('limit', limit)
+      if (query.trim()) sp.set('q', query.trim())
+      const qs = sp.toString()
+      const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+      const curUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`
+      if (nextUrl !== curUrl) {
+        window.history.replaceState(null, '', nextUrl)
+      }
+    } catch {
+      // ignore history errors
+    }
+  }, [platform, category, sortBy, limit, query])
+
+  const handleChangeViewMode = (mode: ViewMode) => {
+    setViewMode(mode)
+    try {
+      window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode)
+    } catch {
+      // ignore storage errors
+    }
+  }
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -87,12 +158,12 @@ export function RankingView({
   }
 
   return (
-    <div className="space-y-8">
-      <HeroStage issue={issue} onOpenIssueShare={onOpenIssueShare} />
+    <div className="space-y-5 sm:space-y-6">
+      <HeroStage issue={issue} />
 
       {/* Main Ranking + Sidebar */}
       <section id="ranking-main" className="scroll-mt-24">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div className="flex flex-wrap items-end justify-between gap-2.5 mb-3">
           <div>
             <p className="font-mono-num text-[11px] tracking-[0.2em] text-sky-600 dark:text-sky-400 uppercase">
               THE NEW EDEN LINEUP
@@ -104,19 +175,16 @@ export function RankingView({
               </span>
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onOpenRules}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+          <a
+            href={rulesHref}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
           >
             <span>综合得分怎么算？查看公式与试算器</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_292px] gap-6 items-start">
-          {/* Left Ranking List */}
-          <div className="min-w-0 space-y-4">
+        <div className="space-y-4">
             {/* Tactical Filter Toolbar */}
             <div className="hud-panel p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -199,9 +267,9 @@ export function RankingView({
                     >
                       <option value="score">综合得分（默认）</option>
                       <option value="view">按播放量</option>
+                      <option value="like">按点赞数</option>
                       <option value="coin">按投币数</option>
                       <option value="favorite">按收藏数</option>
-                      <option value="like">按点赞数</option>
                       <option value="published_date">按最新发布</option>
                     </select>
                   </label>
@@ -216,6 +284,57 @@ export function RankingView({
                     <option value="25">仅看 Top 25</option>
                     <option value="10">仅看 Top 10</option>
                   </select>
+
+                  <div
+                    className="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0"
+                    role="group"
+                    aria-label="排布模式"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleChangeViewMode('list')}
+                      aria-pressed={viewMode === 'list'}
+                      title="单排列表视图"
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        viewMode === 'list'
+                          ? 'bg-sky-600 text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <List className="w-3.5 h-3.5 shrink-0" />
+                      <span>单排</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleChangeViewMode('grid')}
+                      aria-pressed={viewMode === 'grid'}
+                      title="双排卡片视图"
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        viewMode === 'grid'
+                          ? 'bg-sky-600 text-white'
+                          : viewMode === 'grid3'
+                            ? 'bg-sky-600 text-white md:bg-transparent md:text-slate-600 md:dark:text-slate-300 md:hover:text-slate-900 md:dark:hover:text-white'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                      <span>双排</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleChangeViewMode('grid3')}
+                      aria-pressed={viewMode === 'grid3'}
+                      title="三排卡片视图（电脑端）"
+                      className={`hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        viewMode === 'grid3'
+                          ? 'bg-sky-600 text-white'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <Grid3x3 className="w-3.5 h-3.5 shrink-0" />
+                      <span>三排</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -245,15 +364,22 @@ export function RankingView({
 
             {/* Works List */}
             {filteredWorks.length > 0 ? (
-              <div className="space-y-4">
+              <div
+                className={
+                  viewMode === 'grid3'
+                    ? 'grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 items-start'
+                    : viewMode === 'grid'
+                      ? 'grid grid-cols-2 gap-2.5 sm:gap-4 items-start'
+                      : 'space-y-4'
+                }
+              >
                 {filteredWorks.map((work, index) => (
                   <WorkCard
                     key={work.bvid}
                     work={work}
                     displayRank={index + 1}
                     isFilteredRank={isFiltered}
-                    onShareWork={onShareWork}
-                    onCopyPermalink={onCopyPermalink}
+                    layout={viewMode}
                     onSelectAuthor={handleSelectAuthor}
                   />
                 ))}
@@ -268,16 +394,14 @@ export function RankingView({
                 </p>
               </div>
             )}
-          </div>
-
-          {/* Right Sidebar */}
-          <RankingSidebar
-            issue={issue}
-            onSelectAuthor={handleSelectAuthor}
-            onOpenLinks={onOpenLinks}
-          />
         </div>
       </section>
+
+      {/* Bottom Overview & Top Creators (2-Column) */}
+      <RankingSidebar
+        issue={issue}
+        onSelectAuthor={handleSelectAuthor}
+      />
 
       {/* Closing Banner */}
       <section className="hud-panel p-6 sm:p-8 text-center bg-gradient-to-r from-sky-500/8 via-transparent to-amber-500/8">
@@ -291,15 +415,14 @@ export function RankingView({
           榜单仅作为聚合发现与历史存档入口，所有作品版权与荣耀归属每一位记录新伊甸的创作者。
         </p>
         <div className="mt-5">
-          <button
-            type="button"
-            onClick={onOpenLinks}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors cursor-pointer"
+          <a
+            href={linksHref}
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors"
           >
             <Link2 className="w-4 h-4" />
             <span>浏览友情链接</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
       </section>
     </div>

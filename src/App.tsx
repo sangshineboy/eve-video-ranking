@@ -1,123 +1,104 @@
 import { useEffect, useState } from 'react'
 import rawDataset from './data/generated/ranking-data.json'
-import type { NavTab, RankedWork, RankingDataset, ThemeMode } from './types/ranking'
+import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { Header } from './components/Header'
 import { RankingView } from './components/RankingView'
 import { RulesView } from './components/RulesView'
 import { FriendLinksView } from './components/FriendLinksView'
-import { ShareModal } from './components/ShareModal'
+import {
+  applyThemeToDocument,
+  readSyncedTheme,
+  subscribeThemeSync,
+  writeSyncedTheme,
+} from './utils/theme'
 
 const dataset = rawDataset as RankingDataset
 
-const THEME_STORAGE_KEY = 'eve-ranking-theme-v2'
-
-function getInitialTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
-    if (saved === 'light' || saved === 'dark') return saved
-  } catch {
-    // ignore storage errors
-  }
-  return 'light'
+interface AppProps {
+  page?: NavTab
 }
 
-export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
-  const [activeTab, setActiveTab] = useState<NavTab>('ranking')
-  const [notice, setNotice] = useState<string>('')
-
-  // Share modal state
-  const [shareOpen, setShareOpen] = useState(false)
-  const [shareMode, setShareMode] = useState<'issue' | 'work'>('issue')
-  const [shareWork, setShareWork] = useState<RankedWork | null>(null)
+export default function App({ page = 'ranking' }: AppProps) {
+  const [theme, setTheme] = useState<ThemeMode>(readSyncedTheme)
 
   const currentIssue = dataset.issues[0]
   const friendLinks = dataset.site.friend_links || []
 
+  const rootPrefix = page === 'ranking' ? './' : '../'
+  const pageHrefs: Record<NavTab, string> = {
+    ranking: rootPrefix,
+    rules: `${rootPrefix}rules/`,
+    links: `${rootPrefix}links/`,
+  }
+
+  // 兼容旧版 Hash 书签（/#/rules、/#/links）无缝重定向到真实多页路径
   useEffect(() => {
-    const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
+    if (page !== 'ranking') return
+    const normalized = window.location.hash.replace(/^#\/?/, '').toLowerCase()
+    if (normalized === 'rules') {
+      window.location.replace('./rules/')
+    } else if (normalized === 'links') {
+      window.location.replace('./links/')
+    }
+  }, [page])
+
+  useEffect(() => {
+    applyThemeToDocument(theme)
   }, [theme])
+
+  useEffect(() => {
+    return subscribeThemeSync(setTheme)
+  }, [])
+
+  useEffect(() => {
+    if (page === 'rules') {
+      document.title = `计分规则 · ${dataset.site.site_name}`
+    } else if (page === 'links') {
+      document.title = `友情链接 · ${dataset.site.site_name}`
+    } else {
+      document.title = `${dataset.site.site_name} · EVE Online B站历史热门视频榜`
+    }
+  }, [page])
 
   const handleToggleTheme = () => {
     setTheme((prev) => {
       const next: ThemeMode = prev === 'dark' ? 'light' : 'dark'
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next)
-      } catch {
-        // ignore
-      }
+      writeSyncedTheme(next)
+      applyThemeToDocument(next)
       return next
     })
-  }
-
-  const notify = (msg: string) => {
-    setNotice(msg)
-  }
-
-  useEffect(() => {
-    if (!notice) return
-    const timer = window.setTimeout(() => setNotice(''), 2600)
-    return () => window.clearTimeout(timer)
-  }, [notice])
-
-  const handleOpenIssueShare = () => {
-    setShareMode('issue')
-    setShareWork(null)
-    setShareOpen(true)
-  }
-
-  const handleShareWork = (work: RankedWork) => {
-    setShareMode('work')
-    setShareWork(work)
-    setShareOpen(true)
-  }
-
-  const handleCopyPermalink = (bvid: string) => {
-    const base = window.location.href.split('#')[0]
-    const link = `${base}#work-${bvid}`
-    navigator.clipboard?.writeText(link)
-    notify(`已复制作品定位链接：#work-${bvid}`)
-  }
-
-  const handleTabChange = (tab: NavTab) => {
-    setActiveTab(tab)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header
         site={dataset.site}
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
+        activeTab={page}
+        pageHrefs={pageHrefs}
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {activeTab === 'ranking' && currentIssue && (
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5">
+        {page === 'ranking' && currentIssue && (
           <RankingView
             issue={currentIssue}
-            onOpenIssueShare={handleOpenIssueShare}
-            onOpenRules={() => handleTabChange('rules')}
-            onOpenLinks={() => handleTabChange('links')}
-            onShareWork={handleShareWork}
-            onCopyPermalink={handleCopyPermalink}
+            rulesHref={pageHrefs.rules}
+            linksHref={pageHrefs.links}
           />
         )}
 
-        {activeTab === 'rules' && (
+        {page === 'rules' && (
           <RulesView
             rule={dataset.rule}
-            onBackToRanking={() => handleTabChange('ranking')}
+            rankingHref={pageHrefs.ranking}
           />
         )}
 
-        {activeTab === 'links' && (
+        {page === 'links' && (
           <FriendLinksView
             links={friendLinks}
-            onBackToRanking={() => handleTabChange('ranking')}
+            rankingHref={pageHrefs.ranking}
           />
         )}
       </main>
@@ -138,27 +119,33 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap md:justify-end items-center gap-x-5 gap-y-1.5 font-medium text-slate-700 dark:text-slate-300">
-            <button
-              type="button"
-              onClick={() => handleTabChange('ranking')}
-              className="hover:text-sky-500 cursor-pointer"
-            >
-              视频排行榜
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabChange('rules')}
-              className="hover:text-sky-500 cursor-pointer"
-            >
-              计分与规则
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabChange('links')}
-              className="hover:text-sky-500 cursor-pointer"
-            >
+            <a href={pageHrefs.ranking} className="hover:text-sky-500">
+              首页
+            </a>
+            <a href={pageHrefs.rules} className="hover:text-sky-500">
+              计分规则
+            </a>
+            <a href={pageHrefs.links} className="hover:text-sky-500">
               友情链接
-            </button>
+            </a>
+            {dataset.site.github_url && (
+              <a
+                href={dataset.site.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-sky-500"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-3.5 h-3.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
+                <span>GitHub 开源仓库</span>
+              </a>
+            )}
             <a
               href="https://github.com/lmy414/weekly-production"
               target="_blank"
@@ -170,31 +157,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Quick Share Modal */}
-      {currentIssue && (
-        <ShareModal
-          open={shareOpen}
-          mode={shareMode}
-          site={dataset.site}
-          issue={currentIssue}
-          work={shareWork}
-          theme={theme}
-          onClose={() => setShareOpen(false)}
-          onNotify={notify}
-        />
-      )}
-
-      {/* Floating Toast Notification */}
-      {notice && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] text-center px-4 py-2.5 text-xs font-semibold bg-slate-900 dark:bg-sky-950 text-white border border-sky-400/60 shadow-xl"
-        >
-          {notice}
-        </div>
-      )}
     </div>
   )
 }

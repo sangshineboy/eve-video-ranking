@@ -3,10 +3,10 @@ import type { FriendLink } from '../types/ranking'
 
 interface FriendLinksViewProps {
   links: FriendLink[]
-  onBackToRanking: () => void
+  rankingHref: string
 }
 
-export function FriendLinksView({ links, onBackToRanking }: FriendLinksViewProps) {
+export function FriendLinksView({ links, rankingHref }: FriendLinksViewProps) {
   return (
     <div className="space-y-8">
       {/* Heading */}
@@ -70,16 +70,15 @@ export function FriendLinksView({ links, onBackToRanking }: FriendLinksViewProps
         ))}
       </section>
 
-      {/* Back Button */}
+      {/* Back Link */}
       <div>
-        <button
-          type="button"
-          onClick={onBackToRanking}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer"
+        <a
+          href={rankingHref}
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>返回历史视频榜</span>
-        </button>
+        </a>
       </div>
     </div>
   )

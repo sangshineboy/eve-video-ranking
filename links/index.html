@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>友情链接 · 新伊甸视频榜</title>
+    <meta
+      name="description"
+      content="新伊甸视频榜友情链接：收录 EVE 梗指南、EVE 工具箱等新伊甸相关社区站点与导航。"
+    />
+    <meta name="theme-color" content="#eef3f9" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var m = document.cookie.match(/(?:^|;\s*)eve_theme=(dark|light)(?:;|$)/);
+          var t = m ? m[1] : localStorage.getItem('eve-ranking-theme-v2');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#050912');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/entries/links.tsx"></script>
+  </body>
+</html>

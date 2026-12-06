@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ExternalLink, Play } from 'lucide-react'
 import type { RankedWork } from '../types/ranking'
-import { formatDuration, hashString, sectorCodeFromBvid } from '../utils/format'
+import { formatCompact, formatDuration, hashString, sectorCodeFromBvid } from '../utils/format'
 
 interface VideoThumbnailProps {
   work: RankedWork
@@ -43,6 +43,10 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: V
           <span>前往 B 站原作</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </div>
+        <span className="font-mono-num absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium bg-slate-950/85 text-slate-100 border border-slate-700/80">
+          <Play className="w-2.5 h-2.5 text-sky-400 fill-current shrink-0" />
+          <span>{formatCompact(work.metrics.view)}</span>
+        </span>
         {work.duration > 0 && (
           <span className="font-mono-num absolute bottom-1.5 right-1.5 px-1.5 py-0.5 text-[10px] font-medium bg-slate-950/85 text-slate-100 border border-slate-700/80">
             {formatDuration(work.duration)}
@@ -155,9 +159,10 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: V
           </p>
         </div>
 
-        <div className="flex items-center justify-between text-[10px] font-mono-num text-slate-300/90">
-          <span className="truncate max-w-[62%] text-sky-300/90">
-            {work.platform === '手游' ? 'EVE ECHOES' : 'EVE ONLINE'} · {work.bvid}
+        <div className="flex items-center justify-between gap-1 text-[10px] font-mono-num text-slate-300/90">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-slate-950/85 border border-slate-700/80 text-slate-100">
+            <Play className="w-2.5 h-2.5 text-sky-400 fill-current shrink-0" />
+            <span>{formatCompact(work.metrics.view)}</span>
           </span>
           {work.duration > 0 && (
             <span className="px-1.5 py-0.5 bg-slate-950/85 border border-slate-700/80 text-slate-100">

@@ -1,112 +1,88 @@
-import { ArrowDown, ImageDown, Radio } from 'lucide-react'
+import { Radio } from 'lucide-react'
 import type { RankingIssue } from '../types/ranking'
 import { formatCompact } from '../utils/format'
 
 interface HeroStageProps {
   issue: RankingIssue
-  onOpenIssueShare: () => void
 }
 
-export function HeroStage({ issue, onOpenIssueShare }: HeroStageProps) {
+export function HeroStage({ issue }: HeroStageProps) {
   return (
     <section className="hud-panel overflow-hidden">
       {/* Window Title Bar */}
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100/90 dark:bg-sky-950/40 font-mono-num text-xs">
-        <div className="flex items-center gap-2 text-slate-700 dark:text-sky-300 min-w-0">
-          <Radio className="w-3.5 h-3.5 text-amber-500 animate-pulse shrink-0" />
-          <span className="truncate font-semibold">NEW EDEN VIDEO ARCHIVE // 新伊甸历史视频榜</span>
+      <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-1.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100/90 dark:bg-sky-950/40 font-mono-num text-[11px]">
+        <div className="flex items-center gap-1.5 text-slate-700 dark:text-sky-300 min-w-0">
+          <Radio className="w-3 h-3 text-amber-500 animate-pulse shrink-0" />
+          <span className="truncate font-semibold">
+            <span className="hidden sm:inline">NEW EDEN VIDEO ARCHIVE // </span>
+            新伊甸历史视频榜
+          </span>
         </div>
-        <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 shrink-0">
-          <span className="text-sky-600 dark:text-sky-400">SCORE v1 · #852</span>
+        <div className="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 shrink-0">
+          <span className="hidden sm:inline text-sky-600 dark:text-sky-400">SCORE v1 · #852</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span>快照 {issue.date}</span>
+          </span>
         </div>
       </div>
 
       {/* Main Compact Hero Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-8 hud-scanlines relative items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5 px-3.5 py-3 sm:px-5 sm:py-4 hud-scanlines relative items-center">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-7 flex flex-col justify-center relative z-10 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-2.5 py-1 text-xs font-bold tracking-wide bg-amber-500 text-slate-950">
+        <div className="md:col-span-7 flex flex-col justify-center relative z-10 min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+            <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold tracking-wide bg-amber-500 text-slate-950 whitespace-nowrap">
               {issue.label}
             </span>
-            <span className="font-mono-num text-xs px-2.5 py-1 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300">
+            <span className="font-mono-num text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 whitespace-nowrap">
               {issue.period.label}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
             星海留影，
-            <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400">
               传奇上榜。
             </span>
           </h1>
 
-          <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+          <p className="mt-1 text-xs sm:text-[13px] leading-snug text-slate-600 dark:text-slate-300 max-w-2xl">
             {issue.deck}
           </p>
-
-          {/* Primary Actions */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#ranking-main"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/20 transition-colors"
-            >
-              <span>浏览完整主榜</span>
-              <ArrowDown className="w-4 h-4" />
-            </a>
-            <button
-              type="button"
-              onClick={onOpenIssueShare}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border border-slate-300 dark:border-sky-400/40 bg-white dark:bg-slate-900/80 text-slate-800 dark:text-sky-200 hover:border-sky-500 transition-colors cursor-pointer"
-            >
-              <ImageDown className="w-4 h-4 text-sky-500" />
-              <span>导出榜单长图</span>
-            </button>
-          </div>
         </div>
 
-        {/* Right Telemetry Overview Grid (Replaces Avatar) */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-3 relative z-10">
-          <div className="p-4 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">收录作品</p>
-            <p className="font-mono-num text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+        {/* Right Telemetry Overview Grid */}
+        <div className="md:col-span-5 grid grid-cols-2 gap-1.5 sm:gap-2 relative z-10">
+          <div className="min-w-0 px-2.5 py-1.5 sm:px-3 sm:py-2 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75 flex md:flex-col items-baseline md:items-start justify-between gap-1">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">收录作品</p>
+            <p className="font-mono-num text-sm sm:text-base md:text-xl font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
               {issue.stats.total_works}
-              <span className="text-xs font-normal text-slate-500 ml-1">部</span>
+              <span className="text-[11px] font-normal text-slate-500 ml-0.5">部</span>
             </p>
           </div>
-          <div className="p-4 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">端游 / 手游</p>
-            <p className="font-mono-num text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400 mt-1">
+          <div className="min-w-0 px-2.5 py-1.5 sm:px-3 sm:py-2 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75 flex md:flex-col items-baseline md:items-start justify-between gap-1">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">端游/手游</p>
+            <p className="font-mono-num text-sm sm:text-base md:text-xl font-bold text-sky-600 dark:text-sky-400 leading-tight whitespace-nowrap">
               {issue.stats.pc_works}
-              <span className="text-slate-400 mx-1 text-base">/</span>
+              <span className="text-slate-400 mx-0.5 text-xs md:text-sm">/</span>
               <span className="text-amber-600 dark:text-amber-400">{issue.stats.mobile_works}</span>
             </p>
           </div>
-          <div className="p-4 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">上榜创作者</p>
-            <p className="font-mono-num text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+          <div className="min-w-0 px-2.5 py-1.5 sm:px-3 sm:py-2 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75 flex md:flex-col items-baseline md:items-start justify-between gap-1">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">创作者</p>
+            <p className="font-mono-num text-sm sm:text-base md:text-xl font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">
               {issue.stats.authors}
-              <span className="text-xs font-normal text-slate-500 ml-1">位</span>
+              <span className="text-[11px] font-normal text-slate-500 ml-0.5">位</span>
             </p>
           </div>
-          <div className="p-4 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">累计总播放</p>
-            <p className="font-mono-num text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 mt-1">
+          <div className="min-w-0 px-2.5 py-1.5 sm:px-3 sm:py-2 border border-slate-200 dark:border-sky-400/25 bg-white/80 dark:bg-slate-950/75 flex md:flex-col items-baseline md:items-start justify-between gap-1">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">总播放</p>
+            <p className="font-mono-num text-sm sm:text-base md:text-xl font-bold text-amber-600 dark:text-amber-400 leading-tight whitespace-nowrap">
               {formatCompact(issue.stats.total_views)}
             </p>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Ticker Bar */}
-      <div className="px-4 sm:px-6 py-2.5 border-t border-slate-200 dark:border-sky-400/20 bg-slate-50/90 dark:bg-slate-950/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-        <span className="min-w-0 max-w-full truncate font-medium text-slate-800 dark:text-slate-200">
-          ▸ {issue.title}
-        </span>
-        <span className="font-mono-num flex items-center gap-2 shrink-0 max-w-full">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-          <span className="truncate">数据快照：{issue.date}</span>
-        </span>
       </div>
     </section>
   )

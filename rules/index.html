@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>计分规则 · 新伊甸视频榜</title>
+    <meta
+      name="description"
+      content="新伊甸视频榜综合计分规则说明与在线试算器：完整公开周刊哔哩哔哩排行榜 #852 主榜公式与五项修正系数。"
+    />
+    <meta name="theme-color" content="#eef3f9" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var m = document.cookie.match(/(?:^|;\s*)eve_theme=(dark|light)(?:;|$)/);
+          var t = m ? m[1] : localStorage.getItem('eve-ranking-theme-v2');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#050912');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/entries/rules.tsx"></script>
+  </body>
+</html>

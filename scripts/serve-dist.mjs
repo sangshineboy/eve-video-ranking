@@ -37,6 +37,7 @@ const MIME_TYPES = {
 }
 
 function openBrowser(url) {
+  if (process.env.NO_OPEN === '1') return
   if (process.platform === 'win32') {
     const child = spawn('cmd.exe', ['/c', 'start', '""', url], {
       detached: true,
@@ -178,12 +179,13 @@ function ensureDistBuilt() {
 }
 
 function resolveStaticFile(reqUrl) {
-  let pathname = '/'
+  let parsed
   try {
-    pathname = decodeURIComponent(new URL(reqUrl, BASE_URL).pathname)
+    parsed = new URL(reqUrl, BASE_URL)
   } catch {
     return null
   }
+  const pathname = decodeURIComponent(parsed.pathname)
 
   const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '')
   const candidate = path.resolve(DIST_DIR, relativePath)
@@ -195,18 +197,16 @@ function resolveStaticFile(reqUrl) {
   }
 
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-    return candidate
+    return { type: 'file', filePath: candidate }
   }
 
-  // 目录请求回退 index.html
+  // 目录请求：缺少末尾斜杠时 302 重定向到带斜杠路径，确保多页相对资源 ../ 正常解析
   const nestedIndex = path.join(candidate, 'index.html')
   if (fs.existsSync(nestedIndex) && fs.statSync(nestedIndex).isFile()) {
-    return nestedIndex
-  }
-
-  // 无扩展名路由回退 SPA index.html
-  if (!path.extname(relativePath) && fs.existsSync(DIST_INDEX)) {
-    return DIST_INDEX
+    if (!pathname.endsWith('/')) {
+      return { type: 'redirect', location: `${parsed.pathname}/${parsed.search}` }
+    }
+    return { type: 'file', filePath: nestedIndex }
   }
 
   return null
@@ -231,12 +231,20 @@ function startStaticServer() {
       return
     }
 
-    const filePath = resolveStaticFile(reqUrl)
-    if (!filePath) {
+    const resolved = resolveStaticFile(reqUrl)
+    if (!resolved) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
       res.end('404 Not Found')
       return
     }
+
+    if (resolved.type === 'redirect') {
+      res.writeHead(302, { Location: resolved.location })
+      res.end()
+      return
+    }
+
+    const { filePath } = resolved
 
     const ext = path.extname(filePath).toLowerCase()
     const contentType = MIME_TYPES[ext] || 'application/octet-stream'

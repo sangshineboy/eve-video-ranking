@@ -102,6 +102,7 @@ export interface SiteConfig {
   tagline: string
   sub_tagline: string
   site_url: string
+  github_url?: string
   friend_links: FriendLink[]
   qr: {
     enabled: boolean

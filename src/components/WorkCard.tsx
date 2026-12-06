@@ -1,26 +1,49 @@
 import { useState } from 'react'
 import {
-  Bookmark,
   ChevronDown,
   ChevronUp,
-  Coins,
   Copy,
   Eye,
-  Heart,
-  Link2,
-  Share2,
   Tag,
 } from 'lucide-react'
 import type { RankedWork } from '../types/ranking'
 import { formatCompact, formatDuration, formatNumber, formatObservedTime } from '../utils/format'
 import { VideoThumbnail } from './VideoThumbnail'
 
+function BiliLikeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <rect x="2" y="10" width="3.8" height="10.5" rx="1.5" />
+      <path d="M7.5 10.2c0-.5.2-1 .6-1.3l3.9-4.7c.6-.7 1.7-.7 2.2.1.4.6.4 1.3.2 2l-.9 2.7h5.3c1.6 0 2.8 1.5 2.4 3.1l-1.3 5.7c-.3 1.4-1.6 2.5-3.1 2.5H9.1c-.9 0-1.6-.7-1.6-1.6v-8.5Z" />
+    </svg>
+  )
+}
+
+function BiliCoinIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21ZM8.6 6.6h6.8a.9.9 0 0 1 0 1.8H8.6a.9.9 0 0 1 0-1.8ZM6.8 15a5.2 5.2 0 0 1 10.4 0 .9.9 0 0 1-1.8 0 3.4 3.4 0 0 0-2.5-3.28v5.78a.9.9 0 0 1-1.8 0v-5.78A3.4 3.4 0 0 0 8.6 15a.9.9 0 0 1-1.8 0Z"
+      />
+    </svg>
+  )
+}
+
+function BiliStarIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 2.4c.5 0 1 .3 1.2.8l2.4 4.9 5.4.8c1.1.2 1.6 1.5.8 2.3l-3.9 3.8.9 5.4c.2 1.1-1 2-2 1.4L12 19.3l-4.8 2.5c-1 .5-2.2-.3-2-1.4l.9-5.4-3.9-3.8c-.8-.8-.3-2.1.8-2.3l5.4-.8 2.4-4.9c.2-.5.7-.8 1.2-.8Z" />
+    </svg>
+  )
+}
+
 interface WorkCardProps {
   work: RankedWork
   displayRank: number
   isFilteredRank: boolean
-  onShareWork: (work: RankedWork) => void
-  onCopyPermalink: (bvid: string) => void
+  layout?: 'list' | 'grid' | 'grid3'
   onSelectAuthor: (author: string) => void
 }
 
@@ -28,8 +51,7 @@ export function WorkCard({
   work,
   displayRank,
   isFilteredRank,
-  onShareWork,
-  onCopyPermalink,
+  layout = 'list',
   onSelectAuthor,
 }: WorkCardProps) {
   const [expanded, setExpanded] = useState(false)
@@ -55,6 +77,225 @@ export function WorkCard({
     { label: '投币贡献 (20·K·C)', value: work.breakdown.coinTerm, color: 'bg-emerald-500' },
     { label: '收藏贡献 (F·C)', value: work.breakdown.favoriteTerm, color: 'bg-violet-500' },
   ]
+
+  const rankBadgeClass =
+    work.rank === 1
+      ? 'bg-amber-400 text-slate-950'
+      : work.rank === 2
+        ? 'bg-sky-400 text-slate-950'
+        : work.rank === 3
+          ? 'bg-orange-400 text-slate-950'
+          : 'bg-slate-950/85 text-sky-300 border border-sky-400/40'
+
+  if (layout === 'grid' || layout === 'grid3') {
+    const isDenseGrid = layout === 'grid3'
+    return (
+      <article
+        id={`work-${work.bvid}`}
+        className="hud-panel hud-card-hover overflow-hidden flex flex-col min-w-0 scroll-mt-24"
+      >
+        {/* Top Thumbnail with Rank & Platform Overlays */}
+        <div className="relative">
+          <a
+            href={work.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`前往 B 站观看：${work.title}`}
+            className="block"
+          >
+            <VideoThumbnail work={work} compact hideTopMeta />
+          </a>
+
+          <div className="pointer-events-none absolute top-1.5 left-1.5 z-30 flex items-center gap-1">
+            <span
+              className={`font-mono-num px-1.5 py-0.5 text-[11px] sm:text-xs font-extrabold leading-none shadow-sm ${rankBadgeClass}`}
+            >
+              #{String(work.rank).padStart(2, '0')}
+            </span>
+            {isFilteredRank && displayRank !== work.rank && (
+              <span className="font-mono-num text-[10px] px-1 py-0.5 bg-slate-950/85 text-sky-300 border border-sky-400/40 leading-none">
+                筛#{displayRank}
+              </span>
+            )}
+          </div>
+
+          <span
+            className={`pointer-events-none absolute top-1.5 right-1.5 z-30 px-1.5 py-0.5 text-[10px] font-bold leading-none shadow-sm ${
+              work.platform === '手游'
+                ? 'bg-amber-500/95 text-slate-950'
+                : 'bg-sky-600/95 text-white'
+            }`}
+          >
+            {work.platform}
+          </span>
+        </div>
+
+        {/* Card Body */}
+        <div className={isDenseGrid ? 'p-2.5 sm:p-3 flex-1 flex flex-col min-w-0' : 'p-2.5 sm:p-3.5 flex-1 flex flex-col min-w-0'}>
+          {/* Title */}
+          <h3
+            className={`font-bold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2 break-words ${
+              isDenseGrid
+                ? 'text-xs sm:text-sm min-h-[2.15rem] sm:min-h-[2.45rem]'
+                : 'text-xs sm:text-[15px] min-h-[2.15rem] sm:min-h-[2.6rem]'
+            }`}
+          >
+            <a
+              href={work.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-600 dark:hover:text-sky-400 hover:underline underline-offset-4 transition-colors"
+            >
+              {work.title}
+            </a>
+          </h3>
+
+          {/* Author & Category */}
+          <div className="mt-1.5 flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 min-w-0">
+            <button
+              type="button"
+              onClick={() => onSelectAuthor(work.author)}
+              className="min-w-0 truncate text-left hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+              title={`按 UP 主筛选：${work.author}`}
+            >
+              <span className="font-medium text-slate-700 dark:text-slate-200">{work.author}</span>
+            </button>
+            <span
+              className={`shrink-0 px-1.5 py-0.5 text-[10px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 ${
+                isDenseGrid ? 'hidden lg:inline-block' : 'hidden sm:inline-block'
+              }`}
+            >
+              {work.category}
+            </span>
+          </div>
+
+          {/* Summary (Desktop / Tablet only) */}
+          <p
+            className={`mt-1.5 leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 ${
+              isDenseGrid
+                ? 'hidden lg:block text-xs min-h-[2.4rem]'
+                : 'hidden sm:block text-xs min-h-[2.45rem]'
+            }`}
+          >
+            {work.summary}
+          </p>
+
+          {/* Score + Compact Metrics */}
+          <div className="mt-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="flex items-baseline justify-between gap-1">
+              <span className="text-[10px] text-slate-400 shrink-0">综合得分</span>
+              <strong
+                className={`font-mono-num font-extrabold text-slate-900 dark:text-white tracking-tight truncate ${
+                  isDenseGrid ? 'text-sm sm:text-base lg:text-lg' : 'text-sm sm:text-lg'
+                }`}
+              >
+                {formatNumber(work.score)}
+              </strong>
+            </div>
+
+            <dl
+              className={`grid gap-x-2 gap-y-1 font-mono-num text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-300 ${
+                isDenseGrid ? 'grid-cols-2 xl:grid-cols-4' : 'grid-cols-2 sm:grid-cols-4'
+              }`}
+            >
+              <div className="flex items-center gap-1 min-w-0" title={`播放 ${formatNumber(work.metrics.view)}`}>
+                <Eye className="w-3 h-3 text-slate-400 shrink-0" />
+                <dd className="truncate font-semibold">{formatCompact(work.metrics.view)}</dd>
+              </div>
+              <div className="flex items-center gap-1 min-w-0" title={`点赞 ${formatNumber(work.metrics.like)}`}>
+                <BiliLikeIcon className="w-3 h-3 text-sky-500 shrink-0" />
+                <dd className="truncate font-semibold">{formatCompact(work.metrics.like)}</dd>
+              </div>
+              <div className="flex items-center gap-1 min-w-0" title={`投币 ${formatNumber(work.metrics.coin)}`}>
+                <BiliCoinIcon className="w-3 h-3 text-amber-500 shrink-0" />
+                <dd className="truncate font-semibold">{formatCompact(work.metrics.coin)}</dd>
+              </div>
+              <div className="flex items-center gap-1 min-w-0" title={`收藏 ${formatNumber(work.metrics.favorite)}`}>
+                <BiliStarIcon className="w-3 h-3 text-yellow-500 dark:text-yellow-400 shrink-0" />
+                <dd className="truncate font-semibold">{formatCompact(work.metrics.favorite)}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Bottom Actions */}
+          <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-1.5">
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {expanded ? <ChevronUp className="w-3 h-3 shrink-0" /> : <ChevronDown className="w-3 h-3 shrink-0" />}
+              <span className="sm:hidden">{expanded ? '收起拆解' : '计分拆解'}</span>
+              <span className="hidden sm:inline">{expanded ? '收起计分拆解' : '查看计分拆解'}</span>
+            </button>
+          </div>
+
+          {/* Expandable Audit Panel (Compact for Grid) */}
+          {expanded && (
+            <div className="mt-2.5 p-2.5 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-sky-500/25 space-y-2 text-[11px]">
+              <div className="flex flex-wrap gap-x-2.5 gap-y-1 font-mono-num text-[10px] text-slate-600 dark:text-slate-300">
+                <span>播 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.view)}</b></span>
+                <span>评 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.reply)}</b></span>
+                <span>弹 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.danmaku)}</b></span>
+                <span>藏 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.favorite)}</b></span>
+                <span>币 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.coin)}</b></span>
+                <span>赞 <b className="text-slate-900 dark:text-white">{formatCompact(work.metrics.like)}</b></span>
+              </div>
+
+              <div
+                className={`grid gap-1 pt-1.5 border-t border-slate-200 dark:border-slate-800 text-center ${
+                  isDenseGrid ? 'grid-cols-2 lg:grid-cols-5' : 'grid-cols-2 sm:grid-cols-5'
+                }`}
+              >
+                {[
+                  ['P', '分P修正', work.breakdown.P.toFixed(3)],
+                  ['A', '播放修正', work.breakdown.A.toFixed(3)],
+                  ['B', '评论修正', work.breakdown.B.toFixed(2)],
+                  ['C', '币藏修正', work.breakdown.C.toFixed(2)],
+                  ['D', '互动密度', work.breakdown.D.toFixed(3)],
+                ].map(([label, desc, val]) => (
+                  <div
+                    key={label}
+                    title={`${label} (${desc})`}
+                    className="px-1 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="text-[9px] text-slate-400">{label}</div>
+                    <div className="font-mono-num text-[10px] font-bold text-sky-600 dark:text-sky-400">{val}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
+                {terms.map((t) => {
+                  const pct = Math.max(0, (t.value / baseSum) * 100)
+                  return (
+                    <div
+                      key={t.label}
+                      className={t.color}
+                      style={{ width: `${pct}%` }}
+                      title={`${t.label}: ${Math.round(t.value).toLocaleString('zh-CN')} (${pct.toFixed(1)}%)`}
+                    />
+                  )
+                })}
+              </div>
+
+              <div className="flex items-center justify-between gap-1 pt-1 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-400 font-mono-num">
+                <span className="truncate">{work.published_date}</span>
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(work.bvid)}
+                  className="shrink-0 inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                >
+                  <Copy className="w-2.5 h-2.5" />
+                  <span>{work.bvid}</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    )
+  }
 
   return (
     <article
@@ -82,7 +323,7 @@ export function WorkCard({
           </div>
         </div>
 
-        {/* Left Column: Thumbnail + Score + Quick Actions */}
+        {/* Left Column: Thumbnail + Score */}
         <div className="flex flex-col justify-between gap-3">
           <a
             href={work.source_url}
@@ -94,35 +335,13 @@ export function WorkCard({
             <VideoThumbnail work={work} />
           </a>
 
-          <div className="flex sm:flex-col items-center sm:items-start justify-between gap-2 pt-1 border-t border-dashed border-slate-200 dark:border-slate-800">
-            <div>
-              <span className="block text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                综合得分
-              </span>
-              <strong className="font-mono-num text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                {formatNumber(work.score)}
-              </strong>
-            </div>
-
-            <div className="flex items-center gap-1.5 w-auto sm:w-full">
-              <button
-                type="button"
-                onClick={() => onShareWork(work)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors cursor-pointer"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>分享卡</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onCopyPermalink(work.bvid)}
-                title="复制本站作品定位链接"
-                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer"
-              >
-                <Link2 className="w-3.5 h-3.5" />
-                <span className="sr-only sm:not-sr-only">链接</span>
-              </button>
-            </div>
+          <div className="flex sm:flex-col items-baseline sm:items-start justify-between gap-2 pt-1 border-t border-dashed border-slate-200 dark:border-slate-800">
+            <span className="block text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              综合得分
+            </span>
+            <strong className="font-mono-num text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {formatNumber(work.score)}
+            </strong>
           </div>
         </div>
 
@@ -197,11 +416,11 @@ export function WorkCard({
             {work.summary}
           </p>
 
-          {/* 4 Key Metrics Grid */}
+          {/* 4 Key Metrics Grid (播放 / 点赞 / 投币 / 收藏) */}
           <dl className="mt-3.5 pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
               <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                <Eye className="w-3 h-3 text-sky-500" />
+                <Eye className="w-3 h-3 text-slate-400" />
                 <span>播放</span>
               </dt>
               <dd
@@ -213,7 +432,19 @@ export function WorkCard({
             </div>
             <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
               <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                <Coins className="w-3 h-3 text-amber-500" />
+                <BiliLikeIcon className="w-3 h-3 text-sky-500" />
+                <span>点赞</span>
+              </dt>
+              <dd
+                className="font-mono-num text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
+                title={formatNumber(work.metrics.like)}
+              >
+                {formatCompact(work.metrics.like)}
+              </dd>
+            </div>
+            <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
+              <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
+                <BiliCoinIcon className="w-3 h-3 text-amber-500" />
                 <span>投币</span>
               </dt>
               <dd
@@ -225,7 +456,7 @@ export function WorkCard({
             </div>
             <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
               <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                <Bookmark className="w-3 h-3 text-emerald-500" />
+                <BiliStarIcon className="w-3 h-3 text-yellow-500 dark:text-yellow-400" />
                 <span>收藏</span>
               </dt>
               <dd
@@ -233,18 +464,6 @@ export function WorkCard({
                 title={formatNumber(work.metrics.favorite)}
               >
                 {formatCompact(work.metrics.favorite)}
-              </dd>
-            </div>
-            <div className="bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 border border-slate-200/70 dark:border-slate-800">
-              <dt className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-                <Heart className="w-3 h-3 text-rose-500" />
-                <span>点赞</span>
-              </dt>
-              <dd
-                className="font-mono-num text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
-                title={formatNumber(work.metrics.like)}
-              >
-                {formatCompact(work.metrics.like)}
               </dd>
             </div>
           </dl>
