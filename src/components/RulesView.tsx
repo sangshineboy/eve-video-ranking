@@ -168,7 +168,7 @@ export function RulesView({ rule, onBackToRanking }: RulesViewProps) {
                 </button>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                在已登录状态的 B 站网页按 F12 打开 Console 运行，间隔 2.5 秒安全拉取最新数据并下载 JSON 快照（含真实封面 <code className="font-mono-num">pic</code>），保存至 <code className="font-mono-num">data/snapshots/</code> 后运行 <code className="font-mono-num">pnpm run data:build</code> 即可更新全站。提示：该脚本复用浏览器登录态，请仅低频个人使用，勿随意调小请求间隔，以免触发 B 站临时风控（-352 / -412）。
+                在已登录状态的 B 站网页按 F12 打开 Console 运行，间隔 2.5 秒安全拉取最新数据并下载 JSON 快照（含封面 <code className="font-mono-num">pic</code>），保存至 <code className="font-mono-num">data/snapshots/</code> 后运行 <code className="font-mono-num">pnpm.cmd run build</code> 即可更新；也可直接将手动保存的封面图按 <code className="font-mono-num">&lt;BV号&gt;.jpg/.png</code> 放入 <code className="font-mono-num">public/assets/covers/</code> 自动生效。提示：浏览器脚本复用登录态，请仅低频个人使用，勿调小请求间隔，以免触发 B 站临时风控（-352 / -412）。
               </p>
               <pre className="p-3 bg-slate-950 text-slate-300 font-mono-num text-[11px] overflow-x-auto max-h-52 border border-slate-800">
                 {BROWSER_EXPORT_SNIPPET}
@@ -267,7 +267,7 @@ export function RulesView({ rule, onBackToRanking }: RulesViewProps) {
               onClick={onBackToRanking}
               className="w-full py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors cursor-pointer"
             >
-              返回本期主榜
+              返回历史视频榜
             </button>
           </div>
         </aside>

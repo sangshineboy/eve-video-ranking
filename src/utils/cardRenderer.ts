@@ -51,15 +51,8 @@ export interface RenderCommonOptions {
   site: SiteConfig
   issue: RankingIssue
   theme: ThemeMode
-  hostImageSrc: string
   qrEnabled?: boolean
   qrUrl?: string
-}
-
-export interface WeChatCoverBundle {
-  masterDataUrl: string
-  landscapeDataUrl: string
-  squareDataUrl: string
 }
 
 function getPalette(theme: ThemeMode): CardPalette {
@@ -75,6 +68,33 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
     img.onerror = () => resolve(null)
     img.src = src
   })
+}
+
+function drawImageCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dw: number,
+  dh: number,
+) {
+  const sw = img.naturalWidth || img.width
+  const sh = img.naturalHeight || img.height
+  if (!sw || !sh) return
+  const srcRatio = sw / sh
+  const dstRatio = dw / dh
+  let sx = 0
+  let sy = 0
+  let cw = sw
+  let ch = sh
+  if (srcRatio > dstRatio) {
+    cw = sh * dstRatio
+    sx = (sw - cw) / 2
+  } else if (srcRatio < dstRatio) {
+    ch = sw / dstRatio
+    sy = (sh - ch) / 2
+  }
+  ctx.drawImage(img, sx, sy, cw, ch, dx, dy, dw, dh)
 }
 
 async function createQrCanvas(url: string, size: number): Promise<HTMLCanvasElement | null> {
@@ -213,16 +233,16 @@ function drawHeaderBar(
 
   ctx.fillStyle = p.accent
   ctx.font = `600 13px ${FONT_MONO}`
-  ctx.fillText(`${site.site_en}  //  ${site.producer}`, 138, 86)
+  ctx.fillText(site.site_en, 138, 86)
 
-  // Issue Tag Right
+  // Archive Tag Right
   ctx.textAlign = 'right'
   ctx.fillStyle = p.amber
-  ctx.font = `700 24px ${FONT_MONO}`
-  ctx.fillText(`ISSUE #${issue.number}`, width - 48, 50)
+  ctx.font = `700 22px ${FONT_MONO}`
+  ctx.fillText('ALL-TIME ARCHIVE', width - 48, 50)
   ctx.fillStyle = p.muted
   ctx.font = `500 15px ${FONT_MONO}`
-  ctx.fillText(issue.date, width - 48, 82)
+  ctx.fillText(`SNAPSHOT ${issue.date}`, width - 48, 82)
   ctx.textAlign = 'left'
 
   // Divider
@@ -379,12 +399,12 @@ async function drawFooterBar(
 
   ctx.fillStyle = p.text
   ctx.font = `600 18px ${FONT_MONO}`
-  const displayUrl = site.site_url || site.main_url || `${site.site_name} · ${site.producer}`
+  const displayUrl = site.site_url || site.site_name
   ctx.fillText(displayUrl, 54, y + 66)
 
   ctx.fillStyle = p.muted
   ctx.font = `400 15px ${FONT_SANS}`
-  const footerNote = `出品：${site.producer} · 规则：周刊 #852 综合公式 · 作品版权归原作者所有${qrEnabled && qrUrl ? ' · 扫码查看详情' : ''}`
+  const footerNote = `${site.site_name} · 规则：周刊 #852 综合公式 · 作品版权归原作者所有${qrEnabled && qrUrl ? ' · 扫码查看详情' : ''}`
   ctx.fillText(footerNote, 54, y + 104)
 
   if (qrEnabled && qrUrl) {
@@ -400,20 +420,20 @@ async function drawFooterBar(
   }
 }
 
-/** 1. 导出整期榜单长图（1200px 宽 PNG） */
+/** 1. 导出历史榜单长图（1200px 宽 PNG） */
 export async function renderIssueLongChart(
   options: RenderCommonOptions & {
     works: RankedWork[]
     subtitleLabel?: string
   },
 ): Promise<string> {
-  const { site, issue, theme, hostImageSrc, works, subtitleLabel, qrEnabled = false, qrUrl = '' } = options
+  const { site, issue, theme, works, subtitleLabel, qrEnabled = false, qrUrl = '' } = options
   const p = getPalette(theme)
   const width = 1200
   const rowHeight = 132
   const rowGap = 12
-  const heroBottom = 528
-  const listTop = 590
+  const heroBottom = 468
+  const listTop = 530
   const footerY = listTop + works.length * (rowHeight + rowGap) + 20
   const height = footerY + 196
 
@@ -451,47 +471,36 @@ export async function renderIssueLongChart(
   // Label Chip
   const chipText = subtitleLabel || issue.label
   ctx.font = `700 20px ${FONT_SANS}`
-  const chipW = Math.min(420, ctx.measureText(chipText).width + 32)
+  const chipW = Math.min(440, ctx.measureText(chipText).width + 32)
   ctx.fillStyle = p.amber
   ctx.fillRect(78, 178, chipW, 38)
   ctx.fillStyle = '#070b14'
   ctx.textBaseline = 'middle'
   ctx.fillText(chipText, 94, 197)
 
-  // Big Stacked Headline
+  // Big Headline
   ctx.textBaseline = 'top'
   ctx.fillStyle = p.text
-  ctx.font = `800 66px ${FONT_SANS}`
-  ctx.fillText('新伊甸', 78, 236)
+  ctx.font = `800 58px ${FONT_SANS}`
+  ctx.fillText('新伊甸', 78, 238)
   ctx.fillStyle = p.accent
-  ctx.fillText('视频排行榜', 78, 314)
+  ctx.fillText('历史视频排行榜', 274, 238)
 
   ctx.fillStyle = p.muted
-  ctx.font = `600 23px ${FONT_SANS}`
+  ctx.font = `600 22px ${FONT_SANS}`
   ctx.fillText(
-    `展示 Top ${works.length}（本期共 ${issue.stats.total_works} 部 · ${issue.stats.authors} 位创作者）`,
+    `展示 Top ${works.length}（全榜共 ${issue.stats.total_works} 部 · 端游 ${issue.stats.pc_works} / 手游 ${issue.stats.mobile_works} · ${issue.stats.authors} 位创作者）`,
     78,
-    404,
+    330,
   )
   ctx.fillStyle = p.amber
   ctx.font = `600 18px ${FONT_MONO}`
-  ctx.fillText(`TOTAL VIEWS: ${formatCompact(issue.stats.total_views)}  //  ${issue.basis_label}`, 78, 452)
-
-  // Host Image on Right of Hero
-  const hostImg = await loadImage(hostImageSrc)
-  if (hostImg) {
-    const boxW = 360
-    const boxH = 360
-    const scale = Math.min(boxW / hostImg.width, boxH / hostImg.height)
-    const dw = hostImg.width * scale
-    const dh = hostImg.height * scale
-    ctx.drawImage(hostImg, width - 78 - boxW + (boxW - dw) / 2, heroBottom - dh - 6, dw, dh)
-  }
+  ctx.fillText(`TOTAL VIEWS: ${formatCompact(issue.stats.total_views)}  //  ${issue.basis_label}`, 78, 384)
 
   // Period Strip
   ctx.fillStyle = p.accent
   ctx.font = `600 18px ${FONT_MONO}`
-  ctx.fillText(`${issue.period.label}   |   规则：${issue.basis_label} (#852)`, 52, 548)
+  ctx.fillText(`${issue.period.label}   |   规则：${issue.basis_label} (#852)`, 52, 488)
 
   // Work Rows
   let y = listTop
@@ -508,8 +517,16 @@ export async function renderIssueLongChart(
     ctx.textBaseline = 'middle'
     ctx.fillText(String(w.rank).padStart(2, '0'), 66, y + rowHeight / 2)
 
-    // Mini Tactical Plate
-    drawTacticalPlate(ctx, w, 134, y + 12, 192, 108, false)
+    // Mini Cover or Tactical Plate
+    const rowCover = w.cover_local ? await loadImage(w.cover_local) : null
+    if (rowCover) {
+      drawImageCover(ctx, rowCover, 134, y + 12, 192, 108)
+      ctx.strokeStyle = p.border
+      ctx.lineWidth = 1.5
+      ctx.strokeRect(134, y + 12, 192, 108)
+    } else {
+      drawTacticalPlate(ctx, w, 134, y + 12, 192, 108, false)
+    }
 
     // Title & Meta
     ctx.textBaseline = 'top'
@@ -581,7 +598,7 @@ export async function renderWorkShareCard(
   ctx.font = `800 54px ${FONT_MONO}`
   ctx.fillText(String(work.rank).padStart(2, '0'), 1074, 234)
   ctx.font = `700 18px ${FONT_SANS}`
-  ctx.fillText('本期名次', 1074, 304)
+  ctx.fillText('总榜名次', 1074, 304)
   ctx.textAlign = 'left'
 
   // Video Title & Author
@@ -596,7 +613,7 @@ export async function renderWorkShareCard(
   // Main 16:9 Visual Showcase (1104 × 621)
   const localCover = work.cover_local ? await loadImage(work.cover_local) : null
   if (localCover) {
-    ctx.drawImage(localCover, 48, 392, 1104, 621)
+    drawImageCover(ctx, localCover, 48, 392, 1104, 621)
     ctx.strokeStyle = p.accent
     ctx.lineWidth = 2
     ctx.strokeRect(48, 392, 1104, 621)
@@ -651,268 +668,6 @@ export async function renderWorkShareCard(
 
   await drawFooterBar(ctx, width, 1296, site, p, qrEnabled, qrUrl)
   return canvas.toDataURL('image/png')
-}
-
-/**
- * 3. 微信公众号单张母版封面生成器（完全遵循 weekly-production v1.2.1 双裁切规范）
- *    - 母版：2538 × 1080 JPEG（2.35:1 唯一上传文件）
- *    - 中心安全区：(729, 0, 1080, 1080) 完整容纳刊名、期号、标语与主持形象
- *    - 2.35:1 预览 (1410 × 600 PNG) 与 1:1 预览 (1080 × 1080 PNG) 直接从编码后的母版裁切/缩放生成
- */
-export async function renderWeChatCovers(
-  options: RenderCommonOptions & {
-    customTitleTop?: string
-    customTitleBottom?: string
-    customTagline?: string
-  },
-): Promise<WeChatCoverBundle> {
-  const {
-    site,
-    issue,
-    theme,
-    hostImageSrc,
-    customTitleTop = '新伊甸',
-    customTitleBottom = '视频榜',
-    customTagline = '星海留影，\n传奇上榜。',
-  } = options
-  const p = getPalette(theme)
-  const width = 2538
-  const height = 1080
-  const centerLeft = 729 // (2538 - 1080) / 2
-
-  const master = document.createElement('canvas')
-  master.width = width
-  master.height = height
-  const ctx = master.getContext('2d')!
-
-  drawTacticalBackground(ctx, width, height, p)
-
-  // Inner Tactical Canvas Area
-  const left = 42
-  const top = 128
-  const right = width - 42
-  const bottom = height - 76
-  ctx.fillStyle = p.heroBg
-  ctx.fillRect(left, top, right - left, bottom - top)
-  ctx.strokeStyle = p.border
-  ctx.lineWidth = 3
-  ctx.strokeRect(left, top, right - left, bottom - top)
-
-  // Grid inside main panel
-  ctx.strokeStyle = p.gridLine
-  ctx.lineWidth = 1.2
-  for (let x = left + 36; x < right; x += 36) {
-    ctx.beginPath()
-    ctx.moveTo(x, top + 2)
-    ctx.lineTo(x, bottom - 2)
-    ctx.stroke()
-  }
-  for (let y = top + 36; y < bottom; y += 36) {
-    ctx.beginPath()
-    ctx.moveTo(left + 2, y)
-    ctx.lineTo(right - 2, y)
-    ctx.stroke()
-  }
-
-  /* ===== CENTRAL 1080×1080 SAFE ZONE (x: 729 .. 1809) ===== */
-  // Top-left stamp inside safe square
-  ctx.fillStyle = '#0c1c34'
-  ctx.fillRect(centerLeft + 44, 42, 76, 60)
-  ctx.strokeStyle = p.accent
-  ctx.lineWidth = 2.5
-  ctx.strokeRect(centerLeft + 44, 42, 76, 60)
-  ctx.fillStyle = '#38bdf8'
-  ctx.font = `800 28px ${FONT_MONO}`
-  ctx.textBaseline = 'middle'
-  ctx.fillText('EVE', centerLeft + 54, 73)
-
-  ctx.textBaseline = 'top'
-  ctx.fillStyle = p.accent
-  ctx.font = `700 24px ${FONT_MONO}`
-  ctx.fillText('NEW EDEN RANKING', centerLeft + 136, 44)
-  ctx.fillStyle = p.muted
-  ctx.font = `600 18px ${FONT_SANS}`
-  ctx.fillText(`${site.producer} · 新伊甸放映室`, centerLeft + 136, 76)
-
-  // Top-right Issue badge inside safe square
-  ctx.fillStyle = p.amber
-  ctx.fillRect(centerLeft + 802, 42, 234, 58)
-  ctx.fillStyle = '#070b14'
-  ctx.font = `800 30px ${FONT_MONO}`
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(`ISSUE ${issue.number}`, centerLeft + 919, 72)
-  ctx.textAlign = 'left'
-
-  // Label Pill inside safe square
-  ctx.textBaseline = 'top'
-  ctx.font = `700 24px ${FONT_SANS}`
-  const pillW = Math.min(390, Math.max(180, ctx.measureText(issue.label).width + 36))
-  ctx.fillStyle = p.accent
-  ctx.fillRect(centerLeft + 68, 162, pillW, 46)
-  ctx.fillStyle = '#070b14'
-  ctx.fillText(issue.label, centerLeft + 86, 172)
-
-  // Big Brand Title (with shadow)
-  ctx.font = `900 118px ${FONT_SANS}`
-  ctx.fillStyle = theme === 'dark' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.9)'
-  ctx.fillText(customTitleTop, centerLeft + 73, 250)
-  ctx.fillText(customTitleBottom, centerLeft + 73, 392)
-  ctx.fillStyle = p.text
-  ctx.fillText(customTitleTop, centerLeft + 68, 244)
-  ctx.fillStyle = p.accent
-  ctx.fillText(customTitleBottom, centerLeft + 68, 386)
-
-  // Tagline
-  ctx.fillStyle = p.amber
-  ctx.font = `700 42px ${FONT_SANS}`
-  drawWrappedText(ctx, customTagline, centerLeft + 70, 566, 440, 60, 2)
-
-  // Core Numbers inside safe square
-  ctx.fillStyle = p.text
-  ctx.font = `700 30px ${FONT_MONO}`
-  ctx.fillText(`${issue.stats.total_works} 部精选作品`, centerLeft + 70, 742)
-  ctx.fillStyle = p.muted
-  ctx.font = `600 26px ${FONT_SANS}`
-  ctx.fillText(`${issue.stats.authors} 位创作者 · #852 公式`, centerLeft + 70, 796)
-  ctx.fillStyle = p.accent
-  ctx.font = `600 22px ${FONT_MONO}`
-  ctx.fillText(`端游 ${issue.stats.pc_works}  /  手游 ${issue.stats.mobile_works}`, centerLeft + 70, 852)
-
-  // Host Portrait on Right Half of Safe Square (x: 1218 .. 1775)
-  const artX = centerLeft + 492
-  const artY = 186
-  const artW = 548
-  const artH = bottom - artY - 6
-
-  // Holographic backing circle behind host
-  ctx.save()
-  ctx.beginPath()
-  ctx.rect(artX, artY, artW, artH)
-  ctx.clip()
-  const cx = artX + artW * 0.52
-  const cy = artY + artH * 0.54
-  const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, 280)
-  glow.addColorStop(0, 'rgba(56, 189, 248, 0.34)')
-  glow.addColorStop(0.65, 'rgba(245, 158, 11, 0.12)')
-  glow.addColorStop(1, 'rgba(0, 0, 0, 0)')
-  ctx.fillStyle = glow
-  ctx.fillRect(artX, artY, artW, artH)
-
-  ctx.strokeStyle = p.accent
-  ctx.lineWidth = 3
-  ctx.setLineDash([12, 10])
-  ctx.beginPath()
-  ctx.arc(cx, cy, 240, 0, Math.PI * 2)
-  ctx.stroke()
-  ctx.setLineDash([])
-
-  const hostImg = await loadImage(hostImageSrc)
-  if (hostImg) {
-    const scale = Math.min((artW - 20) / hostImg.width, (artH - 12) / hostImg.height)
-    const dw = hostImg.width * scale
-    const dh = hostImg.height * scale
-    ctx.drawImage(hostImg, artX + (artW - dw) / 2, artY + artH - dh, dw, dh)
-  }
-  ctx.restore()
-
-  // Bottom bar inside safe square
-  ctx.fillStyle = p.accent
-  ctx.font = `600 24px ${FONT_SANS}`
-  ctx.fillText(issue.basis_label, centerLeft + 68, 1022)
-  ctx.textAlign = 'right'
-  ctx.fillStyle = p.muted
-  ctx.font = `600 24px ${FONT_MONO}`
-  ctx.fillText(issue.date, centerLeft + 1036, 1022)
-  ctx.textAlign = 'left'
-
-  /* ===== LEFT WING (0 .. 729) — Extra context for 2.35:1 landscape ===== */
-  ctx.fillStyle = p.accent
-  ctx.font = `700 30px ${FONT_SANS}`
-  ctx.fillText(`${site.site_name} · ${site.producer}`, 86, 52)
-
-  ctx.fillStyle = p.amber
-  ctx.font = `700 40px ${FONT_SANS}`
-  ctx.fillText('EVE ONLINE + 无烬星河', 86, 224)
-
-  ctx.fillStyle = p.text
-  ctx.font = `800 58px ${FONT_SANS}`
-  drawWrappedText(ctx, '每一份星海创作，\n都值得被看见。', 86, 354, 560, 82, 2)
-
-  ctx.fillStyle = p.muted
-  ctx.font = `600 25px ${FONT_SANS}`
-  ctx.fillText('会战史话 / 整活名场面 / 高燃语音 / 科普摄影', 86, 608)
-
-  ctx.fillStyle = p.accent
-  ctx.font = `600 24px ${FONT_MONO}`
-  ctx.fillText(`TOTAL VIEWS // ${formatCompact(issue.stats.total_views)}`, 86, 682)
-
-  ctx.fillStyle = p.muted
-  ctx.font = `500 22px ${FONT_MONO}`
-  ctx.fillText(issue.period.label, 52, 1022)
-
-  /* ===== RIGHT WING (1809 .. 2538) — Extra stats for 2.35:1 landscape ===== */
-  ctx.fillStyle = p.accent
-  ctx.font = `700 40px ${FONT_SANS}`
-  ctx.fillText('本期收录片单', 1916, 224)
-
-  ctx.fillStyle = p.amber
-  ctx.font = `900 210px ${FONT_MONO}`
-  ctx.fillText(String(issue.stats.total_works), 1906, 316)
-
-  ctx.fillStyle = p.text
-  ctx.font = `700 50px ${FONT_SANS}`
-  ctx.fillText('部高热作品', 1916, 588)
-
-  ctx.fillStyle = p.muted
-  ctx.font = `600 34px ${FONT_SANS}`
-  ctx.fillText(`${issue.stats.authors} 位创作者`, 1916, 686)
-
-  ctx.fillStyle = p.accent
-  ctx.font = `600 24px ${FONT_MONO}`
-  ctx.fillText('原作直链 · 指标透明 · #852 公式', 1916, 780)
-
-  // Tactical Star Reticles in Wings
-  for (const [sx, sy] of [
-    [590, 815],
-    [2345, 365],
-  ]) {
-    ctx.strokeStyle = p.amber
-    ctx.lineWidth = 4
-    ctx.beginPath()
-    ctx.moveTo(sx - 24, sy)
-    ctx.lineTo(sx + 24, sy)
-    ctx.moveTo(sx, sy - 24)
-    ctx.lineTo(sx, sy + 24)
-    ctx.stroke()
-    ctx.strokeStyle = p.accent
-    ctx.lineWidth = 2.5
-    ctx.strokeRect(sx - 12, sy - 12, 24, 24)
-  }
-
-  // Encode Master JPEG first, then derive both previews from the exact encoded master pixels!
-  const masterDataUrl = master.toDataURL('image/jpeg', 0.95)
-  const encodedMaster = await loadImage(masterDataUrl)
-
-  // Landscape Preview (1410 × 600 PNG)
-  const landCanvas = document.createElement('canvas')
-  landCanvas.width = 1410
-  landCanvas.height = 600
-  const lctx = landCanvas.getContext('2d')!
-  if (encodedMaster) lctx.drawImage(encodedMaster, 0, 0, 1410, 600)
-
-  // Square Preview (1080 × 1080 PNG, exact crop x=729..1809)
-  const sqCanvas = document.createElement('canvas')
-  sqCanvas.width = 1080
-  sqCanvas.height = 1080
-  const sctx = sqCanvas.getContext('2d')!
-  if (encodedMaster) sctx.drawImage(encodedMaster, centerLeft, 0, 1080, 1080, 0, 0, 1080, 1080)
-
-  return {
-    masterDataUrl,
-    landscapeDataUrl: landCanvas.toDataURL('image/png'),
-    squareDataUrl: sqCanvas.toDataURL('image/png'),
-  }
 }
 
 export function triggerDownload(dataUrl: string, filename: string) {

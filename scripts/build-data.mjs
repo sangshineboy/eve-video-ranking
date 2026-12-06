@@ -31,7 +31,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = path.join(ROOT, 'data')
 const ISSUES_DIR = path.join(DATA_DIR, 'issues')
 const EXPORTS_DIR = path.join(ROOT, 'exports')
+const COVERS_DIR = path.join(ROOT, 'public', 'assets', 'covers')
 const GENERATED_OUT = path.join(ROOT, 'src', 'data', 'generated', 'ranking-data.json')
+
+const COVER_EXTS = ['.jpg', '.jpeg', '.webp', '.png']
+
+function detectLocalCover(bvid) {
+  if (!bvid || !fs.existsSync(COVERS_DIR)) return ''
+  for (const ext of COVER_EXTS) {
+    const file = path.join(COVERS_DIR, `${bvid}${ext}`)
+    if (fs.existsSync(file)) {
+      return `./assets/covers/${bvid}${ext}`
+    }
+  }
+  return ''
+}
 
 const SHEET_WIDTHS = [6, 12, 8, 12, 15, 42, 16, 12, 6, 12, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 22, 42]
 
@@ -154,10 +168,10 @@ export function buildWeeklyProductionEpisode(issue, siteConfig, limit = 25) {
       source_url: 'https://www.bilibili.com/',
     },
     branding: {
-      producer: siteConfig.producer,
-      website_name: siteConfig.main_name || siteConfig.site_name,
-      website_url: siteConfig.site_url || siteConfig.main_url || '',
-      update_schedule: siteConfig.schedule,
+      producer: siteConfig.site_name,
+      website_name: siteConfig.site_name,
+      website_url: siteConfig.site_url || siteConfig.friend_links?.[0]?.url || '',
+      update_schedule: '全历史累计榜不定期刷新',
     },
   }
 }
@@ -211,6 +225,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     const shortTitle =
       note.short_title || (candidate.title.length > 28 ? `${candidate.title.slice(0, 27)}…` : candidate.title)
 
+    const detectedCover = detectLocalCover(raw.bvid)
     try {
       rankWorks([candidate])
       valid.push({
@@ -221,7 +236,7 @@ function processIssue(issueDef, editorial, siteConfig) {
         short_title: shortTitle,
         tags: note.tags || [],
         meme_ref: note.meme_ref || null,
-        cover_local: note.cover_local || candidate.cover_local || '',
+        cover_local: note.cover_local || candidate.cover_local || detectedCover,
         pic: candidate.pic || '',
       })
     } catch (err) {

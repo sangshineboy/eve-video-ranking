@@ -3,28 +3,27 @@ import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankedWork, RankingDataset, ThemeMode } from './types/ranking'
 import { Header } from './components/Header'
 import { RankingView } from './components/RankingView'
-import { ArchiveView } from './components/ArchiveView'
 import { RulesView } from './components/RulesView'
-import { StudioView } from './components/StudioView'
+import { FriendLinksView } from './components/FriendLinksView'
 import { ShareModal } from './components/ShareModal'
 
 const dataset = rawDataset as RankingDataset
 
+const THEME_STORAGE_KEY = 'eve-ranking-theme-v2'
+
 function getInitialTheme(): ThemeMode {
   try {
-    const saved = window.localStorage.getItem('eve-ranking-theme')
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
     // ignore storage errors
   }
-  return 'dark'
+  return 'light'
 }
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme)
   const [activeTab, setActiveTab] = useState<NavTab>('ranking')
-  const [currentIssueId, setCurrentIssueId] = useState<string>(dataset.issues[0]?.id || '')
-  const [hostImageSrc, setHostImageSrc] = useState<string>(dataset.site.host.image)
   const [notice, setNotice] = useState<string>('')
 
   // Share modal state
@@ -32,18 +31,25 @@ export default function App() {
   const [shareMode, setShareMode] = useState<'issue' | 'work'>('issue')
   const [shareWork, setShareWork] = useState<RankedWork | null>(null)
 
-  const currentIssue =
-    dataset.issues.find((i) => i.id === currentIssueId) || dataset.issues[0]
+  const currentIssue = dataset.issues[0]
+  const friendLinks = dataset.site.friend_links || []
 
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
-    try {
-      window.localStorage.setItem('eve-ranking-theme', theme)
-    } catch {
-      // ignore
-    }
   }, [theme])
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark'
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next)
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
 
   const notify = (msg: string) => {
     setNotice(msg)
@@ -74,12 +80,6 @@ export default function App() {
     notify(`已复制作品定位链接：#work-${bvid}`)
   }
 
-  const handleSelectIssue = (issueId: string) => {
-    setCurrentIssueId(issueId)
-    setActiveTab('ranking')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   const handleTabChange = (tab: NavTab) => {
     setActiveTab(tab)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -92,29 +92,18 @@ export default function App() {
         activeTab={activeTab}
         onTabChange={handleTabChange}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        issueCount={dataset.issues.length}
+        onToggleTheme={handleToggleTheme}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {activeTab === 'ranking' && currentIssue && (
           <RankingView
-            site={dataset.site}
             issue={currentIssue}
-            hostImageSrc={hostImageSrc}
             onOpenIssueShare={handleOpenIssueShare}
-            onOpenStudio={() => handleTabChange('studio')}
             onOpenRules={() => handleTabChange('rules')}
+            onOpenLinks={() => handleTabChange('links')}
             onShareWork={handleShareWork}
             onCopyPermalink={handleCopyPermalink}
-          />
-        )}
-
-        {activeTab === 'archive' && (
-          <ArchiveView
-            issues={dataset.issues}
-            currentIssueId={currentIssueId}
-            onSelectIssue={handleSelectIssue}
           />
         )}
 
@@ -125,73 +114,59 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'studio' && currentIssue && (
-          <StudioView
-            site={dataset.site}
-            issue={currentIssue}
-            theme={theme}
-            hostImageSrc={hostImageSrc}
-            onHostImageChange={setHostImageSrc}
-            onResetHostImage={() => {
-              setHostImageSrc(dataset.site.host.image)
-              notify('已恢复默认 EVE 全息舰长占位形象')
-            }}
-            onNotify={notify}
+        {activeTab === 'links' && (
+          <FriendLinksView
+            links={friendLinks}
+            onBackToRanking={() => handleTabChange('ranking')}
           />
         )}
       </main>
 
       {/* Footer */}
       <footer className="border-t border-slate-200 dark:border-sky-400/20 bg-white/75 dark:bg-[#050a14]/90 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-slate-500 dark:text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-500 dark:text-slate-400">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-sm">
               <span>{dataset.site.site_name}</span>
               <span className="font-mono-num text-[11px] font-normal text-sky-600 dark:text-sky-400">
-                // {dataset.site.producer}
+                // {dataset.site.site_en}
               </span>
             </div>
-            <p className="max-w-md leading-relaxed">{dataset.site.producer_bio}</p>
-            {dataset.site.qq_group && (
-              <p className="font-mono-num text-[11px] text-slate-400">
-                交流 / 军团招新 QQ 群：{dataset.site.qq_group} · Fly Safe o7
-              </p>
-            )}
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              作品版权归原作者所有，点击标题前往 B 站支持创作者。
+            </p>
           </div>
 
-          <div className="space-y-1.5 md:text-right">
-            <div className="flex flex-wrap md:justify-end gap-4 font-medium text-slate-700 dark:text-slate-300">
-              <button type="button" onClick={() => handleTabChange('archive')} className="hover:text-sky-500 cursor-pointer">
-                往期档案
-              </button>
-              <button type="button" onClick={() => handleTabChange('rules')} className="hover:text-sky-500 cursor-pointer">
-                计分与规则
-              </button>
-              <button type="button" onClick={() => handleTabChange('studio')} className="hover:text-sky-500 cursor-pointer">
-                封面工坊
-              </button>
-              {dataset.site.main_url && (
-                <a
-                  href={dataset.site.main_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-sky-500"
-                >
-                  {dataset.site.main_name}
-                </a>
-              )}
-              <a
-                href="https://github.com/lmy414/weekly-production"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-500"
-              >
-                参考：weekly-production
-              </a>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              {dataset.site.schedule} · 作品版权归原作者所有，点击标题前往 B 站支持创作者。
-            </p>
+          <div className="flex flex-wrap md:justify-end items-center gap-x-5 gap-y-1.5 font-medium text-slate-700 dark:text-slate-300">
+            <button
+              type="button"
+              onClick={() => handleTabChange('ranking')}
+              className="hover:text-sky-500 cursor-pointer"
+            >
+              视频排行榜
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTabChange('rules')}
+              className="hover:text-sky-500 cursor-pointer"
+            >
+              计分与规则
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTabChange('links')}
+              className="hover:text-sky-500 cursor-pointer"
+            >
+              友情链接
+            </button>
+            <a
+              href="https://github.com/lmy414/weekly-production"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-500 font-normal text-slate-500 dark:text-slate-400"
+            >
+              参考：weekly-production
+            </a>
           </div>
         </div>
       </footer>
@@ -205,7 +180,6 @@ export default function App() {
           issue={currentIssue}
           work={shareWork}
           theme={theme}
-          hostImageSrc={hostImageSrc}
           onClose={() => setShareOpen(false)}
           onNotify={notify}
         />

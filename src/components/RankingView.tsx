@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpDown, BookOpen, Filter, Search, X } from 'lucide-react'
-import type { RankedWork, RankingIssue, SiteConfig } from '../types/ranking'
+import { ArrowRight, ArrowUpDown, Filter, Link2, Search, X } from 'lucide-react'
+import type { RankedWork, RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
-import { TopThreePodium } from './TopThreePodium'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
 
@@ -11,23 +10,19 @@ type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date
 type LimitKey = 'all' | '25' | '10'
 
 interface RankingViewProps {
-  site: SiteConfig
   issue: RankingIssue
-  hostImageSrc: string
   onOpenIssueShare: () => void
-  onOpenStudio: () => void
   onOpenRules: () => void
+  onOpenLinks: () => void
   onShareWork: (work: RankedWork) => void
   onCopyPermalink: (bvid: string) => void
 }
 
 export function RankingView({
-  site,
   issue,
-  hostImageSrc,
   onOpenIssueShare,
-  onOpenStudio,
   onOpenRules,
+  onOpenLinks,
   onShareWork,
   onCopyPermalink,
 }: RankingViewProps) {
@@ -93,25 +88,17 @@ export function RankingView({
 
   return (
     <div className="space-y-8">
-      <HeroStage
-        site={site}
-        issue={issue}
-        hostImageSrc={hostImageSrc}
-        onOpenIssueShare={onOpenIssueShare}
-        onOpenStudio={onOpenStudio}
-      />
-
-      <TopThreePodium works={issue.works} />
+      <HeroStage issue={issue} onOpenIssueShare={onOpenIssueShare} />
 
       {/* Main Ranking + Sidebar */}
-      <section id="ranking-main" className="scroll-mt-24 pt-2">
+      <section id="ranking-main" className="scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
           <div>
             <p className="font-mono-num text-[11px] tracking-[0.2em] text-sky-600 dark:text-sky-400 uppercase">
               THE NEW EDEN LINEUP
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mt-0.5">
-              <span>本期完整主榜</span>
+              <span>历史视频完整主榜</span>
               <span className="font-mono-num text-sm px-2 py-0.5 bg-amber-400 text-slate-950 font-bold">
                 {String(filteredWorks.length).padStart(2, '0')}
               </span>
@@ -285,40 +272,35 @@ export function RankingView({
 
           {/* Right Sidebar */}
           <RankingSidebar
-            site={site}
             issue={issue}
-            onOpenIssueShare={onOpenIssueShare}
-            onOpenStudio={onOpenStudio}
             onSelectAuthor={handleSelectAuthor}
+            onOpenLinks={onOpenLinks}
           />
         </div>
       </section>
 
       {/* Closing Banner */}
-      <section className="hud-panel p-8 text-center bg-gradient-to-r from-sky-500/8 via-transparent to-amber-500/8">
+      <section className="hud-panel p-6 sm:p-8 text-center bg-gradient-to-r from-sky-500/8 via-transparent to-amber-500/8">
         <p className="font-mono-num text-[11px] tracking-[0.25em] text-sky-600 dark:text-sky-400 uppercase">
           FLY SAFE O7 · SUPPORT CREATORS
         </p>
-        <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="mt-2 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
           喜欢哪段新伊甸传奇，就去 B 站原片点个三连。
         </h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
           榜单仅作为聚合发现与历史存档入口，所有作品版权与荣耀归属每一位记录新伊甸的创作者。
         </p>
-        {site.main_url && (
-          <div className="mt-5">
-            <a
-              href={site.main_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold border border-sky-500/50 bg-sky-500/12 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>联动阅读：{site.main_name}</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        )}
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={onOpenLinks}
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors cursor-pointer"
+          >
+            <Link2 className="w-4 h-4" />
+            <span>浏览友情链接</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </section>
     </div>
   )

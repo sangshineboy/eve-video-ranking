@@ -1,34 +1,29 @@
-import { Download, FileSpreadsheet, ListOrdered, Sparkles, Users } from 'lucide-react'
-import type { RankingIssue, SiteConfig } from '../types/ranking'
+import { ArrowRight, FileSpreadsheet, Link2, ListOrdered, Users } from 'lucide-react'
+import type { RankingIssue } from '../types/ranking'
 import { formatObservedTime } from '../utils/format'
 
 interface RankingSidebarProps {
-  site: SiteConfig
   issue: RankingIssue
-  onOpenIssueShare: () => void
-  onOpenStudio: () => void
   onSelectAuthor: (author: string) => void
+  onOpenLinks: () => void
 }
 
 export function RankingSidebar({
-  site,
   issue,
-  onOpenIssueShare,
-  onOpenStudio,
   onSelectAuthor,
+  onOpenLinks,
 }: RankingSidebarProps) {
   const maxAuthorCount = issue.top_authors[0]?.count || 1
 
   return (
     <aside className="space-y-5 lg:sticky lg:top-24">
-      {/* Issue Editorial Note */}
+      {/* Ranking Overview & 口径 */}
       <section className="hud-panel overflow-hidden">
         <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100/90 dark:bg-sky-950/35 font-mono-num text-xs font-semibold text-slate-700 dark:text-sky-300 flex items-center justify-between">
-          <span>▧ 本期手记 & 口径</span>
-          <span>ISSUE {issue.number}</span>
+          <span>▧ 榜单说明 & 口径</span>
+          <span>ALL-TIME</span>
         </div>
         <div className="p-4 space-y-3.5">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">{issue.label}</h3>
           <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">{issue.intro}</p>
           <dl className="pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
             <div>
@@ -46,53 +41,12 @@ export function RankingSidebar({
               </dd>
             </div>
             <div>
-              <dt className="text-slate-400 text-[11px]">自动去噪 / 出品</dt>
+              <dt className="text-slate-400 text-[11px]">自动去噪</dt>
               <dd className="text-slate-800 dark:text-slate-200 mt-0.5">
-                剔除 {issue.stats.excluded_noise} 条非 EVE 噪音 · {site.producer}
+                已剔除 {issue.stats.excluded_noise} 条非 EVE 同名噪音
               </dd>
             </div>
           </dl>
-        </div>
-      </section>
-
-      {/* Quick Share Poster Box */}
-      <section className="hud-panel overflow-hidden">
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-sky-400/20 bg-slate-100/90 dark:bg-sky-950/35 font-mono-num text-xs font-semibold text-slate-700 dark:text-sky-300">
-          ▧ 把本期榜单带走
-        </div>
-        <div className="p-4 text-center space-y-3">
-          <div className="p-4 border border-sky-500/35 bg-gradient-to-br from-slate-900 via-[#0a162b] to-slate-950 text-white">
-            <span className="font-mono-num text-[10px] tracking-[0.2em] text-sky-400 block">
-              {site.site_name}
-            </span>
-            <strong className="font-mono-num text-4xl font-extrabold text-amber-400 block my-1">
-              #{issue.number}
-            </strong>
-            <span className="font-mono-num text-[11px] text-slate-300">
-              {issue.stats.total_works} 部作品 · {issue.date}
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            一键生成高清榜单长图与公众号 2.35:1 / 1:1 双裁切母版封面。
-          </p>
-          <div className="grid grid-cols-1 gap-2">
-            <button
-              type="button"
-              onClick={onOpenIssueShare}
-              className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>导出本期榜单长图</span>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenStudio}
-              className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>打开封面与长图工坊</span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -128,6 +82,24 @@ export function RankingSidebar({
             </button>
           ))}
         </div>
+      </section>
+
+      {/* Friend Links Page Entry */}
+      <section className="hud-panel overflow-hidden">
+        <button
+          type="button"
+          onClick={onOpenLinks}
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-xs font-semibold text-slate-700 dark:text-sky-300 hover:bg-sky-500/10 transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Link2 className="w-3.5 h-3.5 text-sky-500" />
+            <span>友情链接</span>
+          </span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-normal text-slate-500 dark:text-slate-400">
+            <span>前往查看</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </button>
       </section>
 
       {/* Quick TOC Directory */}

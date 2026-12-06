@@ -15,7 +15,6 @@ interface ShareModalProps {
   issue: RankingIssue
   work: RankedWork | null
   theme: ThemeMode
-  hostImageSrc: string
   onClose: () => void
   onNotify: (msg: string) => void
 }
@@ -27,7 +26,6 @@ export function ShareModal({
   issue,
   work,
   theme,
-  hostImageSrc,
   onClose,
   onNotify,
 }: ShareModalProps) {
@@ -48,9 +46,9 @@ export function ShareModal({
     if (mode === 'work' && work) {
       setQrUrl(work.source_url)
     } else {
-      setQrUrl(site.site_url || site.main_url || '')
+      setQrUrl(site.site_url || '')
     }
-  }, [open, mode, work, site.site_url, site.main_url])
+  }, [open, mode, work, site.site_url])
 
   useEffect(() => {
     if (!open) return
@@ -62,7 +60,6 @@ export function ShareModal({
             site,
             issue,
             theme: cardTheme,
-            hostImageSrc,
             work,
             qrEnabled,
             qrUrl,
@@ -71,7 +68,6 @@ export function ShareModal({
             site,
             issue,
             theme: cardTheme,
-            hostImageSrc,
             works: issue.works.slice(0, topN),
             subtitleLabel: `${issue.label} · Top ${topN}`,
             qrEnabled,
@@ -87,7 +83,7 @@ export function ShareModal({
     return () => {
       cancelled = true
     }
-  }, [open, mode, site, issue, work, cardTheme, topN, hostImageSrc, qrEnabled, qrUrl])
+  }, [open, mode, site, issue, work, cardTheme, topN, qrEnabled, qrUrl])
 
   if (!open) return null
 
@@ -125,7 +121,7 @@ export function ShareModal({
           <strong className="text-sm font-bold text-slate-900 dark:text-white min-w-0 truncate">
             {mode === 'work' && work
               ? `单条作品分享卡 · NO.${String(work.rank).padStart(2, '0')} ${work.bvid}`
-              : `整期榜单长图导出 · ISSUE #${issue.number}`}
+              : `历史视频榜单长图导出 · Top ${topN}`}
           </strong>
           <button
             type="button"

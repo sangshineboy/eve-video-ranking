@@ -1,26 +1,28 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-10T19:01:53.496+08:00",
+  "built_at": "2026-12-10T19:01:54.164+08:00",
   "site": {
     "site_name": "新伊甸视频榜",
     "site_en": "NEW EDEN VIDEO RANKING",
     "tagline": "星海留影，传奇上榜。",
-    "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》高热视频，公开计分明细、透明排榜归档。",
-    "producer": "EVE 曼努尔",
-    "producer_bio": "十年新伊甸老舰长（桑星程 / 曼努尔），纯用爱发电维护 EVE 梗指南与新伊甸视频档案。",
-    "qq_group": "684345223",
-    "schedule": "全历史总榜不定期刷新 · 常规周期榜筹备中",
+    "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》历史高热视频，按公开公式透明计分归档。",
     "site_url": "",
-    "main_name": "EVE 梗指南",
-    "main_url": "",
-    "bilibili_url": "",
-    "host": {
-      "id": "manuel-holo",
-      "name": "曼努尔（全息舰长）",
-      "badge": "HOST // MANUEL",
-      "image": "./assets/host/default.svg",
-      "note": "当前为 EVE 矢量全息舰长占位形象，可将透明 PNG 立绘放入 public/assets/host/ 并在此处替换路径。"
-    },
+    "friend_links": [
+      {
+        "name": "EVE 工具箱",
+        "url": "https://tools.xn--eve-0i3e503eduh.top/",
+        "display_host": "tools.eve梗指南.top",
+        "tag": "聚合导航",
+        "desc": "EVE 工具箱 · 新伊甸聚合导航，汇总常用 EVE 工具与实用网站。"
+      },
+      {
+        "name": "EVE 梗指南",
+        "url": "https://xn--eve-0i3e503eduh.top/",
+        "display_host": "eve梗指南.top",
+        "tag": "社区词典",
+        "desc": "收录 EVE Online 中文社区黑话、经典名场面与圈内典故。"
+      }
+    ],
     "qr": {
       "enabled": false,
       "source": "website",
@@ -51,8 +53,8 @@
     {
       "id": "eve-alltime-001",
       "number": "001",
-      "title": "新伊甸全历史热门视频榜（端游＋手游）",
-      "label": "创刊全历史特辑",
+      "title": "新伊甸历史热门视频榜（端游＋手游）",
+      "label": "全历史累计总榜",
       "metric_basis": "cumulative",
       "basis_label": "全历史累计榜",
       "period": {

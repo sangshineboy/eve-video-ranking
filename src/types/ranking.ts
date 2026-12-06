@@ -2,7 +2,7 @@ export type Platform = '端游' | '手游' | '待核'
 
 export type MetricBasis = 'cumulative' | 'weekly_delta'
 
-export type NavTab = 'ranking' | 'archive' | 'rules' | 'studio'
+export type NavTab = 'ranking' | 'rules' | 'links'
 
 export type ThemeMode = 'dark' | 'light'
 
@@ -88,26 +88,21 @@ export interface RankingIssue {
   works: RankedWork[]
 }
 
+export interface FriendLink {
+  name: string
+  url: string
+  display_host?: string
+  tag?: string
+  desc?: string
+}
+
 export interface SiteConfig {
   site_name: string
   site_en: string
   tagline: string
   sub_tagline: string
-  producer: string
-  producer_bio: string
-  qq_group: string
-  schedule: string
   site_url: string
-  main_name: string
-  main_url: string
-  bilibili_url: string
-  host: {
-    id: string
-    name: string
-    badge: string
-    image: string
-    note: string
-  }
+  friend_links: FriendLink[]
   qr: {
     enabled: boolean
     source: 'website' | 'original' | 'custom'
