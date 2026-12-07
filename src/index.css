@@ -40,6 +40,10 @@
       sans-serif;
   }
 
+  html:has(#friend-links-dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     margin: 0;
     background-color: var(--eve-bg);

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpDown, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
+import { ArrowRight, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
 import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
@@ -11,6 +11,8 @@ type LimitKey = 'all' | '25' | '10'
 type ViewMode = 'list' | 'grid' | 'grid3'
 
 const VIEW_MODE_STORAGE_KEY = 'eve-ranking-view-mode-v1'
+const SHOW_SCORE_STORAGE_KEY = 'eve-ranking-show-score-v1'
+const DOCKED_CONTROLS_TOP = 56
 
 function getInitialViewMode(): ViewMode {
   try {
@@ -20,6 +22,14 @@ function getInitialViewMode(): ViewMode {
     // ignore storage errors
   }
   return 'list'
+}
+
+function getInitialShowScore(): boolean {
+  try {
+    return window.localStorage.getItem(SHOW_SCORE_STORAGE_KEY) !== 'false'
+  } catch {
+    return true
+  }
 }
 
 const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
@@ -55,13 +65,13 @@ function readInitialFilters(validCategories: Set<string>) {
 interface RankingViewProps {
   issue: RankingIssue
   rulesHref: string
-  linksHref: string
+  onOpenFriendLinks: () => void
 }
 
 export function RankingView({
   issue,
   rulesHref,
-  linksHref,
+  onOpenFriendLinks,
 }: RankingViewProps) {
   const categories = useMemo(
     () => ['全部', ...Array.from(new Set(issue.works.map((w) => w.category)))],
@@ -77,8 +87,33 @@ export function RankingView({
   const [sortBy, setSortBy] = useState<SortKey>(initialFilters.sortBy)
   const [limit, setLimit] = useState<LimitKey>(initialFilters.limit)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
+  const [showScore, setShowScore] = useState(getInitialShowScore)
+  const [showDockedControls, setShowDockedControls] = useState(false)
   const [query, setQuery] = useState(initialFilters.query)
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const layoutControlsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const controls = layoutControlsRef.current
+    if (!controls) return
+
+    const mobile = window.matchMedia('(width < 48rem)')
+    let docked = false
+    const updateDock = () => {
+      const next = mobile.matches && controls.getBoundingClientRect().bottom <= DOCKED_CONTROLS_TOP
+      if (next === docked) return
+      docked = next
+      setShowDockedControls(next)
+    }
+
+    updateDock()
+    window.addEventListener('scroll', updateDock, { passive: true })
+    window.addEventListener('resize', updateDock)
+    return () => {
+      window.removeEventListener('scroll', updateDock)
+      window.removeEventListener('resize', updateDock)
+    }
+  }, [])
 
   // 用 replaceState 同步筛选条件到地址栏，不额外压入历史栈（不干扰浏览器返回），同时支持刷新与分享
   useEffect(() => {
@@ -104,6 +139,15 @@ export function RankingView({
     setViewMode(mode)
     try {
       window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode)
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  const handleChangeShowScore = (visible: boolean) => {
+    setShowScore(visible)
+    try {
+      window.localStorage.setItem(SHOW_SCORE_STORAGE_KEY, String(visible))
     } catch {
       // ignore storage errors
     }
@@ -157,6 +201,85 @@ export function RankingView({
     document.getElementById('ranking-main')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const layoutControls = (
+    <>
+      <select
+        aria-label="排序方式"
+        value={sortBy}
+        onChange={(e) => setSortBy(e.target.value as SortKey)}
+        className="min-h-7 shrink-0 border border-slate-300 bg-white px-1.5 text-xs text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+      >
+        <option value="score">综合得分</option>
+        <option value="view">按播放量</option>
+        <option value="like">按点赞数</option>
+        <option value="coin">按投币数</option>
+        <option value="favorite">按收藏数</option>
+        <option value="published_date">按最新发布</option>
+      </select>
+      <div
+        className="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0"
+        role="group"
+        aria-label="排布模式"
+      >
+        <button
+          type="button"
+          onClick={() => handleChangeViewMode('list')}
+          aria-pressed={viewMode === 'list'}
+          title="单排列表视图"
+          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            viewMode === 'list'
+              ? 'bg-sky-600 text-white'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          <List className="w-3.5 h-3.5 shrink-0" />
+          <span>单排</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => handleChangeViewMode('grid')}
+          aria-pressed={viewMode === 'grid'}
+          title="双排卡片视图"
+          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            viewMode === 'grid'
+              ? 'bg-sky-600 text-white'
+              : viewMode === 'grid3'
+                ? 'bg-sky-600 text-white md:bg-transparent md:text-slate-600 md:dark:text-slate-300 md:hover:text-slate-900 md:dark:hover:text-white'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+          <span>双排</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => handleChangeViewMode('grid3')}
+          aria-pressed={viewMode === 'grid3'}
+          title="三排卡片视图（电脑端）"
+          className={`hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            viewMode === 'grid3'
+              ? 'bg-sky-600 text-white'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          <Grid3x3 className="w-3.5 h-3.5 shrink-0" />
+          <span>三排</span>
+        </button>
+      </div>
+      {viewMode !== 'list' && (
+        <label className="inline-flex min-h-7 shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+          <input
+            type="checkbox"
+            checked={showScore}
+            onChange={(event) => handleChangeShowScore(event.target.checked)}
+            className="size-3.5 shrink-0 accent-sky-600 cursor-pointer"
+          />
+          显示得分
+        </label>
+      )}
+    </>
+  )
+
   return (
     <div className="space-y-5 sm:space-y-6">
       <HeroStage issue={issue} />
@@ -191,153 +314,101 @@ export function RankingView({
                 {/* Platform Filter */}
                 <div className="flex flex-wrap items-center gap-1 w-full sm:w-auto bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
                   {(['全部', '端游', '手游'] as PlatformFilter[]).map((p) => (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => setPlatform(p)}
-                      className={`flex-1 sm:flex-none whitespace-nowrap px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                        platform === p
-                          ? 'bg-sky-600 text-white'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {p === '全部'
-                        ? `全部 (${issue.stats.total_works})`
-                        : p === '端游'
-                          ? `端游 (${issue.stats.pc_works})`
-                          : `手游 (${issue.stats.mobile_works})`}
-                    </button>
-                  ))}
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setPlatform(p)}
+                        className={`flex-1 sm:flex-none whitespace-nowrap px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                          platform === p
+                            ? 'bg-sky-600 text-white'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {p === '全部'
+                          ? `全部 (${issue.stats.total_works})`
+                          : p === '端游'
+                            ? `端游 (${issue.stats.pc_works})`
+                            : `手游 (${issue.stats.mobile_works})`}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Search Input */}
+                  <label className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      ref={searchInputRef}
+                      type="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="搜标题、UP主、BV号、热梗… (按 / 聚焦)"
+                      className="w-full pl-9 pr-8 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        aria-label="清空搜索"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </label>
                 </div>
 
-                {/* Search Input */}
-                <label className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    ref={searchInputRef}
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="搜标题、UP主、BV号、热梗… (按 / 聚焦)"
-                    className="w-full pl-9 pr-8 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      onClick={() => setQuery('')}
-                      aria-label="清空搜索"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </label>
-              </div>
+                {/* Category + Sort + Limit Row */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 mr-1">
+                      <Filter className="w-3 h-3" />
+                      <span>类型</span>
+                    </span>
+                    {categories.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setCategory(cat)}
+                        className={`px-2.5 py-1 text-xs border transition-colors cursor-pointer ${
+                          category === cat
+                            ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold'
+                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-600'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
 
-              {/* Category + Sort + Limit Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 mr-1">
-                    <Filter className="w-3 h-3" />
-                    <span>类型</span>
-                  </span>
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setCategory(cat)}
-                      className={`px-2.5 py-1 text-xs border transition-colors cursor-pointer ${
-                        category === cat
-                          ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-600'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
-                  <label className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <ArrowUpDown className="w-3.5 h-3.5 text-sky-500" />
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
                     <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value as SortKey)}
+                      value={limit}
+                      onChange={(e) => setLimit(e.target.value as LimitKey)}
+                      aria-label="显示数量"
                       className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                     >
-                      <option value="score">综合得分（默认）</option>
-                      <option value="view">按播放量</option>
-                      <option value="like">按点赞数</option>
-                      <option value="coin">按投币数</option>
-                      <option value="favorite">按收藏数</option>
-                      <option value="published_date">按最新发布</option>
+                      <option value="all">显示全部</option>
+                      <option value="25">仅看 Top 25</option>
+                      <option value="10">仅看 Top 10</option>
                     </select>
-                  </label>
 
-                  <select
-                    value={limit}
-                    onChange={(e) => setLimit(e.target.value as LimitKey)}
-                    aria-label="显示数量"
-                    className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
-                  >
-                    <option value="all">显示全部</option>
-                    <option value="25">仅看 Top 25</option>
-                    <option value="10">仅看 Top 10</option>
-                  </select>
-
-                  <div
-                    className="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0"
-                    role="group"
-                    aria-label="排布模式"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleChangeViewMode('list')}
-                      aria-pressed={viewMode === 'list'}
-                      title="单排列表视图"
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                        viewMode === 'list'
-                          ? 'bg-sky-600 text-white'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      <List className="w-3.5 h-3.5 shrink-0" />
-                      <span>单排</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleChangeViewMode('grid')}
-                      aria-pressed={viewMode === 'grid'}
-                      title="双排卡片视图"
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                        viewMode === 'grid'
-                          ? 'bg-sky-600 text-white'
-                          : viewMode === 'grid3'
-                            ? 'bg-sky-600 text-white md:bg-transparent md:text-slate-600 md:dark:text-slate-300 md:hover:text-slate-900 md:dark:hover:text-white'
-                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-                      <span>双排</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleChangeViewMode('grid3')}
-                      aria-pressed={viewMode === 'grid3'}
-                      title="三排卡片视图（电脑端）"
-                      className={`hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                        viewMode === 'grid3'
-                          ? 'bg-sky-600 text-white'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      <Grid3x3 className="w-3.5 h-3.5 shrink-0" />
-                      <span>三排</span>
-                    </button>
+                    <div ref={layoutControlsRef} className={`flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full ${showDockedControls ? 'invisible md:visible' : ''}`}>
+                      {layoutControls}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+
+            {showDockedControls && (
+              <div
+                role="group"
+                aria-label="悬浮榜单显示选项"
+                style={{ top: DOCKED_CONTROLS_TOP }}
+                className="fixed right-3 z-30 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg md:hidden dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
+              >
+                {layoutControls}
+              </div>
+            )}
 
             {/* Caption Strip */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
@@ -380,6 +451,7 @@ export function RankingView({
                     displayRank={index + 1}
                     isFilteredRank={isFiltered}
                     layout={viewMode}
+                    showScore={viewMode === 'list' || showScore}
                     onSelectAuthor={handleSelectAuthor}
                   />
                 ))}
@@ -415,14 +487,16 @@ export function RankingView({
           榜单仅作为聚合发现与历史存档入口，所有作品版权与荣耀归属每一位记录新伊甸的创作者。
         </p>
         <div className="mt-5">
-          <a
-            href={linksHref}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors"
+          <button
+            type="button"
+            onClick={onOpenFriendLinks}
+            aria-haspopup="dialog"
+            className="inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold border border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/20 transition-colors"
           >
             <Link2 className="w-4 h-4" />
             <span>浏览友情链接</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </button>
         </div>
       </section>
     </div>

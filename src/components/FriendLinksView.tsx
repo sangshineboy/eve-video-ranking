@@ -25,49 +25,7 @@ export function FriendLinksView({ links, rankingHref }: FriendLinksViewProps) {
 
       {/* Links Grid */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {links.map((link) => (
-          <a
-            key={link.url}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hud-panel hud-card-hover min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-4 group"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="shrink-0 w-9 h-9 flex items-center justify-center border border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:border-amber-400 group-hover:text-amber-500 transition-colors">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate">
-                    {link.name}
-                  </h2>
-                </div>
-                {link.tag && (
-                  <span className="shrink-0 px-2 py-0.5 text-[11px] font-mono-num border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300">
-                    {link.tag}
-                  </span>
-                )}
-              </div>
-
-              {link.desc && (
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {link.desc}
-                </p>
-              )}
-            </div>
-
-            <div className="pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs">
-              <span className="font-mono-num text-slate-500 dark:text-slate-400 truncate">
-                {link.display_host || link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-              </span>
-              <span className="shrink-0 inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 group-hover:underline">
-                <span>访问站点</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </a>
-        ))}
+        <FriendLinkCards links={links} />
       </section>
 
       {/* Back Link */}
@@ -82,4 +40,50 @@ export function FriendLinksView({ links, rankingHref }: FriendLinksViewProps) {
       </div>
     </div>
   )
+}
+
+export function FriendLinkCards({ links }: { links: FriendLink[] }) {
+  return links.map((link) => (
+    <a
+      key={link.url}
+      href={link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hud-panel hud-card-hover min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-4 group"
+    >
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="shrink-0 w-9 h-9 flex items-center justify-center border border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:border-amber-400 group-hover:text-amber-500 transition-colors">
+              <Compass className="w-4 h-4" />
+            </div>
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors wrap-anywhere">
+              {link.name}
+            </h3>
+          </div>
+          {link.tag && (
+            <span className="shrink-0 px-2 py-0.5 text-[11px] font-mono-num border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+              {link.tag}
+            </span>
+          )}
+        </div>
+
+        {link.desc && (
+          <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {link.desc}
+          </p>
+        )}
+      </div>
+
+      <div className="pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 text-xs">
+        <span className="font-mono-num text-slate-500 dark:text-slate-400 truncate">
+          {link.display_host || link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+        </span>
+        <span className="shrink-0 inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 group-hover:underline">
+          <span>访问站点</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </span>
+      </div>
+    </a>
+  ))
 }

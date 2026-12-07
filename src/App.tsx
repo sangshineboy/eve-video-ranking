@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { Header } from './components/Header'
 import { RankingView } from './components/RankingView'
 import { RulesView } from './components/RulesView'
 import { FriendLinksView } from './components/FriendLinksView'
+import { FriendLinksDialog } from './components/FriendLinksDialog'
+import { VisitorStats } from './components/VisitorStats'
 import {
   applyThemeToDocument,
   readSyncedTheme,
@@ -20,6 +22,8 @@ interface AppProps {
 
 export default function App({ page = 'ranking' }: AppProps) {
   const [theme, setTheme] = useState<ThemeMode>(readSyncedTheme)
+  const friendLinksDialog = useRef<HTMLDialogElement>(null)
+  const openFriendLinks = () => friendLinksDialog.current?.showModal()
 
   const currentIssue = dataset.issues[0]
   const friendLinks = dataset.site.friend_links || []
@@ -77,6 +81,7 @@ export default function App({ page = 'ranking' }: AppProps) {
         pageHrefs={pageHrefs}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onOpenFriendLinks={openFriendLinks}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5">
@@ -84,7 +89,7 @@ export default function App({ page = 'ranking' }: AppProps) {
           <RankingView
             issue={currentIssue}
             rulesHref={pageHrefs.rules}
-            linksHref={pageHrefs.links}
+            onOpenFriendLinks={openFriendLinks}
           />
         )}
 
@@ -125,9 +130,9 @@ export default function App({ page = 'ranking' }: AppProps) {
             <a href={pageHrefs.rules} className="hover:text-sky-500">
               计分规则
             </a>
-            <a href={pageHrefs.links} className="hover:text-sky-500">
+            <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
               友情链接
-            </a>
+            </button>
             {dataset.site.github_url && (
               <a
                 href={dataset.site.github_url}
@@ -156,7 +161,11 @@ export default function App({ page = 'ranking' }: AppProps) {
             </a>
           </div>
         </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+          <VisitorStats />
+        </div>
       </footer>
+      <FriendLinksDialog ref={friendLinksDialog} links={friendLinks} />
     </div>
   )
 }
