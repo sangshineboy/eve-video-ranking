@@ -72,7 +72,7 @@ export function VisitorStats() {
         <>
           <span className="whitespace-nowrap">今日访问 <b className="font-mono-num">{counts.page_pv.toLocaleString('zh-CN')}</b> 次</span>
           <span className="whitespace-nowrap">总访问 <b className="font-mono-num">{counts.site_pv.toLocaleString('zh-CN')}</b> 次</span>
-          <span className="whitespace-nowrap">总访客 <b className="font-mono-num">{counts.site_uv.toLocaleString('zh-CN')}</b> 人</span>
+          <span className="whitespace-nowrap">估算访客 <b className="font-mono-num">{counts.site_uv.toLocaleString('zh-CN')}</b> 人</span>
         </>
       ) : (
         <span>{counts === null ? '访问统计暂不可用' : '正在加载访问统计…'}</span>

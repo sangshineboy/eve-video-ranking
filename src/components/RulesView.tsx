@@ -34,7 +34,7 @@ export function RulesView({ rule, rankingHref }: RulesViewProps) {
           HOW THE RANKING WORKS · {rule.id}
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          好作品值得被看见，怎么算也全部写清楚。
+          收录与计分
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
           沿用 <code className="font-mono-num">weekly-production</code> 独立实现的周刊哔哩哔哩排行榜 #852 主榜综合公式，公开全部五个修正系数、舍入细节、同分规则与去噪口径。
@@ -99,9 +99,12 @@ export function RulesView({ rule, rankingHref }: RulesViewProps) {
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">5. EVE 相关性去噪与平台划分</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">5. 收录范围与数据快照</h2>
               <p className="text-xs sm:text-sm">
-                收录对象为 B 站上围绕《EVE Online》（欧服宁静 / 国服晨曦、曙光）及官方授权手游《星战前夜：无烬星河》创作的视频。脚本内置白名单与关键词过滤，自动剔除同名歌手 Eve、星刃（伊芙）、寄生前夜等无关噪音；同时通过关键词、创作者与发布时间规则划分「端游」与「手游」，并支持通过 <code className="font-mono-num">data/editorial.json</code> 人工复核覆盖。
+                榜单结合关键词检索和人工整理收录 B 站 EVE 视频，覆盖端游和手游《星战前夜：无烬星河》。部分作品可能遗漏。排名以榜单所示时间的公开指标快照为准。
+              </p>
+              <p className="text-xs sm:text-sm">
+                综合得分用于比较样本中的互动热度。简介整理自视频内容和笔记，战史、录音与玩家争议中的说法应结合原片和其他资料核对。
               </p>
             </section>
 

@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import {
   ChevronDown,
   ChevronUp,
@@ -7,13 +7,9 @@ import {
   Tag,
 } from 'lucide-react'
 import type { RankedWork } from '../types/ranking'
+import { openBilibiliCover } from '../utils/bilibiliLink'
 import { formatCompact, formatDuration, formatNumber, formatObservedTime } from '../utils/format'
 import { VideoThumbnail } from './VideoThumbnail'
-
-function setCoverLinkTarget(event: MouseEvent<HTMLAnchorElement>) {
-  const openInCurrentTab = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches
-  event.currentTarget.target = openInCurrentTab ? '_self' : '_blank'
-}
 
 function BiliLikeIcon({ className }: { className?: string }) {
   return (
@@ -130,7 +126,7 @@ export function WorkCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`前往 B 站观看：${work.title}`}
-            onClick={setCoverLinkTarget}
+            onClick={(event) => openBilibiliCover(event, work.aid)}
             className="block"
           >
             <VideoThumbnail work={work} compact hideTopMeta />
@@ -365,7 +361,7 @@ export function WorkCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`前往 B 站观看：${work.title}`}
-            onClick={setCoverLinkTarget}
+            onClick={(event) => openBilibiliCover(event, work.aid)}
             className="block"
           >
             <VideoThumbnail work={work} />

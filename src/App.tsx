@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
+import { BackToRanking } from './components/BackToRanking'
 import { Header } from './components/Header'
 import { RankingView } from './components/RankingView'
 import { RulesView } from './components/RulesView'
 import { FriendLinksView } from './components/FriendLinksView'
 import { FriendLinksDialog } from './components/FriendLinksDialog'
+import { SiteNotices } from './components/SiteNotices'
 import { VisitorStats } from './components/VisitorStats'
 import {
   applyThemeToDocument,
@@ -27,6 +29,8 @@ export default function App({ page = 'ranking' }: AppProps) {
 
   const currentIssue = dataset.issues[0]
   const friendLinks = dataset.site.friend_links || []
+  const repositoryUrl = dataset.site.github_url?.replace(/\/$/, '')
+  const feedbackHref = repositoryUrl && `${repositoryUrl}/issues/new`
 
   const rootPrefix = page === 'ranking' ? './' : '../'
   const pageHrefs: Record<NavTab, string> = {
@@ -119,7 +123,7 @@ export default function App({ page = 'ranking' }: AppProps) {
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              作品版权归原作者所有，点击标题前往 B 站支持创作者。
+              玩家独立维护的非官方站点。榜单依据已收录视频的公开数据快照计算，简介由站方整理。视频、封面等素材的权利归各自权利人，点击封面或标题可访问 B 站原片。
             </p>
           </div>
 
@@ -128,8 +132,9 @@ export default function App({ page = 'ranking' }: AppProps) {
               首页
             </a>
             <a href={pageHrefs.rules} className="hover:text-sky-500">
-              计分规则
+              收录与计分
             </a>
+            <SiteNotices feedbackHref={feedbackHref} />
             <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
               友情链接
             </button>
@@ -161,10 +166,11 @@ export default function App({ page = 'ranking' }: AppProps) {
             </a>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+        <div className={`max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pb-4 ${page === 'ranking' ? 'pr-[4.5rem] 2xl:pr-8' : 'pr-4 sm:pr-6 lg:pr-8'}`}>
           <VisitorStats />
         </div>
       </footer>
+      {page === 'ranking' && currentIssue && <BackToRanking />}
       <FriendLinksDialog ref={friendLinksDialog} links={friendLinks} />
     </div>
   )

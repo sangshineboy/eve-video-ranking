@@ -58,17 +58,6 @@ function beijingIso(date = new Date()) {
   return shifted.toISOString().replace('Z', '+08:00')
 }
 
-function makeFallbackSummary(raw, platform, category) {
-  const cleanDesc = String(raw.desc || '')
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-  if (cleanDesc.length >= 16) {
-    return cleanDesc.length > 78 ? `${cleanDesc.slice(0, 77)}…` : cleanDesc
-  }
-  return `收录于新伊甸视频榜的${platform}「${category}」高热作品，点击标题前往 B 站观看完整原片。`
-}
-
 function toSheetRows(list) {
   const header = [
     '名次',
@@ -221,11 +210,11 @@ function processIssue(issueDef, editorial, siteConfig) {
 
     const platform = note.platform || raw.platform || classifyPlatform(candidate)
     const category = note.category || classifyCategory(candidate)
-    const summary = note.summary || makeFallbackSummary(candidate, platform, category)
+    const summary = note.summary?.trim() || '暂无内容简介。'
     const shortTitle =
       note.short_title || (candidate.title.length > 28 ? `${candidate.title.slice(0, 27)}…` : candidate.title)
 
-    const detectedCover = detectLocalCover(raw.bvid)
+    const coverLocal = note.hide_cover ? '' : note.cover_local || candidate.cover_local || detectLocalCover(raw.bvid)
     try {
       rankWorks([candidate])
       valid.push({
@@ -236,8 +225,8 @@ function processIssue(issueDef, editorial, siteConfig) {
         short_title: shortTitle,
         tags: note.tags || [],
         meme_ref: note.meme_ref || null,
-        cover_local: note.cover_local || candidate.cover_local || detectedCover,
-        pic: candidate.pic || '',
+        cover_local: coverLocal,
+        pic: note.hide_cover ? '' : candidate.pic || '',
       })
     } catch (err) {
       skipped.push({ bvid: raw.bvid, title: raw.title || '', reason: err.message })

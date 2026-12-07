@@ -13,6 +13,11 @@ type ViewMode = 'list' | 'grid' | 'grid3'
 const VIEW_MODE_STORAGE_KEY = 'eve-ranking-view-mode-v1'
 const SHOW_SCORE_STORAGE_KEY = 'eve-ranking-show-score-v1'
 const DOCKED_CONTROLS_TOP = 56
+const snapshotDateFormat = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  dateStyle: 'medium',
+  timeStyle: 'short',
+})
 
 function getInitialViewMode(): ViewMode {
   try {
@@ -292,11 +297,15 @@ export function RankingView({
               THE NEW EDEN LINEUP
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mt-0.5">
-              <span>历史视频完整主榜</span>
+              <span>EVE 历史热门视频榜</span>
               <span className="font-mono-num text-sm px-2 py-0.5 bg-amber-400 text-slate-950 font-bold">
-                {String(filteredWorks.length).padStart(2, '0')}
+                <span className="sr-only">本期收录作品数 </span>
+                {issue.stats.total_works}
               </span>
             </h2>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              数据快照 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
+            </p>
           </div>
           <a
             href={rulesHref}
@@ -334,27 +343,31 @@ export function RankingView({
                   </div>
 
                   {/* Search Input */}
-                  <label className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
+                    <Search aria-hidden="true" className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       ref={searchInputRef}
                       type="search"
+                      aria-label="搜索视频"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="搜标题、UP主、BV号、热梗… (按 / 聚焦)"
-                      className="w-full pl-9 pr-8 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
+                      className="w-full pl-9 pr-8 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 [&::-webkit-search-cancel-button]:hidden"
                     />
                     {query && (
                       <button
                         type="button"
-                        onClick={() => setQuery('')}
+                        onClick={() => {
+                          setQuery('')
+                          searchInputRef.current?.focus()
+                        }}
                         aria-label="清空搜索"
                         className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X aria-hidden="true" className="w-3.5 h-3.5" />
                       </button>
                     )}
-                  </label>
+                  </div>
                 </div>
 
                 {/* Category + Sort + Limit Row */}
@@ -404,7 +417,7 @@ export function RankingView({
                 role="group"
                 aria-label="悬浮榜单显示选项"
                 style={{ top: DOCKED_CONTROLS_TOP }}
-                className="fixed right-3 z-30 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg md:hidden dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
+                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg md:hidden dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
               >
                 {layoutControls}
               </div>
@@ -484,7 +497,7 @@ export function RankingView({
           喜欢哪段新伊甸传奇，就去 B 站原片点个三连。
         </h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
-          榜单仅作为聚合发现与历史存档入口，所有作品版权与荣耀归属每一位记录新伊甸的创作者。
+          在榜单里发现作品，点封面或标题即可前往 B 站原片。
         </p>
         <div className="mt-5">
           <button
