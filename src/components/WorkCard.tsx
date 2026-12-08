@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ChevronDown,
   ChevronUp,
@@ -7,9 +7,57 @@ import {
   Tag,
 } from 'lucide-react'
 import type { RankedWork } from '../types/ranking'
-import { openBilibiliCover } from '../utils/bilibiliLink'
-import { formatCompact, formatDuration, formatNumber, formatObservedTime } from '../utils/format'
+import { openBilibiliVideo } from '../utils/bilibiliLink'
+import { formatCompact, formatDuration, formatNumber } from '../utils/format'
 import { VideoThumbnail } from './VideoThumbnail'
+
+interface GridSummaryProps {
+  id: string
+  summary: string
+  isDenseGrid: boolean
+  expanded: boolean
+  onToggle: () => void
+}
+
+function GridSummary({ id, summary, isDenseGrid, expanded, onToggle }: GridSummaryProps) {
+  const paragraphRef = useRef<HTMLParagraphElement>(null)
+  const [overflowing, setOverflowing] = useState(false)
+
+  useEffect(() => {
+    const paragraph = paragraphRef.current
+    if (!paragraph || expanded) return
+
+    const measure = () => setOverflowing(paragraph.scrollHeight > paragraph.clientHeight + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(paragraph)
+    return () => observer.disconnect()
+  }, [expanded, summary])
+
+  return (
+    <div className={isDenseGrid ? 'hidden md:block' : 'hidden sm:block'}>
+      <p
+        ref={paragraphRef}
+        id={id}
+        className={`mt-1.5 min-h-[2.45rem] wrap-anywhere whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300 ${expanded ? '' : 'line-clamp-2'}`}
+      >
+        {summary}
+      </p>
+      {(overflowing || expanded) && (
+        <button
+          type="button"
+          aria-controls={id}
+          aria-expanded={expanded}
+          onClick={onToggle}
+          className="ml-auto mt-0.5 flex min-h-7 cursor-pointer items-center gap-1 px-1 text-xs font-medium text-sky-700 hover:underline dark:text-sky-300"
+        >
+          {expanded ? '收起' : '展开'}
+          {expanded ? <ChevronUp aria-hidden="true" className="size-3" /> : <ChevronDown aria-hidden="true" className="size-3" />}
+        </button>
+      )}
+    </div>
+  )
+}
 
 function BiliLikeIcon({ className }: { className?: string }) {
   return (
@@ -57,16 +105,20 @@ export function WorkCard({
   showScore,
   onSelectAuthor,
 }: WorkCardProps) {
-  const [expanded, setExpanded] = useState(false)
-  const [summaryExpanded, setSummaryExpanded] = useState(false)
+  const [openPanel, setOpenPanel] = useState<'score' | 'summary' | null>(null)
+  const expanded = openPanel === 'score'
+  const summaryExpanded = openPanel === 'summary'
+  const togglePanel = (panel: 'score' | 'summary') => {
+    setOpenPanel((current) => current === panel ? null : panel)
+  }
   const summaryId = `work-summary-${work.bvid}`
-  const hideSummaryAction = layout === 'grid3' ? 'lg:hidden' : 'sm:hidden'
+  const hideSummaryAction = layout === 'grid3' ? 'md:hidden' : 'sm:hidden'
   const summaryButton = (
     <button
       type="button"
       aria-expanded={summaryExpanded}
       aria-controls={summaryId}
-      onClick={() => setSummaryExpanded((value) => !value)}
+      onClick={() => togglePanel('summary')}
       className={`ml-auto inline-flex min-h-8 shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-sky-700 dark:text-sky-300 hover:text-sky-600 dark:hover:text-sky-200 cursor-pointer ${hideSummaryAction}`}
     >
       {summaryExpanded ? '收起简介' : '简介'}
@@ -75,7 +127,7 @@ export function WorkCard({
   )
   const summaryPanel = (
     <div id={summaryId} hidden={!summaryExpanded} className={hideSummaryAction}>
-      <p className="mt-2 border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed wrap-anywhere text-slate-700 dark:border-slate-800 dark:bg-[#070d19] dark:text-slate-300">
+      <p className="mt-2 border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed wrap-anywhere whitespace-pre-line text-slate-700 dark:border-slate-800 dark:bg-[#070d19] dark:text-slate-300">
         {work.summary}
       </p>
     </div>
@@ -114,6 +166,7 @@ export function WorkCard({
 
   if (layout === 'grid' || layout === 'grid3') {
     const isDenseGrid = layout === 'grid3'
+    const publishedMonth = work.published_date.slice(0, 7)
     return (
       <article
         id={`work-${work.bvid}`}
@@ -126,18 +179,28 @@ export function WorkCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`前往 B 站观看：${work.title}`}
-            onClick={(event) => openBilibiliCover(event, work.aid)}
+            onClick={(event) => openBilibiliVideo(event, work.aid)}
             className="block"
           >
             <VideoThumbnail work={work} compact hideTopMeta />
           </a>
 
-          <div className="pointer-events-none absolute top-1.5 left-1.5 z-30 flex items-center gap-1">
-            <span
-              className={`font-mono-num px-1.5 py-0.5 text-[11px] sm:text-xs font-extrabold leading-none shadow-sm ${rankBadgeClass}`}
-            >
-              #{String(work.rank).padStart(2, '0')}
-            </span>
+          <div className="pointer-events-none absolute top-1.5 left-1.5 z-30 flex flex-col items-start gap-1 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-1">
+              <span
+                className={`font-mono-num px-1.5 py-0.5 text-[11px] sm:text-xs font-extrabold leading-none shadow-sm ${rankBadgeClass}`}
+              >
+                #{String(work.rank).padStart(2, '0')}
+              </span>
+              {publishedMonth && (
+                <time
+                  dateTime={work.published_date}
+                  className="font-mono-num border border-slate-700/80 bg-slate-950/85 px-1 py-0.5 text-[10px] leading-none whitespace-nowrap text-slate-100"
+                >
+                  {publishedMonth}
+                </time>
+              )}
+            </div>
             {isFilteredRank && displayRank !== work.rank && (
               <span className="font-mono-num text-[10px] px-1 py-0.5 bg-slate-950/85 text-sky-300 border border-sky-400/40 leading-none">
                 筛#{displayRank}
@@ -170,6 +233,7 @@ export function WorkCard({
               href={work.source_url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(event) => openBilibiliVideo(event, work.aid)}
               className="hover:text-sky-600 dark:hover:text-sky-400 hover:underline underline-offset-4 transition-colors"
             >
               {work.title}
@@ -198,13 +262,13 @@ export function WorkCard({
           {!showScore && summaryPanel}
 
           {/* Inline summary on wider screens */}
-          <div className={isDenseGrid ? 'hidden lg:block' : 'hidden sm:block'}>
-            <p className={`mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 ${
-              isDenseGrid ? 'min-h-[2.4rem]' : 'min-h-[2.45rem]'
-            }`}>
-              {work.summary}
-            </p>
-          </div>
+          <GridSummary
+            id={`${summaryId}-inline`}
+            summary={work.summary}
+            isDenseGrid={isDenseGrid}
+            expanded={summaryExpanded}
+            onToggle={() => togglePanel('summary')}
+          />
 
           {/* Score + Compact Metrics */}
           {showScore && (
@@ -249,7 +313,8 @@ export function WorkCard({
             <div className="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-1.5">
               <button
                 type="button"
-                onClick={() => setExpanded((prev) => !prev)}
+                aria-expanded={expanded}
+                onClick={() => togglePanel('score')}
                 className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer whitespace-nowrap"
               >
                 {expanded ? <ChevronUp className="w-3 h-3 shrink-0" /> : <ChevronDown className="w-3 h-3 shrink-0" />}
@@ -310,8 +375,7 @@ export function WorkCard({
                 })}
               </div>
 
-              <div className="flex items-center justify-between gap-1 pt-1 border-t border-slate-200 dark:border-slate-800 text-[10px] text-slate-400 font-mono-num">
-                <span className="truncate">{work.published_date}</span>
+              <div className="flex justify-end pt-1 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono-num">
                 <button
                   type="button"
                   onClick={() => navigator.clipboard?.writeText(work.bvid)}
@@ -361,7 +425,7 @@ export function WorkCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`前往 B 站观看：${work.title}`}
-            onClick={(event) => openBilibiliCover(event, work.aid)}
+            onClick={(event) => openBilibiliVideo(event, work.aid)}
             className="block"
           >
             <VideoThumbnail work={work} />
@@ -414,6 +478,7 @@ export function WorkCard({
               href={work.source_url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(event) => openBilibiliVideo(event, work.aid)}
               className="hover:text-sky-600 dark:hover:text-sky-400 hover:underline underline-offset-4 transition-colors"
             >
               {work.title}
@@ -431,22 +496,26 @@ export function WorkCard({
               UP主 / <span className="font-medium text-slate-700 dark:text-slate-200">{work.author}</span>
             </button>
             <span className="font-mono-num text-[11px] text-slate-400">{work.bvid}</span>
-            {work.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {work.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[10px] px-1.5 py-0.2 bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400"
-                  >
-                    #{tag}
-                  </span>
-                ))}
+            {work.tags.length > 0 ? (
+              <div className={`flex min-w-0 items-center gap-2 ${showScore ? '' : 'basis-full sm:basis-auto'}`}>
+                <div className="flex min-w-0 flex-wrap gap-1">
+                  {work.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] px-1.5 py-0.2 wrap-anywhere bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                {!showScore && summaryButton}
               </div>
-            )}
+            ) : !showScore && summaryButton}
           </div>
+          {!showScore && summaryPanel}
 
           {/* Public Summary */}
-          <p className="mt-2.5 hidden sm:block text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-2.5 hidden wrap-anywhere whitespace-pre-line sm:block text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
             {work.summary}
           </p>
 
@@ -505,35 +574,34 @@ export function WorkCard({
           )}
 
           {/* Expandable Full Metrics & P/A/B/C/D Audit Panel */}
-          <div className="mt-3">
+          <div className={showScore ? 'mt-3' : 'hidden'}>
             <div className="flex items-center justify-between gap-1.5 sm:block">
-              <button
-                type="button"
-                onClick={() => setExpanded((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer"
-              >
-                {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                <span className="sm:hidden">{expanded ? '收起拆解' : '计分拆解'}</span>
-                <span className="hidden sm:inline">{expanded ? '收起完整指标与 P/A/B/C/D 计分拆解' : '查看完整指标与 P/A/B/C/D 计分拆解'}</span>
-              </button>
-              {summaryButton}
+              {showScore && (
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => togglePanel('score')}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer"
+                >
+                  {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  <span className="sm:hidden">{expanded ? '收起拆解' : '计分拆解'}</span>
+                  <span className="hidden sm:inline">{expanded ? '收起完整指标与 P/A/B/C/D 计分拆解' : '查看完整指标与 P/A/B/C/D 计分拆解'}</span>
+                </button>
+              )}
+              {showScore && summaryButton}
             </div>
-            {summaryPanel}
+            {showScore && summaryPanel}
 
-            {expanded && (
+            {showScore && expanded && (
               <div className="mt-3 p-3.5 bg-slate-50 dark:bg-[#070d19] border border-slate-200 dark:border-sky-500/25 space-y-3 text-xs">
                 {/* All 7 Metrics */}
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono-num text-slate-600 dark:text-slate-300">
-                  {showScore && <span>播放 V: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.view)}</b></span>}
+                  <span>播放 V: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.view)}</b></span>
                   <span>评论 R: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.reply)}</b></span>
                   <span>弹幕 M: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.danmaku)}</b></span>
-                  {showScore && (
-                    <>
-                      <span>收藏 F: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.favorite)}</b></span>
-                      <span>投币 K: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.coin)}</b></span>
-                      <span>点赞: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.like)}</b></span>
-                    </>
-                  )}
+                  <span>收藏 F: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.favorite)}</b></span>
+                  <span>投币 K: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.coin)}</b></span>
+                  <span>点赞: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.like)}</b></span>
                   <span>分享: <b className="text-slate-900 dark:text-white">{formatNumber(work.metrics.share)}</b></span>
                   <span>分P N: <b className="text-slate-900 dark:text-white">{work.part_count}</b></span>
                 </div>
@@ -561,11 +629,9 @@ export function WorkCard({
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                     <span>乘以 D ({work.breakdown.D}) 前四项加权占比</span>
-                    {showScore && (
-                      <span className="font-mono-num">
-                        取整前：{work.breakdown.rawScore.toLocaleString('zh-CN')} → {formatNumber(work.score)}
-                      </span>
-                    )}
+                    <span className="font-mono-num">
+                      取整前：{work.breakdown.rawScore.toLocaleString('zh-CN')} → {formatNumber(work.score)}
+                    </span>
                   </div>
                   <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
                     {terms.map((t) => {
@@ -592,8 +658,7 @@ export function WorkCard({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 font-mono-num">
-                  <span>观测时间：{formatObservedTime(work.observed_at)}</span>
+                <div className="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono-num">
                   <button
                     type="button"
                     onClick={() => navigator.clipboard?.writeText(work.bvid)}

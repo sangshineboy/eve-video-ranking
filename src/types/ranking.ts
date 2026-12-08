@@ -48,8 +48,7 @@ export interface RankedWork {
   observed_at: string
   duration: number
   part_count: number
-  pic: string
-  cover_local: string
+  web_cover_url: string
   metrics: WorkMetrics
   breakdown: ScoreBreakdown
 }
@@ -62,6 +61,7 @@ export interface IssueStats {
   authors: number
   total_views: number
   excluded_noise: number
+  excluded_low_views?: number
   skipped_invalid: number
 }
 
@@ -71,6 +71,7 @@ export interface RankingIssue {
   title: string
   label: string
   metric_basis: MetricBasis
+  minimum_views?: number
   basis_label: string
   period: {
     begin: string
@@ -103,6 +104,13 @@ export interface SiteConfig {
   sub_tagline: string
   site_url: string
   github_url?: string
+  feedback?: {
+    video_url?: string
+    qq_group?: {
+      number: string
+      url: string
+    }
+  }
   friend_links: FriendLink[]
   qr: {
     enabled: boolean

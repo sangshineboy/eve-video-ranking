@@ -3,17 +3,16 @@ import type { MouseEvent } from 'react'
 const WEB_FALLBACK_DELAY_MS = 2000
 let cancelPendingFallback: (() => void) | undefined
 
-export function openBilibiliCover(event: MouseEvent<HTMLAnchorElement>, aid: number) {
+export function openBilibiliVideo(event: MouseEvent<HTMLAnchorElement>, aid: number) {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
 
   const { userAgent, maxTouchPoints } = navigator
   const android = /Android/i.test(userAgent)
   const ios = /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1)
-  const mobile = android || ios || window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches
-  const link = event.currentTarget
-  link.target = mobile ? '_self' : '_blank'
   if (!android && !ios) return
 
+  const link = event.currentTarget
+  link.target = '_self'
   const webUrl = new URL(link.href)
   if (webUrl.origin !== 'https://www.bilibili.com' || !webUrl.pathname.startsWith('/video/') || !Number.isSafeInteger(aid) || aid <= 0) return
 

@@ -36,7 +36,7 @@ export function RankingSidebar({
               <dd className="text-slate-800 dark:text-slate-200 mt-0.5">{issue.basis_label} · #852 综合公式</dd>
             </div>
             <div>
-              <dt className="text-slate-400 text-[11px]">实测数据观测时间</dt>
+              <dt className="text-slate-400 text-[11px]">最近采集时间</dt>
               <dd className="font-mono-num text-slate-800 dark:text-slate-200 mt-0.5">
                 {formatObservedTime(issue.observed_at)}
               </dd>

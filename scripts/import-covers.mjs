@@ -1,11 +1,11 @@
 /**
- * B 站视频封面清单导出 & 唧唧 (JiJiDown) 下载封面自动归档脚本
+ * B 站视频封面本机归档与清单导出脚本
  *
  * 用法：
  *   1) 仅生成/刷新待补封面清单：
  *      node scripts/import-covers.mjs
  *
- *   2) 从唧唧下载目录自动匹配并归档到 public/assets/covers/<bvid>.<ext>（不删除原文件）：
+ *   2) 从本地下载目录自动匹配并归档到 cover-archive/<bvid>.<ext>（不删除原文件）：
  *      node scripts/import-covers.mjs --from "D:\Downloads\JiJiDown"
  *
  *   3) 仅预览匹配结果、不实际复制：
@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const RANKING_DATA = path.join(ROOT, 'src', 'data', 'generated', 'ranking-data.json')
-const COVERS_DIR = path.join(ROOT, 'public', 'assets', 'covers')
-const CHECKLIST_DIR = path.join(ROOT, 'exports', 'eve-alltime-001')
+const COVERS_DIR = path.join(ROOT, 'cover-archive')
+const CHECKLIST_DIR = COVERS_DIR
 const CHECKLIST_FILE = path.join(CHECKLIST_DIR, '封面待补清单.txt')
 
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp'])
@@ -145,14 +145,13 @@ function writeChecklist(works) {
   const lines = [
     '# 新伊甸视频榜 · B 站封面待补清单',
     `# 当前进度：已归档 ${covered.length} / ${works.length}，待补 ${missing.length} 条`,
-    '# 用法：复制下方任意 B 站链接或 BV 号到唧唧 (JiJiDown)，点击左上角「下载封面」保存；',
-    '#       下载完一批后运行：pnpm.cmd run covers:import -- --from "<唧唧下载目录>"',
-    '#       然后运行：pnpm.cmd run build 即可生效。',
+    '# 仅供本机归档。网站展示、分享图导出和公开 Git 分发分别核验授权。',
+    '# 已有图片可用 pnpm.cmd run covers:import -- --from "<本地图片目录>" 进行归档。',
     '',
   ]
 
   if (missing.length === 0) {
-    lines.push('全部 69 条视频封面均已补齐！')
+    lines.push('当前榜单的封面均已在本机归档。')
   } else {
     for (const w of missing) {
       const rank = String(w.rank).padStart(2, '0')
@@ -203,7 +202,7 @@ function main() {
     process.exit(1)
   }
 
-  fs.mkdirSync(COVERS_DIR, { recursive: true })
+  if (!args.dryRun) fs.mkdirSync(COVERS_DIR, { recursive: true })
   const images = collectImages(srcDir)
   console.log(`扫描目录：${srcDir}（发现图片 ${images.length} 张）\n`)
 
@@ -242,24 +241,22 @@ function main() {
     imported++
   }
 
-  const { coveredCount, missingCount } = writeChecklist(works)
   console.log('\n--------------------------------------------------')
   console.log(`${args.dryRun ? '预览匹配' : '本次新归档'}：${imported} 张 | 已有跳过：${skippedExisting} 张 | 未匹配：${unmatched.length} 张`)
-  console.log(`总进度：已归档 ${coveredCount} / ${works.length}，待补 ${missingCount} 条`)
-  console.log(`最新待补清单：${path.relative(ROOT, CHECKLIST_FILE)}`)
+  if (!args.dryRun) {
+    const { coveredCount, missingCount } = writeChecklist(works)
+    console.log(`总进度：已归档 ${coveredCount} / ${works.length}，待补 ${missingCount} 条`)
+    console.log(`最新待补清单：${path.relative(ROOT, CHECKLIST_FILE)}`)
+  }
 
   if (unmatched.length > 0) {
-    console.log('\n以下图片未能自动匹配到榜单作品（可手动改名为 <BV号>.jpg 放入 public/assets/covers/）：')
+    console.log('\n以下图片未能自动匹配到榜单作品（可手动改名为 <BV号>.jpg 放入 cover-archive/）：')
     for (const u of unmatched.slice(0, 20)) {
       console.log(`  - ${path.relative(srcDir, u)}`)
     }
     if (unmatched.length > 20) {
       console.log(`  ... 其余 ${unmatched.length - 20} 张略`)
     }
-  }
-
-  if (!args.dryRun && imported > 0) {
-    console.log('\n下一步：运行 pnpm.cmd run build 让新封面立即生效。')
   }
 }
 

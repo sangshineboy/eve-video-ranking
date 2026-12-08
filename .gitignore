@@ -3,3 +3,6 @@ dist/
 .DS_Store
 *.local
 data/snapshots/fetch-log.json
+/cover-archive/
+/public/assets/covers/*
+!/public/assets/covers/README.md

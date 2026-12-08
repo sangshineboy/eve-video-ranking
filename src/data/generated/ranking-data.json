@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-10T19:01:56.821+08:00",
+  "built_at": "2026-12-10T19:01:57.511+08:00",
   "site": {
     "site_name": "新伊甸视频榜",
     "site_en": "NEW EDEN VIDEO RANKING",
@@ -8,6 +8,13 @@
     "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》历史高热视频，按公开公式透明计分归档。",
     "site_url": "",
     "github_url": "https://github.com/sangshineboy/eve-video-ranking",
+    "feedback": {
+      "video_url": "",
+      "qq_group": {
+        "number": "684345223",
+        "url": "https://qm.qq.com/q/EPRc1bJbCU"
+      }
+    },
     "friend_links": [
       {
         "name": "EVE 工具箱",
@@ -57,16 +64,17 @@
       "title": "新伊甸历史热门视频榜（端游＋手游）",
       "label": "全历史累计总榜",
       "metric_basis": "cumulative",
+      "minimum_views": 100000,
       "basis_label": "全历史累计榜",
       "period": {
         "begin": "2006-06-01T00:00:00+08:00",
-        "end": "2026-12-07T07:40:00+08:00",
+        "end": "2026-12-08T20:30:22.834+08:00",
         "label": "2006.06 — 2026.12（全历史累计）",
         "timezone": "Asia/Shanghai"
       },
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
-      "observed_at": "2026-12-07T07:40:00+08:00",
+      "observed_at": "2026-12-08T20:30:22.834+08:00",
       "deck": "使用示例数据回顾 EVE 视频榜的开发过程。",
       "intro": "本版本使用虚构作品与示例指标演示筛选、计分和图表。",
       "stats": {
@@ -77,6 +85,7 @@
         "authors": 4,
         "total_views": 1130000,
         "excluded_noise": 0,
+        "excluded_low_views": 0,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -114,11 +123,10 @@
           "source_url": "#",
           "published_at": "2024-06-01T12:00:00+08:00",
           "published_date": "2024-06-01",
-          "observed_at": "2026-12-07T07:40:00+08:00",
+          "observed_at": "2026-12-08T20:30:22.834+08:00",
           "duration": 225,
           "part_count": 1,
-          "pic": "",
-          "cover_local": "",
+          "web_cover_url": "",
           "metrics": {
             "view": 305000,
             "reply": 58,
@@ -157,11 +165,10 @@
           "source_url": "#",
           "published_at": "2017-06-01T12:00:00+08:00",
           "published_date": "2017-06-01",
-          "observed_at": "2026-12-07T07:40:00+08:00",
+          "observed_at": "2026-12-08T20:30:22.834+08:00",
           "duration": 165,
           "part_count": 1,
-          "pic": "",
-          "cover_local": "",
+          "web_cover_url": "",
           "metrics": {
             "view": 323000,
             "reply": 52,
@@ -200,11 +207,10 @@
           "source_url": "#",
           "published_at": "2021-06-01T12:00:00+08:00",
           "published_date": "2021-06-01",
-          "observed_at": "2026-12-07T07:40:00+08:00",
+          "observed_at": "2026-12-08T20:30:22.834+08:00",
           "duration": 185,
           "part_count": 1,
-          "pic": "",
-          "cover_local": "",
+          "web_cover_url": "",
           "metrics": {
             "view": 226000,
             "reply": 37,
@@ -243,11 +249,10 @@
           "source_url": "#",
           "published_at": "2022-06-01T12:00:00+08:00",
           "published_date": "2022-06-01",
-          "observed_at": "2026-12-07T07:40:00+08:00",
+          "observed_at": "2026-12-08T20:30:22.834+08:00",
           "duration": 205,
           "part_count": 1,
-          "pic": "",
-          "cover_local": "",
+          "web_cover_url": "",
           "metrics": {
             "view": 157000,
             "reply": 32,
@@ -286,11 +291,10 @@
           "source_url": "#",
           "published_at": "2024-06-01T12:00:00+08:00",
           "published_date": "2024-06-01",
-          "observed_at": "2026-12-07T07:40:00+08:00",
+          "observed_at": "2026-12-08T20:30:22.834+08:00",
           "duration": 245,
           "part_count": 1,
-          "pic": "",
-          "cover_local": "",
+          "web_cover_url": "",
           "metrics": {
             "view": 119000,
             "reply": 65,

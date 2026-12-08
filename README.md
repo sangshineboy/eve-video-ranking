@@ -11,17 +11,19 @@
    - 严格采用十进制 `ROUND_HALF_UP`（`P/D` 三位、`B/C` 两位、`A` 保留原精度、`S` 取整），同分按区分大小写的 BV 号字典升序排列；点赞与分享单列展示。
 2. **EVE 历史热门视频榜**
    - 基于关键词检索和人工复核收录 B 站 EVE 端游及手游视频。榜单注明当期收录数量和快照时间，得分反映样本中的互动热度。
+   - 本期收录累计播放量达到 10 万的视频。公开简介为 50–150 字的观前导览，介绍题材和观看切入点，并引导读者观看原片。
    - 一键输出 **网页数据源 JSON**、**多工作表 Excel (`.xlsx`)**、**Markdown 摘要 (`.md`)**，以及兼容 `weekly-production/episode-v1` 的 **`episode.json`**。
 3. **EVE 深空战术终端 HUD 排行榜网站**
    - 默认采用晨曦浅色模式，支持一键切换 **深空暗色模式**（星门青蓝 / 琥珀金 HUD 视觉）。
    - 主榜支持端游与手游筛选、6 种排序和 `/` 快捷检索，可查看 P/A/B/C/D 系数及贡献拆解。计分规则页提供交互式试算器。
-4. **本地封面自动识别**
-   - 将可使用的封面按 `<BV号>.jpg` / `.jpeg` / `.webp` / `.png` 放入 `public/assets/covers/`。没有可用封面时显示站内占位图。
+4. **视频封面与分享图**
+   - 榜单和分享图默认使用站内自制占位图。网页可按单条视频启用获准直连的 B 站 CDN 封面，加载失败时自动显示占位图。详见[封面维护说明](public/assets/covers/README.md)。
 
 ## 素材、反馈与访问统计
 
 - 本站为玩家独立维护的非官方项目。项目代码采用 [GNU General Public License v3.0](LICENSE)。第三方封面、截图、视频、商标和游戏素材的权利归各自权利人，使用范围依其授权或适用条款确定。使用 EVE 官方素材前，查阅 [EVE Online 内容创作条款](https://support.eveonline.com/hc/en-us/articles/8563917741084-EVE-Online-Content-Creation-Terms-of-Use)。
-- 若需更正数据、简介或分类，或希望网站替换、隐藏封面或条目，请在 [GitHub Issues](https://github.com/sangshineboy/eve-video-ranking/issues/new) 提供 BV 号或原片链接及说明。Issues 为公开页面，请隐去私人信息。处理范围是网站页面的展示，开源仓库及其历史记录按原方式公开。
+- 若需更正数据、简介或分类，或希望网站替换、隐藏封面或条目，请附上 BV 号或原片链接。反馈视频发布后可优先在 B 站评论区留言，目前可加入 [QQ 群 684345223](https://qm.qq.com/q/EPRc1bJbCU)，也可在 [GitHub Issues](https://github.com/sangshineboy/eve-video-ranking/issues/new) 留言。公开反馈请隐去私人信息。网站展示、已发布的构建与 Git 历史需要分别处理。
+- 反馈视频发布后，将核验过的 B 站视频地址填入 `data/site-config.json` 的 `feedback.video_url`，再重新构建部署。
 - 维护者可在 `data/editorial.json` 中更正文案，将视频 BV 号加入 `excluded_bvids` 以从当前榜单隐藏整条记录，或按[封面维护说明](public/assets/covers/README.md)改用占位图。变更会在重新构建和部署后生效。
 - 线上站点使用第三方 [Vercount](https://www.vercount.one/) 汇总访问次数和估算访客数。统计请求发送站点来源、北京时间日期和首次访问标记。本站访客 Cookie 最长保存一年，本地预览跳过访问统计。
 
@@ -57,7 +59,8 @@ eve-video-ranking/
 │   ├── issues/
 │   │   └── eve-alltime-001.json      # 历史总榜配置
 │   └── examples/
-├── public/assets/covers/             # 本地视频封面目录（按 <BV号>.jpg/.png 命名即自动加载）
+├── public/assets/covers/             # 封面维护说明，站点构建跳过此目录
+├── cover-archive/                    # 可选的本机归档，Git 和站点构建均忽略
 ├── scripts/
 │   ├── score.mjs                     # #852 计分、去噪与分类引擎
 │   ├── xlsx-writer.mjs               # 零依赖 .xlsx 生成器

@@ -5,6 +5,13 @@
   "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》历史高热视频，按公开公式透明计分归档。",
   "site_url": "",
   "github_url": "https://github.com/sangshineboy/eve-video-ranking",
+  "feedback": {
+    "video_url": "",
+    "qq_group": {
+      "number": "684345223",
+      "url": "https://qm.qq.com/q/EPRc1bJbCU"
+    }
+  },
   "friend_links": [
     {
       "name": "EVE 工具箱",

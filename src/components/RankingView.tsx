@@ -7,12 +7,11 @@ import { RankingSidebar } from './RankingSidebar'
 
 type PlatformFilter = '全部' | '端游' | '手游'
 type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date'
-type LimitKey = 'all' | '25' | '10'
 type ViewMode = 'list' | 'grid' | 'grid3'
 
 const VIEW_MODE_STORAGE_KEY = 'eve-ranking-view-mode-v1'
 const SHOW_SCORE_STORAGE_KEY = 'eve-ranking-show-score-v1'
-const DOCKED_CONTROLS_TOP = 56
+const DOCKED_CONTROLS_GAP = 7
 const snapshotDateFormat = new Intl.DateTimeFormat('zh-CN', {
   timeZone: 'Asia/Shanghai',
   dateStyle: 'medium',
@@ -39,7 +38,16 @@ function getInitialShowScore(): boolean {
 
 const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
 const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date'])
-const VALID_LIMITS = new Set<LimitKey>(['all', '25', '10'])
+const VIEW_RANGES = [
+  { value: 'all', label: '全部播放量', min: 0, max: Infinity },
+  { value: '1m-up', label: '100万+', min: 1_000_000, max: Infinity },
+  { value: '500k-1m', label: '50万~100万', min: 500_000, max: 1_000_000 },
+  { value: '100k-500k', label: '10万~50万', min: 100_000, max: 500_000 },
+] as const
+
+function readViewRange(value: string | null) {
+  return VIEW_RANGES.find((range) => range.value === value) ?? VIEW_RANGES[0]
+}
 
 function readInitialFilters(validCategories: Set<string>) {
   try {
@@ -47,13 +55,12 @@ function readInitialFilters(validCategories: Set<string>) {
     const p = sp.get('platform') as PlatformFilter | null
     const c = sp.get('cat')
     const s = sp.get('sort') as SortKey | null
-    const l = sp.get('limit') as LimitKey | null
     const q = sp.get('q') || ''
     return {
       platform: p && VALID_PLATFORMS.has(p) ? p : ('全部' as PlatformFilter),
       category: c && validCategories.has(c) ? c : '全部',
       sortBy: s && VALID_SORTS.has(s) ? s : ('score' as SortKey),
-      limit: l && VALID_LIMITS.has(l) ? l : ('all' as LimitKey),
+      viewRange: readViewRange(sp.get('views')),
       query: q,
     }
   } catch {
@@ -61,7 +68,7 @@ function readInitialFilters(validCategories: Set<string>) {
       platform: '全部' as PlatformFilter,
       category: '全部',
       sortBy: 'score' as SortKey,
-      limit: 'all' as LimitKey,
+      viewRange: VIEW_RANGES[0],
       query: '',
     }
   }
@@ -90,25 +97,26 @@ export function RankingView({
   const [platform, setPlatform] = useState<PlatformFilter>(initialFilters.platform)
   const [category, setCategory] = useState<string>(initialFilters.category)
   const [sortBy, setSortBy] = useState<SortKey>(initialFilters.sortBy)
-  const [limit, setLimit] = useState<LimitKey>(initialFilters.limit)
+  const [viewRange, setViewRange] = useState(initialFilters.viewRange)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
   const [showScore, setShowScore] = useState(getInitialShowScore)
-  const [showDockedControls, setShowDockedControls] = useState(false)
+  const [dockedControlsTop, setDockedControlsTop] = useState<number | null>(null)
   const [query, setQuery] = useState(initialFilters.query)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const layoutControlsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const controls = layoutControlsRef.current
-    if (!controls) return
+    const header = document.getElementById('site-header')
+    if (!controls || !header) return
 
-    const mobile = window.matchMedia('(width < 48rem)')
-    let docked = false
+    let currentTop: number | null = null
     const updateDock = () => {
-      const next = mobile.matches && controls.getBoundingClientRect().bottom <= DOCKED_CONTROLS_TOP
-      if (next === docked) return
-      docked = next
-      setShowDockedControls(next)
+      const top = header.offsetHeight + DOCKED_CONTROLS_GAP
+      const nextTop = controls.getBoundingClientRect().bottom <= top ? top : null
+      if (nextTop === currentTop) return
+      currentTop = nextTop
+      setDockedControlsTop(nextTop)
     }
 
     updateDock()
@@ -127,7 +135,7 @@ export function RankingView({
       if (platform !== '全部') sp.set('platform', platform)
       if (category !== '全部') sp.set('cat', category)
       if (sortBy !== 'score') sp.set('sort', sortBy)
-      if (limit !== 'all') sp.set('limit', limit)
+      if (viewRange.value !== 'all') sp.set('views', viewRange.value)
       if (query.trim()) sp.set('q', query.trim())
       const qs = sp.toString()
       const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
@@ -138,7 +146,7 @@ export function RankingView({
     } catch {
       // ignore history errors
     }
-  }, [platform, category, sortBy, limit, query])
+  }, [platform, category, sortBy, viewRange, query])
 
   const handleChangeViewMode = (mode: ViewMode) => {
     setViewMode(mode)
@@ -149,10 +157,10 @@ export function RankingView({
     }
   }
 
-  const handleChangeShowScore = (visible: boolean) => {
-    setShowScore(visible)
+  const handleChangeShowScore = (checked: boolean) => {
+    setShowScore(checked)
     try {
-      window.localStorage.setItem(SHOW_SCORE_STORAGE_KEY, String(visible))
+      window.localStorage.setItem(SHOW_SCORE_STORAGE_KEY, String(checked))
     } catch {
       // ignore storage errors
     }
@@ -178,6 +186,7 @@ export function RankingView({
     let list = issue.works.filter((w) => {
       if (platform !== '全部' && w.platform !== platform) return false
       if (category !== '全部' && w.category !== category) return false
+      if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
       if (q) {
         const hay = `${w.title} ${w.author} ${w.bvid} ${w.category} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
         if (!hay.includes(q)) return false
@@ -194,12 +203,10 @@ export function RankingView({
       })
     }
 
-    if (limit === '25') list = list.slice(0, 25)
-    if (limit === '10') list = list.slice(0, 10)
     return list
-  }, [issue.works, platform, category, sortBy, limit, query])
+  }, [issue.works, platform, category, sortBy, viewRange, query])
 
-  const isFiltered = platform !== '全部' || category !== '全部' || sortBy !== 'score' || query.trim() !== ''
+  const isFiltered = platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== 'score' || query.trim() !== ''
 
   const handleSelectAuthor = (author: string) => {
     setQuery(author)
@@ -271,17 +278,15 @@ export function RankingView({
           <span>三排</span>
         </button>
       </div>
-      {viewMode !== 'list' && (
-        <label className="inline-flex min-h-7 shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
-          <input
-            type="checkbox"
-            checked={showScore}
-            onChange={(event) => handleChangeShowScore(event.target.checked)}
-            className="size-3.5 shrink-0 accent-sky-600 cursor-pointer"
-          />
-          显示得分
-        </label>
-      )}
+      <label className="inline-flex min-h-7 shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+        <input
+          type="checkbox"
+          checked={showScore}
+          onChange={(event) => handleChangeShowScore(event.target.checked)}
+          className="size-3.5 shrink-0 accent-sky-600 cursor-pointer"
+        />
+        显示得分
+      </label>
     </>
   )
 
@@ -304,7 +309,7 @@ export function RankingView({
               </span>
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              数据快照 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
+              最近采集 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
             </p>
           </div>
           <a
@@ -370,7 +375,7 @@ export function RankingView({
                   </div>
                 </div>
 
-                {/* Category + Sort + Limit Row */}
+                {/* Category, Views & Layout Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 mr-1">
@@ -395,29 +400,27 @@ export function RankingView({
 
                   <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:ml-auto">
                     <select
-                      value={limit}
-                      onChange={(e) => setLimit(e.target.value as LimitKey)}
-                      aria-label="显示数量"
+                      value={viewRange.value}
+                      onChange={(event) => setViewRange(readViewRange(event.target.value))}
+                      aria-label="播放量筛选"
                       className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                     >
-                      <option value="all">显示全部</option>
-                      <option value="25">仅看 Top 25</option>
-                      <option value="10">仅看 Top 10</option>
+                      {VIEW_RANGES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                     </select>
 
-                    <div ref={layoutControlsRef} className={`flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full ${showDockedControls ? 'invisible md:visible' : ''}`}>
+                    <div ref={layoutControlsRef} className={`flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full ${dockedControlsTop !== null ? 'invisible' : ''}`}>
                       {layoutControls}
                     </div>
                   </div>
                 </div>
               </div>
 
-            {showDockedControls && (
+            {dockedControlsTop !== null && (
               <div
                 role="group"
                 aria-label="悬浮榜单显示选项"
-                style={{ top: DOCKED_CONTROLS_TOP }}
-                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg md:hidden dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
+                style={{ top: dockedControlsTop }}
+                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
               >
                 {layoutControls}
               </div>
@@ -434,7 +437,7 @@ export function RankingView({
                       setPlatform('全部')
                       setCategory('全部')
                       setSortBy('score')
-                      setLimit('all')
+                      setViewRange(VIEW_RANGES[0])
                       setQuery('')
                     }}
                     className="ml-2 text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
@@ -464,7 +467,7 @@ export function RankingView({
                     displayRank={index + 1}
                     isFilteredRank={isFiltered}
                     layout={viewMode}
-                    showScore={viewMode === 'list' || showScore}
+                    showScore={showScore}
                     onSelectAuthor={handleSelectAuthor}
                   />
                 ))}

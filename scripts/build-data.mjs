@@ -26,26 +26,15 @@ import {
   rankWorks,
 } from './score.mjs'
 import { writeXlsx } from './xlsx-writer.mjs'
+import { getWebCoverUrl } from './cover-policy.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = path.join(ROOT, 'data')
 const ISSUES_DIR = path.join(DATA_DIR, 'issues')
 const EXPORTS_DIR = path.join(ROOT, 'exports')
-const COVERS_DIR = path.join(ROOT, 'public', 'assets', 'covers')
 const GENERATED_OUT = path.join(ROOT, 'src', 'data', 'generated', 'ranking-data.json')
 
-const COVER_EXTS = ['.jpg', '.jpeg', '.webp', '.png']
-
-function detectLocalCover(bvid) {
-  if (!bvid || !fs.existsSync(COVERS_DIR)) return ''
-  for (const ext of COVER_EXTS) {
-    const file = path.join(COVERS_DIR, `${bvid}${ext}`)
-    if (fs.existsSync(file)) {
-      return `./assets/covers/${bvid}${ext}`
-    }
-  }
-  return ''
-}
+const MISSING_GUIDE = '暂无导览，可直接观看原片。'
 
 const SHEET_WIDTHS = [6, 12, 8, 12, 15, 42, 16, 12, 6, 12, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 22, 42]
 
@@ -173,9 +162,11 @@ function processIssue(issueDef, editorial, siteConfig) {
 
   const editorialWorks = editorial.works || {}
   const excludeSet = new Set([...(editorial.excluded_bvids || []), ...(issueDef.excluded_bvids || [])])
+  const minimumViews = issueDef.minimum_views ?? 0
 
   const valid = []
   const excluded = []
+  let excludedLowViews = 0
   const skipped = []
   const seen = new Set()
 
@@ -210,13 +201,16 @@ function processIssue(issueDef, editorial, siteConfig) {
 
     const platform = note.platform || raw.platform || classifyPlatform(candidate)
     const category = note.category || classifyCategory(candidate)
-    const summary = note.summary?.trim() || '暂无内容简介。'
+    const summary = note.summary?.trim() || MISSING_GUIDE
     const shortTitle =
       note.short_title || (candidate.title.length > 28 ? `${candidate.title.slice(0, 27)}…` : candidate.title)
 
-    const coverLocal = note.hide_cover ? '' : note.cover_local || candidate.cover_local || detectLocalCover(raw.bvid)
     try {
       rankWorks([candidate])
+      if (raw.view < minimumViews) {
+        excludedLowViews++
+        continue
+      }
       valid.push({
         ...candidate,
         platform,
@@ -225,8 +219,7 @@ function processIssue(issueDef, editorial, siteConfig) {
         short_title: shortTitle,
         tags: note.tags || [],
         meme_ref: note.meme_ref || null,
-        cover_local: coverLocal,
-        pic: note.hide_cover ? '' : candidate.pic || '',
+        web_cover_url: getWebCoverUrl(note),
       })
     } catch (err) {
       skipped.push({ bvid: raw.bvid, title: raw.title || '', reason: err.message })
@@ -234,6 +227,13 @@ function processIssue(issueDef, editorial, siteConfig) {
   }
 
   const ranked = rankWorks(valid)
+  for (const work of ranked) {
+    if (work.summary === MISSING_GUIDE) continue
+    const length = [...work.summary.replace(/\s/g, '')].length
+    if (length < 50 || length > 150) {
+      throw new Error(`视频 ${work.bvid} 的公开导览需为 50 至 150 字（当前 ${length} 字）`)
+    }
+  }
   const observedTimes = ranked.map((w) => w.observed_at).filter(Boolean).sort()
   const observedAt = currSnap.observed_at || observedTimes[observedTimes.length - 1] || beijingIso()
 
@@ -256,8 +256,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     observed_at: w.observed_at || observedAt,
     duration: Number(w.duration || 0),
     part_count: Number(w.partCount ?? w.part_count ?? 1),
-    pic: w.pic || '',
-    cover_local: w.cover_local || '',
+    web_cover_url: w.web_cover_url,
     metrics: {
       view: w.view,
       reply: w.reply,
@@ -300,6 +299,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     title: issueDef.title,
     label: issueDef.label,
     metric_basis: issueDef.metric_basis,
+    minimum_views: minimumViews,
     basis_label: issueDef.metric_basis === 'cumulative' ? '全历史累计榜' : '周期净增量榜',
     period: {
       begin: issueDef.period.begin,
@@ -320,6 +320,7 @@ function processIssue(issueDef, editorial, siteConfig) {
       authors: authorCounts.size,
       total_views: totalViews,
       excluded_noise: excluded.length,
+      excluded_low_views: excludedLowViews,
       skipped_invalid: skipped.length,
     },
     top_authors: topAuthors,
@@ -340,12 +341,14 @@ function processIssue(issueDef, editorial, siteConfig) {
     ['口径', `${issue.basis_label}（${issue.period.label}）`],
     ['计分公式', RULE_INFO.formula],
     ['舍入与同分', `${RULE_INFO.rounding} ${RULE_INFO.tie_break}`],
-    ['数据观测时间', observedAt],
+    ['最近采集时间', observedAt],
     ['有效入榜数', works.length],
     ['端游数', pcCount],
     ['手游数', mobileCount],
     ['待核平台数', pendingCount],
     ['自动去噪排除数', excluded.length],
+    ['最低累计播放量', minimumViews],
+    ['低于播放量门槛数', excludedLowViews],
     ['异常跳过数', skipped.length],
   ]
 
@@ -362,7 +365,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     `# ${issue.title}`,
     '',
     `> 期号：\`${issue.id}\` · 规则版本：\`${RULE_VERSION}\`（${issue.basis_label}）`,
-    `> 收录区间：${issue.period.label} · 观测时间：${observedAt}`,
+    `> 收录区间：${issue.period.label} · 最近采集：${observedAt}`,
     `> 共收录 **${works.length}** 条有效作品（端游 ${pcCount} · 手游 ${mobileCount} · 待核 ${pendingCount} · 创作者 ${authorCounts.size} 位）`,
     '',
     '## 总榜',
@@ -415,7 +418,7 @@ export function buildAll() {
   for (const r of results) {
     const s = r.issue.stats
     console.log(
-      `  - [${r.issue.id}] ${r.issue.title}：入榜 ${s.total_works} 条（端游 ${s.pc_works} / 手游 ${s.mobile_works} / 待核 ${s.pending_works}），去噪 ${s.excluded_noise} 条`,
+      `  - [${r.issue.id}] ${r.issue.title}：入榜 ${s.total_works} 条（端游 ${s.pc_works} / 手游 ${s.mobile_works} / 待核 ${s.pending_works}），去噪 ${s.excluded_noise} 条，低于播放量门槛 ${s.excluded_low_views} 条`,
     )
     console.log(`    Excel: ${path.relative(ROOT, r.xlsxPath)}`)
     console.log(`    MD:    ${path.relative(ROOT, r.mdPath)}`)

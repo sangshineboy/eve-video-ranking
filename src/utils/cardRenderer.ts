@@ -59,44 +59,6 @@ function getPalette(theme: ThemeMode): CardPalette {
   return theme === 'dark' ? DARK_PALETTE : LIGHT_PALETTE
 }
 
-function loadImage(src: string): Promise<HTMLImageElement | null> {
-  if (!src) return Promise.resolve(null)
-  return new Promise((resolve) => {
-    const img = new Image()
-    img.crossOrigin = 'anonymous'
-    img.onload = () => resolve(img)
-    img.onerror = () => resolve(null)
-    img.src = src
-  })
-}
-
-function drawImageCover(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  dx: number,
-  dy: number,
-  dw: number,
-  dh: number,
-) {
-  const sw = img.naturalWidth || img.width
-  const sh = img.naturalHeight || img.height
-  if (!sw || !sh) return
-  const srcRatio = sw / sh
-  const dstRatio = dw / dh
-  let sx = 0
-  let sy = 0
-  let cw = sw
-  let ch = sh
-  if (srcRatio > dstRatio) {
-    cw = sh * dstRatio
-    sx = (sw - cw) / 2
-  } else if (srcRatio < dstRatio) {
-    ch = sw / dstRatio
-    sy = (sh - ch) / 2
-  }
-  ctx.drawImage(img, sx, sy, cw, ch, dx, dy, dw, dh)
-}
-
 async function createQrCanvas(url: string, size: number): Promise<HTMLCanvasElement | null> {
   if (!url) return null
   try {
@@ -517,16 +479,7 @@ export async function renderIssueLongChart(
     ctx.textBaseline = 'middle'
     ctx.fillText(String(w.rank).padStart(2, '0'), 66, y + rowHeight / 2)
 
-    // Mini Cover or Tactical Plate
-    const rowCover = w.cover_local ? await loadImage(w.cover_local) : null
-    if (rowCover) {
-      drawImageCover(ctx, rowCover, 134, y + 12, 192, 108)
-      ctx.strokeStyle = p.border
-      ctx.lineWidth = 1.5
-      ctx.strokeRect(134, y + 12, 192, 108)
-    } else {
-      drawTacticalPlate(ctx, w, 134, y + 12, 192, 108, false)
-    }
+    drawTacticalPlate(ctx, w, 134, y + 12, 192, 108, false)
 
     // Title & Meta
     ctx.textBaseline = 'top'
@@ -610,16 +563,7 @@ export async function renderWorkShareCard(
   ctx.font = `600 21px ${FONT_SANS}`
   ctx.fillText(`UP主 / ${work.author}    ·    ${work.bvid}    ·    投稿 ${work.published_date}`, 54, 336)
 
-  // Main 16:9 Visual Showcase (1104 × 621)
-  const localCover = work.cover_local ? await loadImage(work.cover_local) : null
-  if (localCover) {
-    drawImageCover(ctx, localCover, 48, 392, 1104, 621)
-    ctx.strokeStyle = p.accent
-    ctx.lineWidth = 2
-    ctx.strokeRect(48, 392, 1104, 621)
-  } else {
-    drawTacticalPlate(ctx, work, 48, 392, 1104, 621, true)
-  }
+  drawTacticalPlate(ctx, work, 48, 392, 1104, 621, true)
 
   // Score & Metrics Row
   ctx.fillStyle = p.accent

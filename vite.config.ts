@@ -5,6 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: './',
+  publicDir: false,
+  server: {
+    fs: {
+      deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/assets/covers/**', '**/cover-archive/**'],
+    },
+  },
   build: {
     rollupOptions: {
       input: {

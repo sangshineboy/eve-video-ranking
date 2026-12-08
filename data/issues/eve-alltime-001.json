@@ -4,10 +4,11 @@
   "title": "新伊甸历史热门视频榜（端游＋手游）",
   "label": "全历史累计总榜",
   "metric_basis": "cumulative",
+  "minimum_views": 100000,
   "snapshot": "data/examples/alltime.json",
   "period": {
     "begin": "2006-06-01T00:00:00+08:00",
-    "end": "2026-12-07T07:40:00+08:00",
+    "end": "2026-12-08T20:30:22.834+08:00",
     "label": "2006.06 — 2026.12（全历史累计）"
   },
   "published_at": "2026-12-07T08:00:00+08:00",

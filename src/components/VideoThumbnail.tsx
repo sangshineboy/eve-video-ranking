@@ -19,8 +19,8 @@ const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badg
 }
 
 export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: VideoThumbnailProps) {
-  const [imgFailed, setImgFailed] = useState(false)
-  const imageSrc = !imgFailed ? work.cover_local || work.pic : ''
+  const [failedUrl, setFailedUrl] = useState<string>()
+  const imageSrc = work.web_cover_url !== failedUrl ? work.web_cover_url : ''
   const palette = CATEGORY_ACCENT[work.category] || CATEGORY_ACCENT['科普攻略']
   const seed = hashString(work.bvid)
   const sector = sectorCodeFromBvid(work.bvid)
@@ -35,7 +35,7 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: V
           alt={work.title}
           loading="lazy"
           referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
+          onError={() => setFailedUrl(imageSrc)}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-xs font-medium text-sky-200">

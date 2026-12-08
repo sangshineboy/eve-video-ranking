@@ -39,7 +39,7 @@ export function Header({
   const themeToggleLabel = theme === 'dark' ? '切换到晨曦浅色模式' : '切换到深空暗色模式'
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-sky-400/20 bg-white/88 dark:bg-[#060b16]/90 backdrop-blur-md">
+    <header id="site-header" className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-sky-400/20 bg-white/88 dark:bg-[#060b16]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-12 md:h-14 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand Logo */}

@@ -100,6 +100,7 @@ export default function App({ page = 'ranking' }: AppProps) {
         {page === 'rules' && (
           <RulesView
             rule={dataset.rule}
+            minimumViews={currentIssue?.minimum_views}
             rankingHref={pageHrefs.ranking}
           />
         )}
@@ -128,13 +129,10 @@ export default function App({ page = 'ranking' }: AppProps) {
           </div>
 
           <div className="flex flex-wrap md:justify-end items-center gap-x-5 gap-y-1.5 font-medium text-slate-700 dark:text-slate-300">
-            <a href={pageHrefs.ranking} className="hover:text-sky-500">
-              首页
-            </a>
             <a href={pageHrefs.rules} className="hover:text-sky-500">
               收录与计分
             </a>
-            <SiteNotices feedbackHref={feedbackHref} />
+            <SiteNotices feedback={dataset.site.feedback} githubFeedbackHref={feedbackHref} />
             <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
               友情链接
             </button>

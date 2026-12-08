@@ -2,14 +2,15 @@ import { useMemo, useState } from 'react'
 import { Calculator, ExternalLink, Scale } from 'lucide-react'
 import type { RuleInfo } from '../types/ranking'
 import { calculateScoreClient } from '../utils/scoringClient'
-import { formatNumber } from '../utils/format'
+import { formatCompact, formatNumber } from '../utils/format'
 
 interface RulesViewProps {
   rule: RuleInfo
+  minimumViews?: number
   rankingHref: string
 }
 
-export function RulesView({ rule, rankingHref }: RulesViewProps) {
+export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProps) {
   const [calcInput, setCalcInput] = useState({
     view: 1024434,
     reply: 2648,
@@ -101,10 +102,13 @@ export function RulesView({ rule, rankingHref }: RulesViewProps) {
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">5. 收录范围与数据快照</h2>
               <p className="text-xs sm:text-sm">
-                榜单结合关键词检索和人工整理收录 B 站 EVE 视频，覆盖端游和手游《星战前夜：无烬星河》。部分作品可能遗漏。排名以榜单所示时间的公开指标快照为准。
+                榜单结合关键词检索和人工整理收录 B 站 EVE 视频，覆盖端游和手游《星战前夜：无烬星河》。排名采用各作品在公开快照中的指标，各作品的采集时间可能不同。榜单上方标示最近采集时间。
               </p>
+              {minimumViews > 0 && (
+                <p className="text-xs sm:text-sm">本期作品的累计播放量需达到 {formatCompact(minimumViews)} 次。</p>
+              )}
               <p className="text-xs sm:text-sm">
-                综合得分用于比较样本中的互动热度。简介整理自视频内容和笔记，战史、录音与玩家争议中的说法应结合原片和其他资料核对。
+                综合得分用于比较样本中的互动热度。简介为 50–150 字的观前导览，战史、录音与玩家争议中的说法可结合原片和其他资料核对。
               </p>
             </section>
 

@@ -7,9 +7,10 @@ interface SiteDialogProps {
   title: string
   icon?: ReactNode
   children: ReactNode
+  onClose?: () => void
 }
 
-export function SiteDialog({ ref, id, title, icon, children }: SiteDialogProps) {
+export function SiteDialog({ ref, id, title, icon, children, onClose }: SiteDialogProps) {
   const titleId = useId()
 
   return (
@@ -18,6 +19,7 @@ export function SiteDialog({ ref, id, title, icon, children }: SiteDialogProps) 
       id={id}
       data-site-dialog
       aria-labelledby={titleId}
+      onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
