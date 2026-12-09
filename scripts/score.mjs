@@ -1,5 +1,5 @@
 /**
- * 新伊甸视频榜 · 计分、周期净增量与分类引擎
+ * EVE 视频榜 · 计分、周期净增量与分类引擎
  *
  * 计分公式严格采用 weekly-production 的 aigirl-weekly-score-v1（周刊哔哩哔哩排行榜 #852）：
  *   S = (V * P * A + R * B * 50 + K * C * 20 + F * C) * D

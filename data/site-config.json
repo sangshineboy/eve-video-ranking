@@ -1,6 +1,6 @@
 {
-  "site_name": "新伊甸视频榜",
-  "site_en": "NEW EDEN VIDEO RANKING",
+  "site_name": "EVE 视频榜",
+  "site_en": "EVE Video Ranking",
   "tagline": "星海留影，传奇上榜。",
   "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》历史高热视频，按公开公式透明计分归档。",
   "site_url": "",
@@ -18,7 +18,7 @@
       "url": "https://tools.xn--eve-0i3e503eduh.top/",
       "display_host": "tools.eve梗指南.top",
       "tag": "聚合导航",
-      "desc": "EVE 工具箱 · 新伊甸聚合导航，汇总常用 EVE 工具与实用网站。"
+      "desc": "EVE 工具箱 · 实用工具导航，汇总常用 EVE 工具与实用网站。"
     },
     {
       "name": "EVE 梗指南",

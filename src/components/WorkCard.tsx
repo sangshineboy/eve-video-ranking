@@ -182,7 +182,12 @@ export function WorkCard({
             onClick={(event) => openBilibiliVideo(event, work.aid)}
             className="block"
           >
-            <VideoThumbnail work={work} compact hideTopMeta />
+            <VideoThumbnail
+              work={work}
+              compact
+              hideTopMeta
+              sizes={isDenseGrid ? '(min-width: 768px) 33vw, 50vw' : '50vw'}
+            />
           </a>
 
           <div className="pointer-events-none absolute top-1.5 left-1.5 z-30 flex flex-col items-start gap-1 sm:flex-row sm:items-center">
@@ -428,7 +433,7 @@ export function WorkCard({
             onClick={(event) => openBilibiliVideo(event, work.aid)}
             className="block"
           >
-            <VideoThumbnail work={work} />
+            <VideoThumbnail work={work} sizes="(min-width: 640px) 204px, 100vw" />
           </a>
 
           {showScore && (

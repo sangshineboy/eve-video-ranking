@@ -1,5 +1,5 @@
 /**
- * 新伊甸视频榜 · 统一数据构建脚本
+ * EVE 视频榜 · 统一数据构建脚本
  *
  * 读取：
  *   - data/site-config.json
@@ -219,7 +219,7 @@ function processIssue(issueDef, editorial, siteConfig) {
         short_title: shortTitle,
         tags: note.tags || [],
         meme_ref: note.meme_ref || null,
-        web_cover_url: getWebCoverUrl(note),
+        web_cover_url: getWebCoverUrl(note, raw.pic ?? raw.cover),
       })
     } catch (err) {
       skipped.push({ bvid: raw.bvid, title: raw.title || '', reason: err.message })

@@ -44,7 +44,7 @@ const beginIso = getArg(
 )
 const title = getArg(
   '--title',
-  basis === 'cumulative' ? `新伊甸视频榜 · 特辑 #${number}` : `新伊甸视频周榜 · 第 ${number} 期`,
+  basis === 'cumulative' ? `EVE 视频榜 · 特辑 #${number}` : `新伊甸视频周榜 · 第 ${number} 期`,
 )
 
 const outPath = path.join(ISSUES_DIR, `${id}.json`)
@@ -71,7 +71,7 @@ const payload = {
     basis === 'cumulative'
       ? '收录 B 站高热 EVE 端游与手游《无烬星河》视频，按周刊 #852 综合公式透明排榜。'
       : '汇总本期 B 站 EVE 端游与手游视频周期净增量，记录新伊甸这一周的热度焦点。',
-  intro: '本期榜单由新伊甸视频榜自动核算生成，所有视频版权与热度荣誉归属原作者。',
+  intro: '本期榜单由EVE 视频榜自动核算生成，所有视频版权与热度荣誉归属原作者。',
 }
 
 fs.mkdirSync(ISSUES_DIR, { recursive: true })

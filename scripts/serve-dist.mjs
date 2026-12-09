@@ -280,7 +280,7 @@ function startStaticServer() {
 
   server.listen(PORT, HOST, () => {
     console.log('==================================================')
-    console.log('  新伊甸视频榜 (New Eden Video Ranking)')
+    console.log('  EVE 视频榜 (EVE Video Ranking)')
     console.log(`  本地访问地址: ${BASE_URL}`)
     console.log(`  静态产物目录: ${DIST_DIR}`)
     console.log('--------------------------------------------------')
@@ -301,7 +301,7 @@ async function main() {
   const status = await probeExistingServer()
 
   if (status === 'same-app') {
-    console.log(`[复用] 检测到「新伊甸视频榜」本地服务已在 ${BASE_URL} 运行，正在直接打开页面...`)
+    console.log(`[复用] 检测到「EVE 视频榜」本地服务已在 ${BASE_URL} 运行，正在直接打开页面...`)
     openBrowser(BASE_URL)
     return
   }

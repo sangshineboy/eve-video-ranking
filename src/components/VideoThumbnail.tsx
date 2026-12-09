@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { ExternalLink, Play } from 'lucide-react'
 import type { RankedWork } from '../types/ranking'
 import { formatCompact, formatDuration, hashString, sectorCodeFromBvid } from '../utils/format'
+import { bilibiliCoverSrcSet, resizeBilibiliCover } from '../utils/coverUrl'
 
 interface VideoThumbnailProps {
   work: RankedWork
   compact?: boolean
   hideTopMeta?: boolean
+  sizes?: string
 }
 
 const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badge: string }> = {
@@ -18,9 +20,11 @@ const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badg
   视觉摄影: { primary: '#22d3ee', secondary: '#fde047', badge: 'DEEP SPACE' },
 }
 
-export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: VideoThumbnailProps) {
+export function VideoThumbnail({ work, compact = false, hideTopMeta = false, sizes = '100vw' }: VideoThumbnailProps) {
   const [failedUrl, setFailedUrl] = useState<string>()
   const imageSrc = work.web_cover_url !== failedUrl ? work.web_cover_url : ''
+  const coverSrc = imageSrc ? resizeBilibiliCover(imageSrc, 672, 378) : ''
+  const coverSrcSet = imageSrc ? bilibiliCoverSrcSet(imageSrc, [240, 360, 480, 672, 960, 1280]) : undefined
   const palette = CATEGORY_ACCENT[work.category] || CATEGORY_ACCENT['科普攻略']
   const seed = hashString(work.bvid)
   const sector = sectorCodeFromBvid(work.bvid)
@@ -31,9 +35,12 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false }: V
     return (
       <div className="relative aspect-video w-full overflow-hidden bg-slate-950 border border-slate-300/60 dark:border-sky-400/20 group">
         <img
-          src={imageSrc}
+          src={coverSrc}
+          srcSet={coverSrcSet}
+          sizes={sizes}
           alt={work.title}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(imageSrc)}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

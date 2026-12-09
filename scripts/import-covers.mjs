@@ -143,7 +143,7 @@ function writeChecklist(works) {
   const missing = works.filter((w) => !detectExistingCover(w.bvid))
 
   const lines = [
-    '# 新伊甸视频榜 · B 站封面待补清单',
+    '# EVE 视频榜 · B 站封面待补清单',
     `# 当前进度：已归档 ${covered.length} / ${works.length}，待补 ${missing.length} 条`,
     '# 仅供本机归档。网站展示、分享图导出和公开 Git 分发分别核验授权。',
     '# 已有图片可用 pnpm.cmd run covers:import -- --from "<本地图片目录>" 进行归档。',

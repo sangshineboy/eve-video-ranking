@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title New Eden Video Ranking Local Launcher
+title EVE Video Ranking Local Launcher
 setlocal
 cd /d "%~dp0"
 
@@ -11,7 +11,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo 正在启动新伊甸视频榜，请稍候...
+echo 正在启动EVE 视频榜，请稍候...
 
 node "scripts\serve-dist.mjs"
 if errorlevel 1 (

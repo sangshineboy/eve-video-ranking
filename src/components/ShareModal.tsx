@@ -89,8 +89,8 @@ export function ShareModal({
 
   const filename =
     mode === 'work' && work
-      ? `新伊甸视频榜-${issue.id}-NO${String(work.rank).padStart(2, '0')}-${work.bvid}.png`
-      : `新伊甸视频榜-${issue.id}-Top${topN}.png`
+      ? `EVE 视频榜-${issue.id}-NO${String(work.rank).padStart(2, '0')}-${work.bvid}.png`
+      : `EVE 视频榜-${issue.id}-Top${topN}.png`
 
   const handleCopy = async () => {
     if (!previewUrl) return
