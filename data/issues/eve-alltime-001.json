@@ -5,13 +5,13 @@
   "label": "全历史累计总榜",
   "metric_basis": "cumulative",
   "minimum_views": 100000,
-  "snapshot": "data/examples/alltime.json",
+  "snapshot": "data/snapshots/2026-11-25-alltime.json",
   "period": {
     "begin": "2006-06-01T00:00:00+08:00",
     "end": "2026-12-08T20:30:22.834+08:00",
     "label": "2006.06 — 2026.12（全历史累计）"
   },
   "published_at": "2026-12-07T08:00:00+08:00",
-  "deck": "使用示例数据回顾 EVE 视频榜的开发过程。",
-  "intro": "本版本使用虚构作品与示例指标演示筛选、计分和图表。"
+  "deck": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
+  "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl《欧服华人建国史》系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。"
 }

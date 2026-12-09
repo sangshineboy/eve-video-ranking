@@ -1,8 +1,8 @@
 # 视频封面维护说明
 
-榜单默认直连 B 站 CDN 封面（仅采用 `https://i0`~`i2.hdslb.com/bfs/archive/` 下的 HTTPS 图片地址），用于识别原片并向 B 站导流。图片加载失败或未采集到地址时，前端自动显示站内自制占位图。分享图始终绘制自制占位图，不贴真实封面。
+榜单默认直连 B 站 CDN 封面（仅采用 `https://i0`~`i2.hdslb.com/bfs/archive/` 下的 HTTPS 图片地址），用于识别原片并向 B 站导流。图片加载失败或未获取到地址时，前端自动显示站内自制占位图。分享图始终绘制自制占位图，不贴真实封面。
 
-封面地址来自快照字段 `pic`，构建时写入 `web_cover_url`。旧封面已从 Git 跟踪中移除，本机副本保存在忽略目录 `cover-archive/legacy-public/`。当前站点构建跳过整个 `public/` 目录，开发预览也拦截归档图片的访问。新增本机归档可运行 `pnpm.cmd run covers:import -- --from "<本地图片目录>"`。
+封面地址来自快照字段 `pic`，构建时写入 `web_cover_url`。旧封面已从 Git 跟踪中移除，本机副本保存在忽略目录 `cover-archive/legacy-public/`。当前站点构建跳过整个 `public/` 目录，开发预览也拦截归档图片的访问。
 
 ## 直连与撤下
 

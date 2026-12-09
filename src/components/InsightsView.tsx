@@ -322,8 +322,8 @@ export function InsightsView({ issue }: { issue: RankingIssue }) {
       <CreatorPie works={works} />
       <YearTrend years={years} yearViews={yearViews} platform={platform} />
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        样本为本期榜单收录作品{issue.minimum_views ? `，累计播放量门槛为 ${formatCompact(issue.minimum_views)}` : ''}。最近采集于 {formatObservedTime(issue.observed_at)}。
-        各作品的采集时间可能不同，早期投稿通常有更长时间累积播放。图表统计的是上榜视频，无法据此判断游戏活跃度或官方运营计划。
+        样本为本期榜单收录作品{issue.minimum_views ? `，累计播放量门槛为 ${formatCompact(issue.minimum_views)}` : ''}。最近快照于 {formatObservedTime(issue.observed_at)}。
+        各作品的数据快照时间可能不同，早期投稿通常有更长时间累积播放。图表统计的是上榜视频，无法据此判断游戏活跃度或官方运营计划。
       </p>
     </div>
   )

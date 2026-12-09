@@ -4,7 +4,7 @@
  * 用法示例：
  *   1) 新建周期净增量周榜：
  *      node scripts/new-issue.mjs --id eve-weekly-002 --number 002 --basis weekly_delta \
- *        --prev data/examples/alltime.json \
+ *        --prev data/snapshots/2026-11-25-alltime.json \
  *        --curr data/snapshots/2026-12-02.json \
  *        --begin 2026-11-25T00:00:00+08:00 --end 2026-12-02T00:00:00+08:00
  *
@@ -34,7 +34,7 @@ if (!id || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) {
 
 const number = getArg('--number', '002')
 const basis = getArg('--basis', 'weekly_delta')
-const curr = getArg('--curr', 'data/examples/alltime.json')
+const curr = getArg('--curr', 'data/snapshots/2026-11-25-alltime.json')
 const prev = getArg('--prev', '')
 const now = new Date()
 const endIso = getArg('--end', new Date(now.getTime() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00'))

@@ -309,7 +309,7 @@ export function RankingView({
               </span>
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              最近采集 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
+              最近快照 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
             </p>
           </div>
           <a

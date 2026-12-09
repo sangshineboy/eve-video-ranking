@@ -13,7 +13,6 @@ import {
   classifyCategory,
 } from './score.mjs'
 import { writeXlsx } from './xlsx-writer.mjs'
-import { matchImageToWork } from './import-covers.mjs'
 
 test('roundHalfUp 遵守十进制四舍五入', () => {
   assert.equal(roundHalfUp(1.005, 2), 1.01)
@@ -193,21 +192,4 @@ test('writeXlsx 写出有效 ZIP/OOXML 文件', () => {
   } finally {
     if (fs.existsSync(tmp)) fs.unlinkSync(tmp)
   }
-})
-
-test('matchImageToWork 支持 BV 号、标题与截断标题封面匹配', () => {
-  const sampleWorks = [
-    { bvid: 'BV1rx41147vd', title: 'EVE - 欧服华人正面决战十国联军！（超燃）' },
-    { bvid: 'BV1yAdYYLEwh', title: '16万人参战！WWB2-游戏史上最大的战争【EVE历史】' },
-  ]
-  assert.equal(matchImageToWork('D:/dl/BV1rx41147vd.jpg', sampleWorks)?.work.bvid, 'BV1rx41147vd')
-  assert.equal(
-    matchImageToWork('D:/dl/EVE - 欧服华人正面决战十国联军_（超燃）.jpg', sampleWorks)?.work.bvid,
-    'BV1rx41147vd',
-  )
-  assert.equal(
-    matchImageToWork('D:/dl/16万人参战！WWB2-游戏史上最大的战争-封面.png', sampleWorks)?.work.bvid,
-    'BV1yAdYYLEwh',
-  )
-  assert.equal(matchImageToWork('D:/dl/unrelated-screenshot.jpg', sampleWorks), null)
 })

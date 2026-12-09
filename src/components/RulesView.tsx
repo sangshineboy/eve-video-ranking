@@ -102,7 +102,7 @@ export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProp
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">5. 收录范围与数据快照</h2>
               <p className="text-xs sm:text-sm">
-                榜单结合关键词检索和人工整理收录 B 站 EVE 视频，覆盖端游和手游《星战前夜：无烬星河》。排名采用各作品在公开快照中的指标，各作品的采集时间可能不同。榜单上方标示最近采集时间。
+                榜单经人工整理收录 B 站 EVE 视频，覆盖端游和手游《星战前夜：无烬星河》。排名采用各作品在公开快照中的指标，各作品的数据快照时间可能不同。榜单上方标示最近快照时间。
               </p>
               {minimumViews > 0 && (
                 <p className="text-xs sm:text-sm">本期作品的累计播放量需达到 {formatCompact(minimumViews)} 次。</p>
