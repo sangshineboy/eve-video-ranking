@@ -2,7 +2,7 @@ export type Platform = '端游' | '手游' | '待核'
 
 export type MetricBasis = 'cumulative' | 'weekly_delta'
 
-export type NavTab = 'ranking' | 'rules' | 'links'
+export type NavTab = 'ranking' | 'rules' | 'links' | 'insights'
 
 export type ThemeMode = 'dark' | 'light'
 

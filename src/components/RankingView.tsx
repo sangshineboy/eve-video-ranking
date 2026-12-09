@@ -485,11 +485,7 @@ export function RankingView({
         </div>
       </section>
 
-      {/* Bottom Overview & Top Creators (2-Column) */}
-      <RankingSidebar
-        issue={issue}
-        onSelectAuthor={handleSelectAuthor}
-      />
+      <RankingSidebar issue={issue} />
 
       {/* Closing Banner */}
       <section className="hud-panel p-6 sm:p-8 text-center bg-gradient-to-r from-sky-500/8 via-transparent to-amber-500/8">

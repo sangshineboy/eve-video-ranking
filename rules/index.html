@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <title>计分规则 · 新伊甸视频榜</title>
+    <title>计分规则 · EVE 视频榜</title>
     <meta
       name="description"
-      content="新伊甸视频榜综合计分规则说明与在线试算器：完整公开周刊哔哩哔哩排行榜 #852 主榜公式与五项修正系数。"
+      content="EVE 视频榜综合计分规则说明与在线试算器：完整公开周刊哔哩哔哩排行榜 #852 主榜公式与五项修正系数。"
     />
     <meta name="theme-color" content="#eef3f9" />
     <link rel="icon" type="image/svg+xml" href="../src/assets/favicon.svg" />
@@ -24,9 +24,11 @@
         } catch (e) {}
       })();
     </script>
+    <meta name="eve-privacy" content="video" data-site="video" data-necessary="本站在浏览器保存主题、显示偏好和站点说明确认，主题 Cookie 可在同一主域下支持它的 EVE 站点间同步。" />
   </head>
   <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500/30">
     <div id="root"></div>
     <script type="module" src="/src/entries/rules.tsx"></script>
+    <script type="module" src="/src/privacy-settings.js"></script>
   </body>
 </html>

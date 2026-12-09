@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         rules: 'rules/index.html',
+        insights: 'insights/index.html',
         links: 'links/index.html',
       },
     },

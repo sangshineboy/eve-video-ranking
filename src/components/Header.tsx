@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react'
 import {
+  ChartNoAxesCombined,
   Home,
   Link2,
   Moon,
@@ -19,6 +20,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Home }> = [
   { id: 'ranking', label: '首页', icon: Home },
+  { id: 'insights', label: '榜单观察', icon: ChartNoAxesCombined },
   { id: 'rules', label: '计分规则', icon: Scale },
 ]
 

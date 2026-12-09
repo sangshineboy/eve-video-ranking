@@ -58,7 +58,7 @@ export function SiteNotices({ feedback, githubFeedbackHref }: SiteNoticesProps) 
         <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
           <section className="space-y-1">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">建站初衷</h3>
-            <p>新伊甸视频榜是玩家独立维护的非官方、非营利项目。我们想让更多人找到值得一看的 EVE 视频，让观看和支持回到原作者。</p>
+            <p>EVE 视频榜是玩家独立维护的非官方、非营利项目。我们想让更多人找到值得一看的 EVE 视频，让观看和支持回到原作者。</p>
           </section>
           <section className="space-y-1">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">站点做什么</h3>
@@ -120,11 +120,7 @@ export function SiteNotices({ feedback, githubFeedbackHref }: SiteNoticesProps) 
 
       <SiteDialog ref={statsDialog} title="访问统计说明">
         <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-          <p>线上页面使用第三方服务 Vercount 统计访问次数。统计请求包含本站来源、北京时间的日期和首次访问标记，并会建立与 Vercount 的网络连接。本地预览跳过访问统计。</p>
-          <p>本站的访客标记 Cookie 最长保存一年，用于按浏览器估算访客数。清理 Cookie 或换用浏览器后，可能再次计为新访客。</p>
-          <a href="https://www.vercount.one/" target="_blank" rel="noopener noreferrer" className="inline-block font-semibold text-sky-700 underline underline-offset-4 dark:text-sky-300">
-            了解 Vercount
-          </a>
+          <p>访客允许统计后，本站按浏览器去重。刷新或打开其他页面不会重复增加人数，今日人数按北京时间零点重新计算。你可随时在页脚调整访客统计选择。</p>
         </div>
       </SiteDialog>
     </>

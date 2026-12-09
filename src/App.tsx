@@ -5,10 +5,10 @@ import { BackToRanking } from './components/BackToRanking'
 import { Header } from './components/Header'
 import { RankingView } from './components/RankingView'
 import { RulesView } from './components/RulesView'
+import { InsightsView } from './components/InsightsView'
 import { FriendLinksView } from './components/FriendLinksView'
 import { FriendLinksDialog } from './components/FriendLinksDialog'
 import { SiteNotices } from './components/SiteNotices'
-import { VisitorStats } from './components/VisitorStats'
 import {
   applyThemeToDocument,
   readSyncedTheme,
@@ -37,6 +37,7 @@ export default function App({ page = 'ranking' }: AppProps) {
     ranking: rootPrefix,
     rules: `${rootPrefix}rules/`,
     links: `${rootPrefix}links/`,
+    insights: `${rootPrefix}insights/`,
   }
 
   // 兼容旧版 Hash 书签（/#/rules、/#/links）无缝重定向到真实多页路径
@@ -61,6 +62,8 @@ export default function App({ page = 'ranking' }: AppProps) {
   useEffect(() => {
     if (page === 'rules') {
       document.title = `计分规则 · ${dataset.site.site_name}`
+    } else if (page === 'insights') {
+      document.title = `榜单观察 · ${dataset.site.site_name}`
     } else if (page === 'links') {
       document.title = `友情链接 · ${dataset.site.site_name}`
     } else {
@@ -96,6 +99,8 @@ export default function App({ page = 'ranking' }: AppProps) {
             onOpenFriendLinks={openFriendLinks}
           />
         )}
+
+        {page === 'insights' && currentIssue && <InsightsView issue={currentIssue} />}
 
         {page === 'rules' && (
           <RulesView
@@ -133,6 +138,7 @@ export default function App({ page = 'ranking' }: AppProps) {
               收录与计分
             </a>
             <SiteNotices feedback={dataset.site.feedback} githubFeedbackHref={feedbackHref} />
+            <span data-eve-visitor-choice />
             <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
               友情链接
             </button>
@@ -165,7 +171,7 @@ export default function App({ page = 'ranking' }: AppProps) {
           </div>
         </div>
         <div className={`max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pb-4 ${page === 'ranking' ? 'pr-[4.5rem] 2xl:pr-8' : 'pr-4 sm:pr-6 lg:pr-8'}`}>
-          <VisitorStats />
+          <span data-eve-visitor-counts role="status" className="text-xs tabular-nums" />
         </div>
       </footer>
       {page === 'ranking' && currentIssue && <BackToRanking />}
