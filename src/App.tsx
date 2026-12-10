@@ -138,7 +138,6 @@ export default function App({ page = 'ranking' }: AppProps) {
               收录与计分
             </a>
             <SiteNotices feedback={dataset.site.feedback} githubFeedbackHref={feedbackHref} />
-            <span data-eve-visitor-choice />
             <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
               友情链接
             </button>
@@ -171,7 +170,7 @@ export default function App({ page = 'ranking' }: AppProps) {
           </div>
         </div>
         <div className={`max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pb-4 ${page === 'ranking' ? 'pr-[4.5rem] 2xl:pr-8' : 'pr-4 sm:pr-6 lg:pr-8'}`}>
-          <span data-eve-visitor-counts role="status" className="text-xs tabular-nums" />
+          <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums" />
         </div>
       </footer>
       {page === 'ranking' && currentIssue && <BackToRanking />}

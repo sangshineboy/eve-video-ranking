@@ -25,7 +25,7 @@
 - 若需更正数据、简介或分类，或希望网站替换、隐藏封面或条目，请附上 BV 号或原片链接。反馈视频发布后可优先在 B 站评论区留言，目前可加入 [QQ 群 684345223](https://qm.qq.com/q/EPRc1bJbCU)，也可在 [GitHub Issues](https://github.com/sangshineboy/eve-video-ranking/issues/new) 留言。公开反馈请隐去私人信息。网站展示、已发布的构建与 Git 历史需要分别处理。
 - 反馈视频发布后，将核验过的 B 站视频地址填入 `data/site-config.json` 的 `feedback.video_url`，再重新构建部署。
 - 维护者可在 `data/editorial.json` 中更正文案，将视频 BV 号加入 `excluded_bvids` 以从当前榜单隐藏整条记录，或为对应 BV 号设置 `hide_cover: true` 隐藏封面（改用占位图）。变更会在重新构建和部署后生效。
-- 页脚的「隐私与 Cookie」面板介绍主题、显示偏好及站点说明确认所用的浏览器存储。访客统计默认关闭，配置统计服务后由访客自行选择是否启用。
+- 页脚的「访问统计说明」介绍统计口径。站点通过第三方汇总服务展示今日与总访问量、总访问人数，不在浏览器保存访客标识，也不收集姓名、账号等个人信息。
 
 ## 快速开始
 
