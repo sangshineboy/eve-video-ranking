@@ -4,6 +4,7 @@ import {
   Home,
   Link2,
   Moon,
+  PlayCircle,
   Scale,
   Sun,
 } from 'lucide-react'
@@ -51,7 +52,7 @@ export function Header({
             className="min-w-0 flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none"
           >
             <div className="shrink-0 relative w-8 h-8 md:w-9 md:h-9 flex items-center justify-center bg-slate-900 dark:bg-sky-950/80 border border-sky-500/60 text-sky-400 shadow-sm group-hover:border-amber-400 transition-colors">
-              <span className="font-mono-num text-[11px] font-extrabold tracking-tighter">EVE</span>
+              <PlayCircle aria-hidden="true" className="size-5 md:size-6" />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-amber-400" />
             </div>
             <div className="min-w-0">

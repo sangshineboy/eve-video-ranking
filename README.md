@@ -8,7 +8,7 @@
 
 从最初的计分管线和分享图工坊，到历史主榜、移动端适配、观前导览和榜单观察，这个网站是按这些阶段逐步做起来的。
 
-[查看开发时间线和逐步提交](https://github.com/sangshineboy/eve-video-ranking/tree/codex/%E5%85%AC%E5%BC%80%E5%BC%80%E5%8F%91%E5%8E%86%E5%8F%B2#开发时间线)。整理版保留原提交顺序和日期，使用可运行的示例数据。
+[查看完整提交历史](https://github.com/sangshineboy/eve-video-ranking/commits/main)，按原开发阶段顺序保留从最初架构到当前版本的逐步提交。
 
 ## 核心特性
 
