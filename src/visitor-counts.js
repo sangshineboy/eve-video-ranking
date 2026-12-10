@@ -1,5 +1,7 @@
 const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-const apiBase = import.meta.env.VITE_VISITOR_API_URL || (isLoopback ? 'http://127.0.0.1:4331' : '')
+const apiBase = import.meta.env.VITE_VISITOR_API_URL
+const localApiBase = 'http://127.0.0.1:4331'
+const officialOrigin = 'https://videos.xn--eve-0i3e503eduh.top'
 const site = 'video'
 const countSelector = '[data-eve-visitor-counts]'
 const dayKey = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
@@ -16,20 +18,15 @@ for (const name of ['eve_ranking_visitor', 'vercount_uv_' + location.host.replac
 
 let counts = null
 let loading = false
-let countStatus = '正在加载访问统计…'
 
 function renderCounts() {
-  const number = value => value?.toLocaleString('zh-CN') ?? '—'
-  const metrics = counts && [
-    `今日访问量 ${number(counts.todayViews)}${counts.todayViews == null ? '' : ' 次'}`,
-    `总访问量 ${number(counts.totalViews)}${counts.totalViews == null ? '' : ' 次'}`,
-    `总访问人数 ${number(counts.total)} 人`,
+  const format = (value, unit) => value == null ? '—' : `${value.toLocaleString('zh-CN')} ${unit}`
+  const metrics = [
+    `今日访问量 ${format(counts?.todayViews, '次')}`,
+    `总访问量 ${format(counts?.totalViews, '次')}`,
+    `总访问人数 ${format(counts?.total, '人')}`,
   ]
   document.querySelectorAll(countSelector).forEach(element => {
-    if (!metrics) {
-      if (element.textContent !== countStatus) element.textContent = countStatus
-      return
-    }
     if (element.children.length === metrics.length && metrics.every((text, index) => element.children[index].textContent === text)) return
     element.replaceChildren(...metrics.map(text => {
       const metric = document.createElement('span')
@@ -40,42 +37,72 @@ function renderCounts() {
   })
 }
 
-async function updateCounts() {
-  if (!apiBase || !/^https?:$/.test(location.protocol)) {
-    countStatus = '访问统计服务未配置'
-    renderCounts()
-    return
+function validCount(value) {
+  return Number.isSafeInteger(value) && value >= 0 ? value : null
+}
+
+async function readJson(endpoint) {
+  const response = await fetch(endpoint, {
+    method: 'GET',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(5000),
+  })
+  if (!response.ok) throw new Error('Visitor statistics unavailable')
+  return response.json()
+}
+
+async function readConfiguredCounts(base, day) {
+  const data = await readJson(base.replace(/\/+$/, '') + '/api/v1/visitors/' + site)
+  return {
+    day,
+    todayViews: data?.day === day ? validCount(data.todayViews) : null,
+    totalViews: validCount(data?.totalViews),
+    total: validCount(data?.total),
   }
-  if (loading || counts?.day === dayKey()) return
+}
+
+async function readVercount(day) {
+  const endpoint = new URL('https://events.vercount.one/api/v2/log')
+  endpoint.searchParams.set('url', `${officialOrigin}/daily/${day}`)
+  const result = await readJson(endpoint)
+  if (result?.status !== 'success') throw new Error('Vercount statistics unavailable')
+  return {
+    day,
+    todayViews: validCount(result.data?.page_pv),
+    totalViews: validCount(result.data?.site_pv),
+    total: validCount(result.data?.site_uv),
+  }
+}
+
+async function updateCounts() {
+  const day = dayKey()
+  if (loading || counts?.day === day || !/^https?:$/.test(location.protocol)) return
+
+  const readers = []
+  if (isLoopback) readers.push(() => readConfiguredCounts(localApiBase, day))
+  if (apiBase && (!isLoopback || apiBase.replace(/\/+$/, '') !== localApiBase)) {
+    readers.push(() => readConfiguredCounts(apiBase, day))
+  }
+  if (isLoopback || (!apiBase && location.origin === officialOrigin)) readers.push(() => readVercount(day))
 
   loading = true
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 5000)
-  countStatus = '正在加载访问统计…'
-  renderCounts()
   try {
-    const endpoint = apiBase.replace(/\/+$/, '') + '/api/v1/visitors/' + site
-    const response = await fetch(endpoint, {
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-      signal: controller.signal,
-    })
-    if (!response.ok) throw new Error('Visitor statistics unavailable')
-    const data = await response.json()
-    if (!Number.isSafeInteger(data.today) || !Number.isSafeInteger(data.total) ||
-        data.today < 0 || data.total < data.today || typeof data.day !== 'string') {
-      throw new Error('Invalid visitor counts')
+    for (const read of readers) {
+      try {
+        const result = await read()
+        if ([result.todayViews, result.totalViews, result.total].some(value => value !== null)) {
+          if (day === dayKey()) counts = result
+          break
+        }
+      } catch {
+        // Try the next configured read-only source, if available.
+      }
     }
-    const { todayViews, totalViews } = data
-    const validViews = Number.isSafeInteger(todayViews) && Number.isSafeInteger(totalViews) &&
-      todayViews >= 0 && totalViews >= todayViews
-    counts = { ...data, todayViews: validViews ? todayViews : null, totalViews: validViews ? totalViews : null }
-  } catch {
-    countStatus = '访问统计暂不可用'
   } finally {
-    clearTimeout(timeout)
     loading = false
     renderCounts()
+    if (day !== dayKey()) void updateCounts()
   }
 }
 
@@ -85,6 +112,7 @@ setInterval(() => {
   if (day === lastDay) return
   lastDay = day
   counts = null
+  renderCounts()
   void updateCounts()
 }, 30000)
 document.addEventListener('visibilitychange', () => {
@@ -97,4 +125,5 @@ new MutationObserver(records => {
   }
 }).observe(document.body, { childList: true, subtree: true })
 
+renderCounts()
 void updateCounts()

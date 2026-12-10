@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-10T07:56:34.829+08:00",
+  "built_at": "2026-12-10T21:24:53.303+08:00",
   "site": {
     "site_name": "EVE 视频榜",
     "site_en": "EVE Video Ranking",
@@ -68,22 +68,22 @@
       "basis_label": "全历史累计榜",
       "period": {
         "begin": "2006-06-01T00:00:00+08:00",
-        "end": "2026-12-08T20:30:22.834+08:00",
+        "end": "2026-12-10T21:20:46.701+08:00",
         "label": "2006.06 — 2026.12（全历史累计）",
         "timezone": "Asia/Shanghai"
       },
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
-      "observed_at": "2026-12-08T20:30:22.834+08:00",
+      "observed_at": "2026-12-10T21:20:46.701+08:00",
       "deck": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl《欧服华人建国史》系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
-        "total_works": 137,
-        "pc_works": 118,
-        "mobile_works": 19,
+        "total_works": 161,
+        "pc_works": 139,
+        "mobile_works": 22,
         "pending_works": 0,
-        "authors": 59,
-        "total_views": 46823792,
+        "authors": 74,
+        "total_views": 63796211,
         "excluded_noise": 10,
         "excluded_low_views": 6,
         "skipped_invalid": 0
@@ -91,7 +91,7 @@
       "top_authors": [
         {
           "name": "银色汤勺",
-          "count": 40
+          "count": 43
         },
         {
           "name": "hitncl",
@@ -99,7 +99,7 @@
         },
         {
           "name": "EVE无烬星河",
-          "count": 11
+          "count": 12
         },
         {
           "name": "EVE星战前夜晨曦",
@@ -110,8 +110,8 @@
           "count": 6
         },
         {
-          "name": "源计划喷",
-          "count": 3
+          "name": "江鸽北主任",
+          "count": 4
         }
       ],
       "works": [
@@ -164,6 +164,98 @@
         },
         {
           "rank": 2,
+          "score": 1389460,
+          "bvid": "BV1Jp4y1p7E9",
+          "aid": 971574527,
+          "title": "外国玩家有多输不起？打不过中国玩家的战术，还敢赖我们开外挂？【侦探P】",
+          "short_title": "外国玩家有多输不起？打不过中国玩家的战术，还敢赖我们开…",
+          "author": "侦探P",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "侦探 P 从中文玩家怎样组织交战讲起，把 EVE 欧服的会战放进一个便于入门的战术故事。想知道作者怎样解释双方的选择，可以直接看原片。标题中的指控和阵营说法以视频作者的叙述为准。",
+          "tags": [
+            "欧服",
+            "十国联军",
+            "战术解说"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Jp4y1p7E9/",
+          "published_at": "2021-02-05T11:51:36.000+08:00",
+          "published_date": "2021-02-05",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 850,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/0517cc6ea3f946d089026bdb1e08506c23aa5742.jpg",
+          "metrics": {
+            "view": 2982620,
+            "reply": 4433,
+            "danmaku": 13670,
+            "favorite": 35481,
+            "coin": 72824,
+            "like": 196886,
+            "share": 9584
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 0.667638,
+            "B": 0.37,
+            "C": 0.03,
+            "D": 0.656,
+            "viewTerm": 1991310,
+            "replyTerm": 82010.5,
+            "coinTerm": 43694.4,
+            "favoriteTerm": 1064.43,
+            "rawScore": 1389460.04
+          }
+        },
+        {
+          "rank": 3,
+          "score": 828287,
+          "bvid": "BV1xt411J7Tj",
+          "aid": 60258313,
+          "title": "【混剪\\科幻】诱导已亮，前方净空，准许跃迁，祝诸君武运昌隆，燃净星空!",
+          "short_title": "【混剪\\科幻】诱导已亮，前方净空，准许跃迁，祝诸君武运…",
+          "author": "林中枫叶_",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这部科幻混剪把 EVE 和《行星边际 2》的素材放在一起，用音乐与不同游戏的镜头拼出一段太空战斗。喜欢星门、跃迁和舰队场景的话，可以点开原片，看看两种画面是怎样接起来的。",
+          "tags": [
+            "跨游戏混剪",
+            "跃迁",
+            "行星边际2"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1xt411J7Tj/",
+          "published_at": "2019-07-22T16:20:02.000+08:00",
+          "published_date": "2019-07-22",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 224,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/fe5d9c17853941e3f3e5edfa3b46f242e5ab045b.png",
+          "metrics": {
+            "view": 1845761,
+            "reply": 1292,
+            "danmaku": 2523,
+            "favorite": 28261,
+            "coin": 12950,
+            "like": 53001,
+            "share": 3213
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 0.770891,
+            "B": 0.34,
+            "C": 0.02,
+            "D": 0.571,
+            "viewTerm": 1422880.5,
+            "replyTerm": 21964,
+            "coinTerm": 5180,
+            "favoriteTerm": 565.22,
+            "rawScore": 828286.73
+          }
+        },
+        {
+          "rank": 4,
           "score": 777150,
           "bvid": "BV15B4y197MR",
           "aid": 596655126,
@@ -210,7 +302,7 @@
           }
         },
         {
-          "rank": 3,
+          "rank": 5,
           "score": 707626,
           "bvid": "BV12z4y1s759",
           "aid": 574297839,
@@ -257,7 +349,53 @@
           }
         },
         {
-          "rank": 4,
+          "rank": 6,
+          "score": 706135,
+          "bvid": "BV1g4411T7tt",
+          "aid": 54935938,
+          "title": "【星海战争|史诗】全军朝向星门，开始跃迁！我们身后是家园，我们没有退路，碾碎他们！【超燃|高能|视觉盛宴|科幻】（上",
+          "short_title": "【星海战争|史诗】全军朝向星门，开始跃迁！我们身后是家…",
+          "author": "阿伽墨",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这是一支跨作品的太空战争混剪，EVE 是作者列出的素材之一。想看不同科幻作品如何呈现舰队集结和星际战场，可以点开原片，留意剪辑如何用配乐和镜头衔接营造气氛。",
+          "tags": [
+            "跨游戏混剪",
+            "星门",
+            "太空舰队"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1g4411T7tt/",
+          "published_at": "2019-06-08T14:46:35.000+08:00",
+          "published_date": "2019-06-08",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 157,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/7494a7e827fbbd983be79d8e9c129297a6867f08.jpg",
+          "metrics": {
+            "view": 1334396,
+            "reply": 1150,
+            "danmaku": 3229,
+            "favorite": 20997,
+            "coin": 5467,
+            "like": 25029,
+            "share": 1985
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 0.874701,
+            "B": 0.33,
+            "C": 0.02,
+            "D": 0.594,
+            "viewTerm": 1167198,
+            "replyTerm": 18975,
+            "coinTerm": 2186.8,
+            "favoriteTerm": 419.94,
+            "rawScore": 706135.17
+          }
+        },
+        {
+          "rank": 7,
           "score": 654810,
           "bvid": "BV1uM411b7zR",
           "aid": 522719278,
@@ -303,7 +441,53 @@
           }
         },
         {
-          "rank": 5,
+          "rank": 8,
+          "score": 626540,
+          "bvid": "BV1Dt4y1G7mp",
+          "aid": 983834765,
+          "title": "千人作战有多震撼？8年前的超旗会战将再次上演",
+          "short_title": "千人作战有多震撼？8年前的超旗会战将再次上演",
+          "author": "江鸽北主任",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这支短片把目光放在一场大规模超旗会战开打前。即使没玩过 EVE，也可以把它当作一则战前简报。去原片看看情报、集结和战地报道为什么会成为玩家准备会战的一部分。",
+          "tags": [
+            "超旗会战",
+            "战前动员",
+            "晨曦"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Dt4y1G7mp/",
+          "published_at": "2022-07-24T20:12:24.000+08:00",
+          "published_date": "2022-07-24",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 52,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/5c0acdaab877d4e9a9c7c7bb41bb3eb43e4fc3b1.jpg",
+          "metrics": {
+            "view": 1537946,
+            "reply": 656,
+            "danmaku": 443,
+            "favorite": 10195,
+            "coin": 584,
+            "like": 80392,
+            "share": 596
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 0.825109,
+            "B": 0.13,
+            "C": 0.01,
+            "D": 0.492,
+            "viewTerm": 1268973,
+            "replyTerm": 4264,
+            "coinTerm": 116.8,
+            "favoriteTerm": 101.95,
+            "rawScore": 626540.23
+          }
+        },
+        {
+          "rank": 9,
           "score": 533433,
           "bvid": "BV1Dq4y1B7M4",
           "aid": 591965165,
@@ -349,7 +533,99 @@
           }
         },
         {
-          "rank": 6,
+          "rank": 10,
+          "score": 525704,
+          "bvid": "BV1hr4y1372v",
+          "aid": 769986303,
+          "title": "很多事情真的不能用科学来解释...",
+          "short_title": "很多事情真的不能用科学来解释...",
+          "author": "江鸽北主任",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "这段玩家杂谈把一桩反复被翻出来的社区轶事当成趣闻讲。想感受 EVE 社区如何把人物经历讲成梗，可以去原片听作者怎么把几段经历串起来，其中的玄学说法属于节目效果。",
+          "tags": [
+            "社区轶事",
+            "玩家梗",
+            "杂谈"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1hr4y1372v/",
+          "published_at": "2022-06-12T19:25:41.000+08:00",
+          "published_date": "2022-06-12",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 63,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/dedd93cd2724c24207810ffb1725ab8177b035ea.jpg",
+          "metrics": {
+            "view": 758255,
+            "reply": 1012,
+            "danmaku": 9857,
+            "favorite": 5893,
+            "coin": 314,
+            "like": 69580,
+            "share": 251
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.15,
+            "C": 0.04,
+            "D": 0.686,
+            "viewTerm": 758255,
+            "replyTerm": 7590,
+            "coinTerm": 251.2,
+            "favoriteTerm": 235.72,
+            "rawScore": 525703.7
+          }
+        },
+        {
+          "rank": 11,
+          "score": 516302,
+          "bvid": "BV1gK411p7qn",
+          "aid": 498433711,
+          "title": "我们为什么还不能星际航行：从一款游戏说起",
+          "short_title": "我们为什么还不能星际航行：从一款游戏说起",
+          "author": "芳斯塔芙",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "芳斯塔芙借 EVE 里的星际航行，引出人类在现实中为什么难以跨越星际距离。喜欢科幻设定的观众可以点开原片，跟着作者区分游戏想象、现实工程难题和物理理论上的限制。",
+          "tags": [
+            "跨界科普",
+            "星际航行",
+            "科幻设定"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1gK411p7qn/",
+          "published_at": "2020-06-05T20:00:15.000+08:00",
+          "published_date": "2020-06-05",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 435,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/c1b1bfa917031eab656db6e8ede6f69be7b0538c.jpg",
+          "metrics": {
+            "view": 781125,
+            "reply": 1924,
+            "danmaku": 4049,
+            "favorite": 5209,
+            "coin": 6640,
+            "like": 38674,
+            "share": 731
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.18,
+            "C": 0.06,
+            "D": 0.64,
+            "viewTerm": 781125,
+            "replyTerm": 17316,
+            "coinTerm": 7968,
+            "favoriteTerm": 312.54,
+            "rawScore": 516301.79
+          }
+        },
+        {
+          "rank": 12,
           "score": 493910,
           "bvid": "BV1dUL36AEcz",
           "aid": 116584605556059,
@@ -396,7 +672,7 @@
           }
         },
         {
-          "rank": 7,
+          "rank": 13,
           "score": 488126,
           "bvid": "BV1yAdYYLEwh",
           "aid": 114324731330685,
@@ -442,7 +718,7 @@
           }
         },
         {
-          "rank": 8,
+          "rank": 14,
           "score": 482144,
           "bvid": "BV1wD421T7TN",
           "aid": 1503669616,
@@ -488,7 +764,7 @@
           }
         },
         {
-          "rank": 9,
+          "rank": 15,
           "score": 480925,
           "bvid": "BV1Vx411N7xi",
           "aid": 1826338,
@@ -534,7 +810,7 @@
           }
         },
         {
-          "rank": 10,
+          "rank": 16,
           "score": 456196,
           "bvid": "BV1q54y1v73o",
           "aid": 841491342,
@@ -580,7 +856,7 @@
           }
         },
         {
-          "rank": 11,
+          "rank": 17,
           "score": 455057,
           "bvid": "BV1Dx41157zt",
           "aid": 16283264,
@@ -626,7 +902,53 @@
           }
         },
         {
-          "rank": 12,
+          "rank": 18,
+          "score": 442612,
+          "bvid": "BV1h34y1W7pK",
+          "aid": 812717881,
+          "title": "4000m/s的无人机撞过来是什么体验？",
+          "short_title": "4000m/s的无人机撞过来是什么体验？",
+          "author": "江鸽北主任",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "这支 EVE 短片围绕高速飞行与舰船碰撞做了一个游戏实验。没玩过也能从画面入手，点开原片观察两边接近时的速度感，以及飞船碰到一起之后在镜头里会有什么变化。",
+          "tags": [
+            "舰船碰撞",
+            "高速飞行",
+            "实机"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1h34y1W7pK/",
+          "published_at": "2022-06-20T21:31:02.000+08:00",
+          "published_date": "2022-06-20",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 52,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/25f6bba543485a1e19af91a2afa8af3038b6b7a7.jpg",
+          "metrics": {
+            "view": 938796,
+            "reply": 250,
+            "danmaku": 391,
+            "favorite": 3141,
+            "coin": 131,
+            "like": 49867,
+            "share": 44
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.01,
+            "D": 0.471,
+            "viewTerm": 938796,
+            "replyTerm": 875,
+            "coinTerm": 26.2,
+            "favoriteTerm": 31.41,
+            "rawScore": 442612.18
+          }
+        },
+        {
+          "rank": 19,
           "score": 441570,
           "bvid": "BV1az421i7Ma",
           "aid": 1356433176,
@@ -672,7 +994,7 @@
           }
         },
         {
-          "rank": 13,
+          "rank": 20,
           "score": 439837,
           "bvid": "BV1up4y1X7q6",
           "aid": 968317840,
@@ -718,7 +1040,53 @@
           }
         },
         {
-          "rank": 14,
+          "rank": 21,
+          "score": 390055,
+          "bvid": "BV1Yg41177rY",
+          "aid": 504523043,
+          "title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈厮杀，中国入局大势所趋",
+          "short_title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈…",
+          "author": "卢克文工作室",
+          "platform": "手游",
+          "category": "官方宣传",
+          "summary": "这是卢克文工作室围绕现实太空竞赛制作的视频，内含《星战前夜：无烬星河》的公测推广。想了解手游当年怎样借航天话题做跨圈传播，可以去原片看节目如何从现实议题转入游戏介绍。",
+          "tags": [
+            "无烬星河",
+            "合作推广",
+            "太空议题"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Yg41177rY/",
+          "published_at": "2021-07-31T20:19:27.000+08:00",
+          "published_date": "2021-07-31",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 667,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/b12dc91e5b1a35ab3e208c223fef2d6f0f661a0a.jpg",
+          "metrics": {
+            "view": 604755,
+            "reply": 880,
+            "danmaku": 4157,
+            "favorite": 1393,
+            "coin": 1962,
+            "like": 16357,
+            "share": 521
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.04,
+            "D": 0.64,
+            "viewTerm": 604755,
+            "replyTerm": 3080,
+            "coinTerm": 1569.6,
+            "favoriteTerm": 55.72,
+            "rawScore": 390054.6
+          }
+        },
+        {
+          "rank": 22,
           "score": 384289,
           "bvid": "BV1tw4m1v7iV",
           "aid": 1105579692,
@@ -764,7 +1132,7 @@
           }
         },
         {
-          "rank": 15,
+          "rank": 23,
           "score": 368857,
           "bvid": "BV1TQJuzMEpr",
           "aid": 114527081338171,
@@ -810,7 +1178,7 @@
           }
         },
         {
-          "rank": 16,
+          "rank": 24,
           "score": 356527,
           "bvid": "BV1GsJ96sEeP",
           "aid": 117449152337397,
@@ -856,7 +1224,7 @@
           }
         },
         {
-          "rank": 17,
+          "rank": 25,
           "score": 351449,
           "bvid": "BV1Cw4m1m7Mm",
           "aid": 1103214509,
@@ -902,7 +1270,7 @@
           }
         },
         {
-          "rank": 18,
+          "rank": 26,
           "score": 335322,
           "bvid": "BV1Ji4y1X7TR",
           "aid": 550244644,
@@ -949,7 +1317,7 @@
           }
         },
         {
-          "rank": 19,
+          "rank": 27,
           "score": 319190,
           "bvid": "BV1nY411z75h",
           "aid": 268348369,
@@ -995,7 +1363,99 @@
           }
         },
         {
-          "rank": 20,
+          "rank": 28,
+          "score": 318794,
+          "bvid": "BV1aM411S7BS",
+          "aid": 535643189,
+          "title": "曾经在EVE国际服以一己之力决战十国联军的华人联盟如今怎么样了？",
+          "short_title": "曾经在EVE国际服以一己之力决战十国联军的华人联盟如今…",
+          "author": "银色汤勺",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这期把十国联军会战当作起点，回访曾参与交战的华人联盟。第一次接触 EVE 战史，可以跟原片先分清作者说的是哪些组织，再看他怎样把昔日会战和后来联盟的发展接起来。",
+          "tags": [
+            "欧服",
+            "十国联军",
+            "华人联盟"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1aM411S7BS/",
+          "published_at": "2023-11-10T14:30:00.000+08:00",
+          "published_date": "2023-11-10",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 656,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/e9cd4a91221c87be3ee6463cdc3fc4005cd52216.jpg",
+          "metrics": {
+            "view": 583096,
+            "reply": 785,
+            "danmaku": 448,
+            "favorite": 7836,
+            "coin": 1394,
+            "like": 11490,
+            "share": 513
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.03,
+            "D": 0.536,
+            "viewTerm": 583096,
+            "replyTerm": 10597.5,
+            "coinTerm": 836.4,
+            "favoriteTerm": 235.08,
+            "rawScore": 318794.03
+          }
+        },
+        {
+          "rank": 29,
+          "score": 316404,
+          "bvid": "BV1XS4y1E7Mq",
+          "aid": 728285579,
+          "title": "打敌人我唯唯诺诺 打队友我重拳出击！",
+          "short_title": "打敌人我唯唯诺诺 打队友我重拳出击！",
+          "author": "江鸽北主任",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "这支 EVE 短片围绕队友互动和长须鲸舰船做文章。没玩过游戏也可以直接看原片，留意标题里的反差如何在短短一段实机画面中出现，以及玩家怎样用一艘船制造节目效果。",
+          "tags": [
+            "长须鲸",
+            "队友互动",
+            "实机"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1XS4y1E7Mq/",
+          "published_at": "2022-07-12T22:08:50.000+08:00",
+          "published_date": "2022-07-12",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 49,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/852e3c4c0eae18286d22ebf297de36829f93e4b5.jpg",
+          "metrics": {
+            "view": 708433,
+            "reply": 288,
+            "danmaku": 107,
+            "favorite": 6131,
+            "coin": 392,
+            "like": 67849,
+            "share": 198
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.17,
+            "C": 0.01,
+            "D": 0.445,
+            "viewTerm": 708433,
+            "replyTerm": 2448,
+            "coinTerm": 78.4,
+            "favoriteTerm": 61.31,
+            "rawScore": 316404.22
+          }
+        },
+        {
+          "rank": 30,
           "score": 305370,
           "bvid": "BV1GD421n7ws",
           "aid": 1503646935,
@@ -1041,7 +1501,7 @@
           }
         },
         {
-          "rank": 21,
+          "rank": 31,
           "score": 298581,
           "bvid": "BV15Q4y1m7wd",
           "aid": 717426825,
@@ -1087,7 +1547,7 @@
           }
         },
         {
-          "rank": 22,
+          "rank": 32,
           "score": 291974,
           "bvid": "BV18L411L7iD",
           "aid": 465249952,
@@ -1133,7 +1593,7 @@
           }
         },
         {
-          "rank": 23,
+          "rank": 33,
           "score": 283665,
           "bvid": "BV1ES4y1b7sm",
           "aid": 726460477,
@@ -1180,7 +1640,7 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 34,
           "score": 280312,
           "bvid": "BV1gW4y167WV",
           "aid": 940070984,
@@ -1226,7 +1686,7 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 35,
           "score": 276919,
           "bvid": "BV1Xx411q77K",
           "aid": 12157927,
@@ -1272,7 +1732,7 @@
           }
         },
         {
-          "rank": 26,
+          "rank": 36,
           "score": 274077,
           "bvid": "BV18m42137gp",
           "aid": 1606412925,
@@ -1318,7 +1778,7 @@
           }
         },
         {
-          "rank": 27,
+          "rank": 37,
           "score": 267988,
           "bvid": "BV1Rr421L7RY",
           "aid": 1404603093,
@@ -1364,7 +1824,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 38,
           "score": 261268,
           "bvid": "BV1dm411z7Js",
           "aid": 1902792981,
@@ -1410,7 +1870,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 39,
           "score": 248614,
           "bvid": "BV1Jx411x7Jn",
           "aid": 14624605,
@@ -1456,7 +1916,99 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 40,
+          "score": 240008,
+          "bvid": "BV1aBxseLEtu",
+          "aid": 113225337345072,
+          "title": "明明只是在游戏中发生的事，但为什么越看越像现实呢？",
+          "short_title": "明明只是在游戏中发生的事，但为什么越看越像现实呢？",
+          "author": "银色汤勺",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "银色汤勺用一段游戏里的故事讨论现实与虚拟社会之间的相似之处。想从玩家的视角理解 EVE 沙盒，可以到 B 站原片听听他从哪些行为和互动出发，又怎样把它们与现实联系起来。",
+          "tags": [
+            "游戏社区",
+            "沙盒",
+            "现实类比"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1aBxseLEtu/",
+          "published_at": "2024-09-30T15:34:09.000+08:00",
+          "published_date": "2024-09-30",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 125,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/60ff14a715138c5ea5c6bc81011a7402a2c6aba0.jpg",
+          "metrics": {
+            "view": 414655,
+            "reply": 669,
+            "danmaku": 1011,
+            "favorite": 1745,
+            "coin": 496,
+            "like": 15512,
+            "share": 96
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.09,
+            "C": 0.04,
+            "D": 0.574,
+            "viewTerm": 414655,
+            "replyTerm": 3010.5,
+            "coinTerm": 396.8,
+            "favoriteTerm": 69.8,
+            "rawScore": 240007.83
+          }
+        },
+        {
+          "rank": 41,
+          "score": 236866,
+          "bvid": "BV1NDt5e5E56",
+          "aid": 113158043933596,
+          "title": "中国玩家强攻外国联盟最后基地！孤立无援但决不放弃！",
+          "short_title": "中国玩家强攻外国联盟最后基地！孤立无援但决不放弃！",
+          "author": "银色汤勺",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "银色汤勺用一场基地攻防战讲两边玩家的处境。没玩过 EVE，可以先留意原片怎样交代基地对交战各方的意义，再看作者如何从进攻方和守方的选择讲出这场会战。",
+          "tags": [
+            "联盟战报",
+            "基地攻防",
+            "舰队指挥"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1NDt5e5E56/",
+          "published_at": "2024-09-19T15:00:00.000+08:00",
+          "published_date": "2024-09-19",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 453,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/771c53512efd396be82d6d459c9dab8613005c37.jpg",
+          "metrics": {
+            "view": 399220,
+            "reply": 744,
+            "danmaku": 1094,
+            "favorite": 2987,
+            "coin": 1245,
+            "like": 10263,
+            "share": 374
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.16,
+            "C": 0.04,
+            "D": 0.583,
+            "viewTerm": 399220,
+            "replyTerm": 5952,
+            "coinTerm": 996,
+            "favoriteTerm": 119.48,
+            "rawScore": 236865.6
+          }
+        },
+        {
+          "rank": 42,
           "score": 235955,
           "bvid": "BV1hs411K7ND",
           "aid": 27457056,
@@ -1502,7 +2054,99 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 43,
+          "score": 234298,
+          "bvid": "BV1gR4y147uz",
+          "aid": 336980355,
+          "title": "旗舰版本主题曲《钢铁洪流向宇宙》超燃发布！同命运，共辉煌！",
+          "short_title": "旗舰版本主题曲《钢铁洪流向宇宙》超燃发布！同命运，共辉…",
+          "author": "EVE无烬星河",
+          "platform": "手游",
+          "category": "官方宣传",
+          "summary": "这是《无烬星河》旗舰版本的官方主题曲。想感受手游怎样呈现玩家舰队和军团造船题材，可以到原片听歌、看画面，留意音乐和舰队镜头怎样配合这一轮版本宣传。",
+          "tags": [
+            "无烬星河",
+            "旗舰版本",
+            "主题曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1gR4y147uz/",
+          "published_at": "2021-11-26T20:33:34.000+08:00",
+          "published_date": "2021-11-26",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 271,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/afb21fa75e193aa14ce514843a917708c6f22932.jpg",
+          "metrics": {
+            "view": 442728,
+            "reply": 699,
+            "danmaku": 171,
+            "favorite": 3063,
+            "coin": 1581,
+            "like": 10063,
+            "share": 433
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.16,
+            "C": 0.04,
+            "D": 0.521,
+            "viewTerm": 442728,
+            "replyTerm": 5592,
+            "coinTerm": 1264.8,
+            "favoriteTerm": 122.52,
+            "rawScore": 234297.51
+          }
+        },
+        {
+          "rank": 44,
+          "score": 230186,
+          "bvid": "BV1FT411V7JM",
+          "aid": 470204437,
+          "title": "一场科幻盛宴！我们的目标是星辰大海！加油吧，少年！！！",
+          "short_title": "一场科幻盛宴！我们的目标是星辰大海！加油吧，少年！！！",
+          "author": "神州的火花",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这是创作者用 EVE 画面剪成的科幻混剪。喜欢太空舰队与星际旅行题材的话，可以点开原片，看镜头怎样在舰船集结和跃迁之间切换，也可以留意配乐怎样带动段落的节奏。",
+          "tags": [
+            "科幻混剪",
+            "舰队",
+            "跃迁"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1FT411V7JM/",
+          "published_at": "2022-06-23T10:24:38.000+08:00",
+          "published_date": "2022-06-23",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 252,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/4816c2bc22aa121284e90def88fec9880fb95af9.jpg",
+          "metrics": {
+            "view": 391550,
+            "reply": 453,
+            "danmaku": 907,
+            "favorite": 16380,
+            "coin": 3892,
+            "like": 18626,
+            "share": 583
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.81,
+            "C": 0.02,
+            "D": 0.559,
+            "viewTerm": 391550,
+            "replyTerm": 18346.5,
+            "coinTerm": 1556.8,
+            "favoriteTerm": 327.6,
+            "rawScore": 230185.52
+          }
+        },
+        {
+          "rank": 45,
           "score": 229433,
           "bvid": "BV1Wx41137eF",
           "aid": 15054885,
@@ -1548,7 +2192,7 @@
           }
         },
         {
-          "rank": 32,
+          "rank": 46,
           "score": 227455,
           "bvid": "BV1Gx411z7Pj",
           "aid": 11898099,
@@ -1594,7 +2238,99 @@
           }
         },
         {
-          "rank": 33,
+          "rank": 47,
+          "score": 225144,
+          "bvid": "BV1cAKc6QEp1",
+          "aid": 116938369931063,
+          "title": "游戏史上规模最大的战争有多惨烈？900万人伤亡持续71天，官方下场劝架！【侦探P】",
+          "short_title": "游戏史上规模最大的战争有多惨烈？900万人伤亡持续71…",
+          "author": "侦探P",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这期以其他网游的长期战争为主，也把 EVE 的第二次世界蜜蜂大战列入比较。想了解不同游戏里的大战如何形成，可以去原片看作者的比较角度，各案例的人数和战损应分别理解。",
+          "tags": [
+            "跨游戏比较",
+            "WWB2",
+            "战争叙事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1cAKc6QEp1/",
+          "published_at": "2026-07-18T11:30:00.000+08:00",
+          "published_date": "2026-07-18",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 537,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/fc94239b7aa871d0d5e572d6ca760214b3ee2eb9.jpg",
+          "metrics": {
+            "view": 385305,
+            "reply": 764,
+            "danmaku": 779,
+            "favorite": 4468,
+            "coin": 365,
+            "like": 9094,
+            "share": 220
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.22,
+            "C": 0.05,
+            "D": 0.571,
+            "viewTerm": 385305,
+            "replyTerm": 8404,
+            "coinTerm": 365,
+            "favoriteTerm": 223.4,
+            "rawScore": 225143.82
+          }
+        },
+        {
+          "rank": 48,
+          "score": 220125,
+          "bvid": "BV18s411Z7MW",
+          "aid": 1033952,
+          "title": "【EVE】49超级旗舰战V2 “奥德赛黄昏”",
+          "short_title": "【EVE】49超级旗舰战V2 “奥德赛黄昏”",
+          "author": "日常社字幕组",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这部《奥德赛黄昏》围绕国服 49-U6U 的超旗会战剪辑，保留了舰队画面和当时的语音。想知道大型会战里各支队伍如何听令协同，可以从 B 站原片的联军广播和交战实录看起。",
+          "tags": [
+            "国服",
+            "49-U6U",
+            "超级旗舰战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV18s411Z7MW/",
+          "published_at": "2014-03-29T23:03:59.000+08:00",
+          "published_date": "2014-03-29",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 3481,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/774945d24cbdfa3dfed441c4b26a6b7a77f03509.jpg",
+          "metrics": {
+            "view": 359547,
+            "reply": 374,
+            "danmaku": 1965,
+            "favorite": 2872,
+            "coin": 718,
+            "like": 1937,
+            "share": 1222
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.17,
+            "C": 0.03,
+            "D": 0.606,
+            "viewTerm": 359547,
+            "replyTerm": 3179,
+            "coinTerm": 430.8,
+            "favoriteTerm": 86.16,
+            "rawScore": 220125.23
+          }
+        },
+        {
+          "rank": 49,
           "score": 215453,
           "bvid": "BV1zb4y1k7y4",
           "aid": 631673443,
@@ -1640,7 +2376,7 @@
           }
         },
         {
-          "rank": 34,
+          "rank": 50,
           "score": 213097,
           "bvid": "BV1ox41187ZX",
           "aid": 11368812,
@@ -1686,7 +2422,7 @@
           }
         },
         {
-          "rank": 35,
+          "rank": 51,
           "score": 212037,
           "bvid": "BV1nZ421m7QU",
           "aid": 1150706552,
@@ -1732,7 +2468,7 @@
           }
         },
         {
-          "rank": 36,
+          "rank": 52,
           "score": 210907,
           "bvid": "BV1Ft411q7KP",
           "aid": 37799019,
@@ -1778,7 +2514,99 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 53,
+          "score": 203876,
+          "bvid": "BV1W54y1o7tS",
+          "aid": 854458809,
+          "title": "Eve A族泰坦沉浸式开大",
+          "short_title": "Eve A族泰坦沉浸式开大",
+          "author": "暴君推进集团",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这段转发的 EVE 实机画面聚焦艾玛神使级泰坦发射末日武器。想看巨型舰船如何在游戏中表现尺度和蓄势，可以到 B 站原片观察镜头距离、舰体轮廓与开火时的视觉变化。",
+          "tags": [
+            "艾玛",
+            "泰坦",
+            "末日武器"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1W54y1o7tS/",
+          "published_at": "2022-05-24T23:37:48.000+08:00",
+          "published_date": "2022-05-24",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 112,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/5dfe1a85cf911fefb9e5e7d473e611ea42bdf988.jpg",
+          "metrics": {
+            "view": 412934,
+            "reply": 193,
+            "danmaku": 383,
+            "favorite": 1175,
+            "coin": 82,
+            "like": 4176,
+            "share": 993
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.01,
+            "D": 0.493,
+            "viewTerm": 412934,
+            "replyTerm": 579,
+            "coinTerm": 16.4,
+            "favoriteTerm": 11.75,
+            "rawScore": 203875.79
+          }
+        },
+        {
+          "rank": 54,
+          "score": 203652,
+          "bvid": "BV1ET4y1J7AR",
+          "aid": 926044648,
+          "title": "妈妈，我上天了",
+          "short_title": "妈妈，我上天了",
+          "author": "STN工作室",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "STN 工作室用轻松的游戏杂谈介绍 EVE 端游的太空生活，从交战到平时能做的事都找到切入点。刚接触这款游戏，可以到原片看看它怎样把抽象的沙盒玩法讲成日常小事。",
+          "tags": [
+            "EVE宇宙之旅",
+            "游戏杂谈",
+            "沙盒体验"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ET4y1J7AR/",
+          "published_at": "2020-06-19T20:00:01.000+08:00",
+          "published_date": "2020-06-19",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 547,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/74ae490b05c8245429b21be75240802b2bbe7817.jpg",
+          "metrics": {
+            "view": 297605,
+            "reply": 832,
+            "danmaku": 2204,
+            "favorite": 2816,
+            "coin": 8822,
+            "like": 20513,
+            "share": 327
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.34,
+            "C": 0.05,
+            "D": 0.635,
+            "viewTerm": 297605,
+            "replyTerm": 14144,
+            "coinTerm": 8822,
+            "favoriteTerm": 140.8,
+            "rawScore": 203651.99
+          }
+        },
+        {
+          "rank": 55,
           "score": 195243,
           "bvid": "BV1U64bepEgL",
           "aid": 113129052772756,
@@ -1824,7 +2652,53 @@
           }
         },
         {
-          "rank": 38,
+          "rank": 56,
+          "score": 193693,
+          "bvid": "BV1kx411C7ee",
+          "aid": 9134244,
+          "title": "EVE 2017年国服最大规模超旗战【尽量效果全开】",
+          "short_title": "EVE 2017年国服最大规模超旗战【尽量效果全开】",
+          "author": "乌拉の帝国Official",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "作者以参战玩家的视角录下 2017 年的一场国服超旗战。想知道舰队密集交战时玩家屏幕上会出现什么，可以到原片看实机特效和总览，也能感受作者提到的大场面卡顿。",
+          "tags": [
+            "国服",
+            "超旗战",
+            "实机录屏"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1kx411C7ee/",
+          "published_at": "2017-03-13T04:06:25.000+08:00",
+          "published_date": "2017-03-13",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 1446,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/824a445e987b198f602a18b41c29f2a913cfa149.png",
+          "metrics": {
+            "view": 302756,
+            "reply": 719,
+            "danmaku": 2104,
+            "favorite": 1774,
+            "coin": 634,
+            "like": 713,
+            "share": 743
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.06,
+            "D": 0.629,
+            "viewTerm": 302756,
+            "replyTerm": 4314,
+            "coinTerm": 760.8,
+            "favoriteTerm": 106.44,
+            "rawScore": 193692.52
+          }
+        },
+        {
+          "rank": 57,
           "score": 190111,
           "bvid": "BV1MB4y1G7nS",
           "aid": 602489523,
@@ -1866,7 +2740,7 @@
           }
         },
         {
-          "rank": 39,
+          "rank": 58,
           "score": 187042,
           "bvid": "BV15F411o7YT",
           "aid": 272882188,
@@ -1912,7 +2786,7 @@
           }
         },
         {
-          "rank": 40,
+          "rank": 59,
           "score": 185217,
           "bvid": "BV1Yi421i7tQ",
           "aid": 1455659715,
@@ -1958,7 +2832,53 @@
           }
         },
         {
-          "rank": 41,
+          "rank": 60,
+          "score": 183234,
+          "bvid": "BV1Ay4y1q7ZP",
+          "aid": 800332299,
+          "title": "【EVE】感受一场特效全开的千人旗舰战",
+          "short_title": "【EVE】感受一场特效全开的千人旗舰战",
+          "author": "等雨季的Leemon",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "这段 EVE 实录来自阿尔通的一场无畏舰交战。想看看大型会战在玩家镜头里是什么样，可以点开原片，看全开的特效如何呈现舰队规模，同时留意作者拍到的实机视角。",
+          "tags": [
+            "阿尔通",
+            "旗舰会战",
+            "实机"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Ay4y1q7ZP/",
+          "published_at": "2020-11-15T02:05:14.000+08:00",
+          "published_date": "2020-11-15",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 180,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/9cdb26a7e21d7ddd127bc87ab0816c51cd91459a.jpg",
+          "metrics": {
+            "view": 380703,
+            "reply": 253,
+            "danmaku": 212,
+            "favorite": 1986,
+            "coin": 686,
+            "like": 4419,
+            "share": 1142
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.02,
+            "D": 0.479,
+            "viewTerm": 380703,
+            "replyTerm": 1518,
+            "coinTerm": 274.4,
+            "favoriteTerm": 39.72,
+            "rawScore": 183234.32
+          }
+        },
+        {
+          "rank": 61,
           "score": 180265,
           "bvid": "BV1Za4y1W7vv",
           "aid": 670070085,
@@ -2004,7 +2924,7 @@
           }
         },
         {
-          "rank": 42,
+          "rank": 62,
           "score": 179603,
           "bvid": "BV1RW411h789",
           "aid": 17234305,
@@ -2050,7 +2970,7 @@
           }
         },
         {
-          "rank": 43,
+          "rank": 63,
           "score": 178985,
           "bvid": "BV13b4y1b7K6",
           "aid": 634319700,
@@ -2096,7 +3016,53 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 64,
+          "score": 174388,
+          "bvid": "BV14W411V77x",
+          "aid": 22740936,
+          "title": "【EVE/高燃GMV混剪】诱导已亮，前方净空，允许折跃，祝君武运昌隆！",
+          "short_title": "【EVE/高燃GMV混剪】诱导已亮，前方净空，允许折跃…",
+          "author": "solitudeのゴドウ",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "这是玩家为 EVE 剪辑的一支配乐短片，题眼来自舰队出发前的诱导与跃迁。喜欢科幻场景和舰船演出的观众，可以点开原片，看看熟悉的游戏意象怎样随着音乐组织成一段影像。",
+          "tags": [
+            "GMV",
+            "跃迁",
+            "舰队影像"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV14W411V77x/",
+          "published_at": "2018-04-29T22:10:34.000+08:00",
+          "published_date": "2018-04-29",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 195,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/d169f8870bb4cb961a1d939176f2d4140f33725a.jpg",
+          "metrics": {
+            "view": 302719,
+            "reply": 347,
+            "danmaku": 884,
+            "favorite": 4350,
+            "coin": 1619,
+            "like": 4142,
+            "share": 1036
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.03,
+            "D": 0.564,
+            "viewTerm": 302719,
+            "replyTerm": 5378.5,
+            "coinTerm": 971.4,
+            "favoriteTerm": 130.5,
+            "rawScore": 174388.46
+          }
+        },
+        {
+          "rank": 65,
           "score": 173538,
           "bvid": "BV1dDWme2EUC",
           "aid": 113010135794779,
@@ -2142,7 +3108,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 66,
           "score": 171008,
           "bvid": "BV1JU4y1z7sx",
           "aid": 687703726,
@@ -2188,7 +3154,7 @@
           }
         },
         {
-          "rank": 46,
+          "rank": 67,
           "score": 170967,
           "bvid": "BV1VYHhzmE6P",
           "aid": 115184412727557,
@@ -2234,7 +3200,7 @@
           }
         },
         {
-          "rank": 47,
+          "rank": 68,
           "score": 170240,
           "bvid": "BV1jK2GYnEC2",
           "aid": 113282228689130,
@@ -2280,7 +3246,7 @@
           }
         },
         {
-          "rank": 48,
+          "rank": 69,
           "score": 167443,
           "bvid": "BV1Ht421g7px",
           "aid": 1754472754,
@@ -2322,7 +3288,7 @@
           }
         },
         {
-          "rank": 49,
+          "rank": 70,
           "score": 165084,
           "bvid": "BV1QZ421T7vx",
           "aid": 1156306646,
@@ -2368,7 +3334,7 @@
           }
         },
         {
-          "rank": 50,
+          "rank": 71,
           "score": 159602,
           "bvid": "BV1px411W7UE",
           "aid": 12707875,
@@ -2414,7 +3380,7 @@
           }
         },
         {
-          "rank": 51,
+          "rank": 72,
           "score": 156070,
           "bvid": "BV1ojqPYMEep",
           "aid": 113621665323735,
@@ -2460,7 +3426,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 73,
           "score": 154619,
           "bvid": "BV1pd4y1m7fa",
           "aid": 386845386,
@@ -2502,7 +3468,7 @@
           }
         },
         {
-          "rank": 53,
+          "rank": 74,
           "score": 152680,
           "bvid": "BV1ts411S7ZR",
           "aid": 2614634,
@@ -2548,7 +3514,7 @@
           }
         },
         {
-          "rank": 54,
+          "rank": 75,
           "score": 148104,
           "bvid": "BV1r4421Z73U",
           "aid": 1756424086,
@@ -2590,7 +3556,7 @@
           }
         },
         {
-          "rank": 55,
+          "rank": 76,
           "score": 146594,
           "bvid": "BV1kF411h7SS",
           "aid": 294306655,
@@ -2632,7 +3598,7 @@
           }
         },
         {
-          "rank": 56,
+          "rank": 77,
           "score": 144722,
           "bvid": "BV1th41167Lr",
           "aid": 206614409,
@@ -2678,7 +3644,7 @@
           }
         },
         {
-          "rank": 57,
+          "rank": 78,
           "score": 144004,
           "bvid": "BV1tJ4m1T78k",
           "aid": 1255985620,
@@ -2724,7 +3690,7 @@
           }
         },
         {
-          "rank": 58,
+          "rank": 79,
           "score": 143517,
           "bvid": "BV1sm411B72H",
           "aid": 1903022996,
@@ -2770,7 +3736,54 @@
           }
         },
         {
-          "rank": 59,
+          "rank": 80,
+          "score": 142031,
+          "bvid": "BV1Yx411P783",
+          "aid": 1695638,
+          "title": "【PIBC】主席/黑三rap - 以爹之名（一个悲伤的故事）",
+          "short_title": "以爹之名（一个悲伤的故事）",
+          "author": "低安作死小能手",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "这条 2014 年的《以爹之名》原版，是 B 站早期累计播放超过 10 万的 EVE 视频之一。它把 PIBC 的国服舰队语音剪成鬼畜说唱。想了解当年的玩家梗，可以点开原片听听这些声音怎样被剪成一首歌。",
+          "tags": [
+            "国服",
+            "PIBC",
+            "鬼畜说唱",
+            "早期视频"
+          ],
+          "meme_ref": "以爹之名",
+          "source_url": "https://www.bilibili.com/video/BV1Yx411P783/",
+          "published_at": "2014-11-09T01:37:30.000+08:00",
+          "published_date": "2014-11-09",
+          "observed_at": "2026-12-10T21:20:46.701+08:00",
+          "duration": 172,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/93d9e41f3c92b104666ef17cfad638fb140d1e3e.jpg",
+          "metrics": {
+            "view": 184228,
+            "reply": 1027,
+            "danmaku": 2669,
+            "favorite": 3086,
+            "coin": 3139,
+            "like": 1964,
+            "share": 1815
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.35,
+            "C": 0.12,
+            "D": 0.676,
+            "viewTerm": 184228,
+            "replyTerm": 17972.5,
+            "coinTerm": 7533.6,
+            "favoriteTerm": 370.32,
+            "rawScore": 142030.59
+          }
+        },
+        {
+          "rank": 81,
           "score": 141812,
           "bvid": "BV1QE41187xh",
           "aid": 73694627,
@@ -2812,7 +3825,7 @@
           }
         },
         {
-          "rank": 60,
+          "rank": 82,
           "score": 137525,
           "bvid": "BV1YHpFeMEHU",
           "aid": 113078452621274,
@@ -2854,7 +3867,7 @@
           }
         },
         {
-          "rank": 61,
+          "rank": 83,
           "score": 137339,
           "bvid": "BV15pCyBtEB4",
           "aid": 115553679182903,
@@ -2900,7 +3913,7 @@
           }
         },
         {
-          "rank": 62,
+          "rank": 84,
           "score": 135591,
           "bvid": "BV1244y1C7sQ",
           "aid": 974690909,
@@ -2946,7 +3959,7 @@
           }
         },
         {
-          "rank": 63,
+          "rank": 85,
           "score": 131801,
           "bvid": "BV1cG4y167et",
           "aid": 815037482,
@@ -2992,7 +4005,7 @@
           }
         },
         {
-          "rank": 64,
+          "rank": 86,
           "score": 127561,
           "bvid": "BV1qQ4y1A7DT",
           "aid": 710725618,
@@ -3034,7 +4047,7 @@
           }
         },
         {
-          "rank": 65,
+          "rank": 87,
           "score": 127231,
           "bvid": "BV1HiKpeuE6q",
           "aid": 113995344253853,
@@ -3080,7 +4093,7 @@
           }
         },
         {
-          "rank": 66,
+          "rank": 88,
           "score": 126580,
           "bvid": "BV1Zd4y1K75A",
           "aid": 344025188,
@@ -3122,7 +4135,7 @@
           }
         },
         {
-          "rank": 67,
+          "rank": 89,
           "score": 125824,
           "bvid": "BV1o14y1v7tK",
           "aid": 787347595,
@@ -3168,7 +4181,7 @@
           }
         },
         {
-          "rank": 68,
+          "rank": 90,
           "score": 124878,
           "bvid": "BV12unBzpEGU",
           "aid": 115287072442752,
@@ -3210,7 +4223,7 @@
           }
         },
         {
-          "rank": 69,
+          "rank": 91,
           "score": 124296,
           "bvid": "BV19s411D75w",
           "aid": 2338429,
@@ -3256,7 +4269,7 @@
           }
         },
         {
-          "rank": 70,
+          "rank": 92,
           "score": 124219,
           "bvid": "BV1UH4y1G7zv",
           "aid": 1053822257,
@@ -3298,7 +4311,7 @@
           }
         },
         {
-          "rank": 71,
+          "rank": 93,
           "score": 123171,
           "bvid": "BV1Ah4y1f7MY",
           "aid": 658393951,
@@ -3344,7 +4357,7 @@
           }
         },
         {
-          "rank": 72,
+          "rank": 94,
           "score": 122062,
           "bvid": "BV1HP411F7f4",
           "aid": 307405539,
@@ -3390,7 +4403,7 @@
           }
         },
         {
-          "rank": 73,
+          "rank": 95,
           "score": 121646,
           "bvid": "BV1xx411M7va",
           "aid": 15560188,
@@ -3432,7 +4445,7 @@
           }
         },
         {
-          "rank": 74,
+          "rank": 96,
           "score": 119202,
           "bvid": "BV1c64y1R73m",
           "aid": 758404659,
@@ -3474,7 +4487,7 @@
           }
         },
         {
-          "rank": 75,
+          "rank": 97,
           "score": 115585,
           "bvid": "BV1ux411t7iH",
           "aid": 13937876,
@@ -3520,7 +4533,53 @@
           }
         },
         {
-          "rank": 76,
+          "rank": 98,
+          "score": 113323,
+          "bvid": "BV12x411P7T7",
+          "aid": 1734128,
+          "title": "THIS IS EVE - CCP官方视频",
+          "short_title": "THIS IS EVE - CCP官方视频",
+          "author": "CopyLiu",
+          "platform": "端游",
+          "category": "官方宣传",
+          "summary": "这条转载收录 CCP 的《THIS IS EVE》，提供中字幕与原声分 P。第一次接触 EVE，可以从官方字幕版入手，看看团队如何用玩家之间的互动介绍这款沙盒游戏。",
+          "tags": [
+            "CCP",
+            "官方影像",
+            "玩家沙盒"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV12x411P7T7/",
+          "published_at": "2014-11-22T08:19:11.000+08:00",
+          "published_date": "2014-11-22",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 1104,
+          "part_count": 4,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/fb9bc0dc038fabd5355872d721adb1b7856cb122.png",
+          "metrics": {
+            "view": 290168,
+            "reply": 764,
+            "danmaku": 1894,
+            "favorite": 5225,
+            "coin": 1382,
+            "like": 563,
+            "share": 2857
+          },
+          "breakdown": {
+            "P": 0.571,
+            "A": 1,
+            "B": 0.35,
+            "C": 0.06,
+            "D": 0.626,
+            "viewTerm": 165685.93,
+            "replyTerm": 13370,
+            "coinTerm": 1658.4,
+            "favoriteTerm": 313.5,
+            "rawScore": 113323.42
+          }
+        },
+        {
+          "rank": 99,
           "score": 111667,
           "bvid": "BV1rP411L7X2",
           "aid": 302039592,
@@ -3562,7 +4621,7 @@
           }
         },
         {
-          "rank": 77,
+          "rank": 100,
           "score": 110968,
           "bvid": "BV1pPjc67ELe",
           "aid": 116770279069308,
@@ -3608,7 +4667,7 @@
           }
         },
         {
-          "rank": 78,
+          "rank": 101,
           "score": 110949,
           "bvid": "BV1KX4y1P7zv",
           "aid": 716362013,
@@ -3654,7 +4713,7 @@
           }
         },
         {
-          "rank": 79,
+          "rank": 102,
           "score": 110918,
           "bvid": "BV1Zp411R7CK",
           "aid": 24043721,
@@ -3700,7 +4759,7 @@
           }
         },
         {
-          "rank": 80,
+          "rank": 103,
           "score": 110089,
           "bvid": "BV1kV411Y79k",
           "aid": 417137246,
@@ -3746,7 +4805,7 @@
           }
         },
         {
-          "rank": 81,
+          "rank": 104,
           "score": 108402,
           "bvid": "BV1Xp4y1S72Q",
           "aid": 968367627,
@@ -3792,7 +4851,7 @@
           }
         },
         {
-          "rank": 82,
+          "rank": 105,
           "score": 105612,
           "bvid": "BV13x411n7HK",
           "aid": 13135071,
@@ -3838,7 +4897,7 @@
           }
         },
         {
-          "rank": 83,
+          "rank": 106,
           "score": 101685,
           "bvid": "BV1pq4y1W7dm",
           "aid": 546679905,
@@ -3880,7 +4939,7 @@
           }
         },
         {
-          "rank": 84,
+          "rank": 107,
           "score": 100010,
           "bvid": "BV1Dx411z7ZR",
           "aid": 12058258,
@@ -3926,7 +4985,7 @@
           }
         },
         {
-          "rank": 85,
+          "rank": 108,
           "score": 98227,
           "bvid": "BV1T24y1q7sa",
           "aid": 693998208,
@@ -3972,7 +5031,7 @@
           }
         },
         {
-          "rank": 86,
+          "rank": 109,
           "score": 97896,
           "bvid": "BV1Zt411d7yo",
           "aid": 34163502,
@@ -4014,7 +5073,7 @@
           }
         },
         {
-          "rank": 87,
+          "rank": 110,
           "score": 96571,
           "bvid": "BV1yx411u7Pq",
           "aid": 15289803,
@@ -4060,7 +5119,7 @@
           }
         },
         {
-          "rank": 88,
+          "rank": 111,
           "score": 95991,
           "bvid": "BV1hFxvzhEFk",
           "aid": 115337236454218,
@@ -4106,7 +5165,7 @@
           }
         },
         {
-          "rank": 89,
+          "rank": 112,
           "score": 95492,
           "bvid": "BV1KF411P7CB",
           "aid": 301668090,
@@ -4148,7 +5207,7 @@
           }
         },
         {
-          "rank": 90,
+          "rank": 113,
           "score": 92960,
           "bvid": "BV1CG411P7d9",
           "aid": 433921635,
@@ -4194,7 +5253,7 @@
           }
         },
         {
-          "rank": 91,
+          "rank": 114,
           "score": 92260,
           "bvid": "BV1SE411R73i",
           "aid": 69454610,
@@ -4239,7 +5298,7 @@
           }
         },
         {
-          "rank": 92,
+          "rank": 115,
           "score": 91228,
           "bvid": "BV11D4y1c7UC",
           "aid": 722601539,
@@ -4285,7 +5344,7 @@
           }
         },
         {
-          "rank": 93,
+          "rank": 116,
           "score": 90812,
           "bvid": "BV1qK411P7No",
           "aid": 499689138,
@@ -4331,7 +5390,7 @@
           }
         },
         {
-          "rank": 94,
+          "rank": 117,
           "score": 89917,
           "bvid": "BV1dn4y1d7bZ",
           "aid": 1054914019,
@@ -4377,7 +5436,7 @@
           }
         },
         {
-          "rank": 95,
+          "rank": 118,
           "score": 87192,
           "bvid": "BV1jd4y1X7zu",
           "aid": 387799366,
@@ -4423,7 +5482,7 @@
           }
         },
         {
-          "rank": 96,
+          "rank": 119,
           "score": 86890,
           "bvid": "BV1WA411M7DW",
           "aid": 331769350,
@@ -4469,7 +5528,7 @@
           }
         },
         {
-          "rank": 97,
+          "rank": 120,
           "score": 86848,
           "bvid": "BV1Nr4y1b7cA",
           "aid": 769048810,
@@ -4511,7 +5570,7 @@
           }
         },
         {
-          "rank": 98,
+          "rank": 121,
           "score": 80933,
           "bvid": "BV1JMQLY5Ekj",
           "aid": 114144577590349,
@@ -4557,7 +5616,7 @@
           }
         },
         {
-          "rank": 99,
+          "rank": 122,
           "score": 80816,
           "bvid": "BV1ni4y1g7vg",
           "aid": 541731957,
@@ -4603,7 +5662,7 @@
           }
         },
         {
-          "rank": 100,
+          "rank": 123,
           "score": 80553,
           "bvid": "BV1Y8zQBwEFD",
           "aid": 115954755378634,
@@ -4649,7 +5708,7 @@
           }
         },
         {
-          "rank": 101,
+          "rank": 124,
           "score": 80510,
           "bvid": "BV1VW411S7zt",
           "aid": 32640160,
@@ -4691,7 +5750,7 @@
           }
         },
         {
-          "rank": 102,
+          "rank": 125,
           "score": 79763,
           "bvid": "BV1Ny4y1J7yi",
           "aid": 801742150,
@@ -4737,7 +5796,7 @@
           }
         },
         {
-          "rank": 103,
+          "rank": 126,
           "score": 78601,
           "bvid": "BV1mx41127zW",
           "aid": 10227992,
@@ -4783,7 +5842,7 @@
           }
         },
         {
-          "rank": 104,
+          "rank": 127,
           "score": 77985,
           "bvid": "BV1GT421r7m5",
           "aid": 1706460321,
@@ -4829,7 +5888,7 @@
           }
         },
         {
-          "rank": 105,
+          "rank": 128,
           "score": 76247,
           "bvid": "BV1bm411R7gf",
           "aid": 1901929038,
@@ -4875,7 +5934,7 @@
           }
         },
         {
-          "rank": 106,
+          "rank": 129,
           "score": 76044,
           "bvid": "BV1MH4y1K7S9",
           "aid": 1053043215,
@@ -4921,7 +5980,7 @@
           }
         },
         {
-          "rank": 107,
+          "rank": 130,
           "score": 74116,
           "bvid": "BV1gHWVezEK8",
           "aid": 113004263768666,
@@ -4967,7 +6026,7 @@
           }
         },
         {
-          "rank": 108,
+          "rank": 131,
           "score": 72195,
           "bvid": "BV18CDSYsEWQ",
           "aid": 113440924438983,
@@ -5013,7 +6072,7 @@
           }
         },
         {
-          "rank": 109,
+          "rank": 132,
           "score": 70285,
           "bvid": "BV1xf4y1u7mV",
           "aid": 378979982,
@@ -5055,7 +6114,7 @@
           }
         },
         {
-          "rank": 110,
+          "rank": 133,
           "score": 69064,
           "bvid": "BV14Q4y1Z7KD",
           "aid": 715230382,
@@ -5097,7 +6156,7 @@
           }
         },
         {
-          "rank": 111,
+          "rank": 134,
           "score": 68779,
           "bvid": "BV1LM4y1M7Cf",
           "aid": 931505954,
@@ -5139,7 +6198,7 @@
           }
         },
         {
-          "rank": 112,
+          "rank": 135,
           "score": 67232,
           "bvid": "BV1UikqYwE1z",
           "aid": 113695384408353,
@@ -5185,7 +6244,7 @@
           }
         },
         {
-          "rank": 113,
+          "rank": 136,
           "score": 66599,
           "bvid": "BV16F411S7sA",
           "aid": 275794612,
@@ -5232,7 +6291,7 @@
           }
         },
         {
-          "rank": 114,
+          "rank": 137,
           "score": 66445,
           "bvid": "BV1cJ411678v",
           "aid": 79457787,
@@ -5278,7 +6337,7 @@
           }
         },
         {
-          "rank": 115,
+          "rank": 138,
           "score": 65255,
           "bvid": "BV1WP4y1x7ik",
           "aid": 889616128,
@@ -5320,7 +6379,7 @@
           }
         },
         {
-          "rank": 116,
+          "rank": 139,
           "score": 64865,
           "bvid": "BV1J14y1J7xs",
           "aid": 775913053,
@@ -5366,7 +6425,7 @@
           }
         },
         {
-          "rank": 117,
+          "rank": 140,
           "score": 63510,
           "bvid": "BV1cw4m1U7qg",
           "aid": 1103277525,
@@ -5412,7 +6471,7 @@
           }
         },
         {
-          "rank": 118,
+          "rank": 141,
           "score": 63243,
           "bvid": "BV1HfjCzSEyT",
           "aid": 114589408695250,
@@ -5458,7 +6517,7 @@
           }
         },
         {
-          "rank": 119,
+          "rank": 142,
           "score": 62986,
           "bvid": "BV1j4411s7wG",
           "aid": 53526523,
@@ -5500,7 +6559,7 @@
           }
         },
         {
-          "rank": 120,
+          "rank": 143,
           "score": 62610,
           "bvid": "BV1y3411A7XZ",
           "aid": 426638113,
@@ -5546,7 +6605,7 @@
           }
         },
         {
-          "rank": 121,
+          "rank": 144,
           "score": 61831,
           "bvid": "BV16r4y1p7ep",
           "aid": 767965575,
@@ -5592,7 +6651,7 @@
           }
         },
         {
-          "rank": 122,
+          "rank": 145,
           "score": 61181,
           "bvid": "BV1p9BxYjEac",
           "aid": 113537124932452,
@@ -5638,7 +6697,7 @@
           }
         },
         {
-          "rank": 123,
+          "rank": 146,
           "score": 59390,
           "bvid": "BV1Ju41117PJ",
           "aid": 508388556,
@@ -5680,7 +6739,7 @@
           }
         },
         {
-          "rank": 124,
+          "rank": 147,
           "score": 58154,
           "bvid": "BV1REdJYoEk8",
           "aid": 114300672808232,
@@ -5726,7 +6785,7 @@
           }
         },
         {
-          "rank": 125,
+          "rank": 148,
           "score": 57482,
           "bvid": "BV1nt411X7vr",
           "aid": 37122703,
@@ -5772,7 +6831,7 @@
           }
         },
         {
-          "rank": 126,
+          "rank": 149,
           "score": 57185,
           "bvid": "BV1ys4y1a79K",
           "aid": 949412937,
@@ -5814,7 +6873,7 @@
           }
         },
         {
-          "rank": 127,
+          "rank": 150,
           "score": 56970,
           "bvid": "BV1hz4y1o7jp",
           "aid": 585018525,
@@ -5856,7 +6915,7 @@
           }
         },
         {
-          "rank": 128,
+          "rank": 151,
           "score": 56102,
           "bvid": "BV1geHSzfELZ",
           "aid": 115178960066533,
@@ -5902,7 +6961,7 @@
           }
         },
         {
-          "rank": 129,
+          "rank": 152,
           "score": 54483,
           "bvid": "BV1Hj411Q7k8",
           "aid": 445100016,
@@ -5944,7 +7003,7 @@
           }
         },
         {
-          "rank": 130,
+          "rank": 153,
           "score": 53636,
           "bvid": "BV1QJ4m1A7ck",
           "aid": 1254723720,
@@ -5990,7 +7049,7 @@
           }
         },
         {
-          "rank": 131,
+          "rank": 154,
           "score": 51508,
           "bvid": "BV1q1421k7qi",
           "aid": 1556067320,
@@ -6036,7 +7095,7 @@
           }
         },
         {
-          "rank": 132,
+          "rank": 155,
           "score": 50382,
           "bvid": "BV1jA411n7Pt",
           "aid": 329331272,
@@ -6082,7 +7141,7 @@
           }
         },
         {
-          "rank": 133,
+          "rank": 156,
           "score": 50105,
           "bvid": "BV1s64y1675E",
           "aid": 759420765,
@@ -6124,7 +7183,7 @@
           }
         },
         {
-          "rank": 134,
+          "rank": 157,
           "score": 49432,
           "bvid": "BV12t4y1S7if",
           "aid": 626995152,
@@ -6170,7 +7229,7 @@
           }
         },
         {
-          "rank": 135,
+          "rank": 158,
           "score": 48147,
           "bvid": "BV14s411L7g2",
           "aid": 25501226,
@@ -6216,7 +7275,7 @@
           }
         },
         {
-          "rank": 136,
+          "rank": 159,
           "score": 41589,
           "bvid": "BV12n4y1d7Xe",
           "aid": 1054917832,
@@ -6262,7 +7321,7 @@
           }
         },
         {
-          "rank": 137,
+          "rank": 160,
           "score": 34564,
           "bvid": "BV1EY411d77m",
           "aid": 263077083,
@@ -6305,6 +7364,52 @@
             "coinTerm": 4.2,
             "favoriteTerm": 0.72,
             "rawScore": 34563.73
+          }
+        },
+        {
+          "rank": 161,
+          "score": 23685,
+          "bvid": "BV1DW411H7Pf",
+          "aid": 19129190,
+          "title": "【EVECG合集】教程劝退！ 星战前夜CG全收录",
+          "short_title": "【EVECG合集】教程劝退！ 星战前夜CG全收录",
+          "author": "咕咕空零",
+          "platform": "端游",
+          "category": "官方宣传",
+          "summary": "这是 UP 主整理的 EVE CG 合集。想了解游戏如何把新伊甸的舰船、阵营和战争讲给没玩过的人，可以从感兴趣的一段开始看，留意不同短片的镜头重点和呈现方式。",
+          "tags": [
+            "CG合集",
+            "星战前夜",
+            "官方影像"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1DW411H7Pf/",
+          "published_at": "2018-02-04T17:08:47.000+08:00",
+          "published_date": "2018-02-04",
+          "observed_at": "2026-12-10T20:56:18.940+08:00",
+          "duration": 3291,
+          "part_count": 23,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/73acd4c6fd0c4372e51d6c55ed83cc283072532d.jpg",
+          "metrics": {
+            "view": 333118,
+            "reply": 54,
+            "danmaku": 285,
+            "favorite": 1168,
+            "coin": 139,
+            "like": 819,
+            "share": 395
+          },
+          "breakdown": {
+            "P": 0.154,
+            "A": 1,
+            "B": 0.07,
+            "C": 0,
+            "D": 0.46,
+            "viewTerm": 51300.17,
+            "replyTerm": 189,
+            "coinTerm": 0,
+            "favoriteTerm": 0,
+            "rawScore": 23685.02
           }
         }
       ]

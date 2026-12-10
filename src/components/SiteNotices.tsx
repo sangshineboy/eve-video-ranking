@@ -120,7 +120,7 @@ export function SiteNotices({ feedback, githubFeedbackHref }: SiteNoticesProps) 
 
       <SiteDialog ref={statsDialog} title="访问统计说明">
         <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-          <p>本站使用第三方汇总服务统计页面访问量，只展示今日与总访问量、总访问人数，不在浏览器保存访客标识，也不收集姓名、账号等个人信息。今日数据按北京时间零点重置。</p>
+          <p>页脚只读取已有汇总，展示今日访问量、总访问量和总访问人数。读取时不发送访客标识，也不会上报本次访问。今日数据按北京时间划分。</p>
         </div>
       </SiteDialog>
     </>

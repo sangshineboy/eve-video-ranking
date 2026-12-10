@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
+import { ArrowRight, Columns4, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
 import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
 
 type PlatformFilter = '全部' | '端游' | '手游'
-type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date'
-type ViewMode = 'list' | 'grid' | 'grid3'
+type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date' | 'published_oldest'
+type ViewMode = 'list' | 'grid' | 'grid3' | 'grid4'
 
 const VIEW_MODE_STORAGE_KEY = 'eve-ranking-view-mode-v1'
 const SHOW_SCORE_STORAGE_KEY = 'eve-ranking-show-score-v1'
@@ -21,11 +21,17 @@ const snapshotDateFormat = new Intl.DateTimeFormat('zh-CN', {
 function getInitialViewMode(): ViewMode {
   try {
     const saved = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY)
-    if (saved === 'list' || saved === 'grid' || saved === 'grid3') return saved
+    if (saved === 'list' || saved === 'grid' || saved === 'grid3' || saved === 'grid4') return saved
   } catch {
     // ignore storage errors
   }
   return 'list'
+}
+
+function getGridLimit() {
+  if (window.matchMedia('(min-width: 80rem)').matches) return 4
+  if (window.matchMedia('(min-width: 48rem)').matches) return 3
+  return 2
 }
 
 function getInitialShowScore(): boolean {
@@ -37,7 +43,7 @@ function getInitialShowScore(): boolean {
 }
 
 const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
-const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date'])
+const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date', 'published_oldest'])
 const VIEW_RANGES = [
   { value: 'all', label: '全部播放量', min: 0, max: Infinity },
   { value: '1m-up', label: '100万+', min: 1_000_000, max: Infinity },
@@ -98,12 +104,22 @@ export function RankingView({
   const [category, setCategory] = useState<string>(initialFilters.category)
   const [sortBy, setSortBy] = useState<SortKey>(initialFilters.sortBy)
   const [viewRange, setViewRange] = useState(initialFilters.viewRange)
-  const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
+  const [preferredView, setPreferredView] = useState<ViewMode>(getInitialViewMode)
+  const [gridLimit, setGridLimit] = useState(getGridLimit)
+  const viewMode = preferredView === 'grid4' && gridLimit < 4
+    ? (gridLimit === 3 ? 'grid3' : 'grid')
+    : preferredView === 'grid3' && gridLimit < 3 ? 'grid' : preferredView
   const [showScore, setShowScore] = useState(getInitialShowScore)
   const [dockedControlsTop, setDockedControlsTop] = useState<number | null>(null)
   const [query, setQuery] = useState(initialFilters.query)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const layoutControlsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const updateGridLimit = () => setGridLimit(getGridLimit())
+    window.addEventListener('resize', updateGridLimit)
+    return () => window.removeEventListener('resize', updateGridLimit)
+  }, [])
 
   useEffect(() => {
     const controls = layoutControlsRef.current
@@ -149,7 +165,7 @@ export function RankingView({
   }, [platform, category, sortBy, viewRange, query])
 
   const handleChangeViewMode = (mode: ViewMode) => {
-    setViewMode(mode)
+    setPreferredView(mode)
     try {
       window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode)
     } catch {
@@ -199,6 +215,12 @@ export function RankingView({
         if (sortBy === 'published_date') {
           return b.published_date.localeCompare(a.published_date) || b.score - a.score
         }
+        if (sortBy === 'published_oldest') {
+          return Number(!a.published_date) - Number(!b.published_date)
+            || a.published_date.localeCompare(b.published_date)
+            || Date.parse(a.published_at) - Date.parse(b.published_at)
+            || b.score - a.score
+        }
         return b.metrics[sortBy] - a.metrics[sortBy] || b.score - a.score
       })
     }
@@ -227,6 +249,7 @@ export function RankingView({
         <option value="coin">按投币数</option>
         <option value="favorite">按收藏数</option>
         <option value="published_date">按最新发布</option>
+        <option value="published_oldest">按最早投稿</option>
       </select>
       <div
         className="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0"
@@ -255,9 +278,7 @@ export function RankingView({
           className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'grid'
               ? 'bg-sky-600 text-white'
-              : viewMode === 'grid3'
-                ? 'bg-sky-600 text-white md:bg-transparent md:text-slate-600 md:dark:text-slate-300 md:hover:text-slate-900 md:dark:hover:text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -276,6 +297,20 @@ export function RankingView({
         >
           <Grid3x3 className="w-3.5 h-3.5 shrink-0" />
           <span>三排</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => handleChangeViewMode('grid4')}
+          aria-pressed={viewMode === 'grid4'}
+          title="四排卡片视图（宽屏）"
+          className={`hidden xl:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            viewMode === 'grid4'
+              ? 'bg-sky-600 text-white'
+              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          <Columns4 className="w-3.5 h-3.5 shrink-0" />
+          <span>四排</span>
         </button>
       </div>
       <label className="inline-flex min-h-7 shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
@@ -453,7 +488,9 @@ export function RankingView({
             {filteredWorks.length > 0 ? (
               <div
                 className={
-                  viewMode === 'grid3'
+                  viewMode === 'grid4'
+                    ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 items-start'
+                    : viewMode === 'grid3'
                     ? 'grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 items-start'
                     : viewMode === 'grid'
                       ? 'grid grid-cols-2 gap-2.5 sm:gap-4 items-start'
@@ -466,7 +503,7 @@ export function RankingView({
                     work={work}
                     displayRank={index + 1}
                     isFilteredRank={isFiltered}
-                    layout={viewMode}
+                    layout={viewMode === 'grid4' ? 'grid3' : viewMode}
                     showScore={showScore}
                     onSelectAuthor={handleSelectAuthor}
                   />

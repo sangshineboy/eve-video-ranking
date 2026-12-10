@@ -4,7 +4,7 @@
   "title": "EVE 历史热门视频榜（端游＋手游）",
   "period": {
     "begin": "2006-06-01T00:00:00+08:00",
-    "end": "2026-12-08T20:30:22.834+08:00",
+    "end": "2026-12-10T21:20:46.701+08:00",
     "timezone": "Asia/Shanghai"
   },
   "metric_basis": "cumulative",
@@ -42,8 +42,72 @@
       }
     },
     {
-      "bvid": "BV15B4y197MR",
+      "bvid": "BV1Jp4y1p7E9",
       "rank": 2,
+      "score": 1389460,
+      "title": "外国玩家有多输不起？打不过中国玩家的战术，还敢赖我们开外挂？【侦探P】",
+      "short_title": "外国玩家有多输不起？打不过中国玩家的战术，还敢赖我们开…",
+      "author": "侦探P",
+      "source_url": "https://www.bilibili.com/video/BV1Jp4y1p7E9/",
+      "published_at": "2021-02-05T11:51:36.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 2982620,
+        "reply": 4433,
+        "danmaku": 13670,
+        "favorite": 35481,
+        "coin": 72824,
+        "like": 196886,
+        "share": 9584
+      },
+      "video": "videos/BV1Jp4y1p7E9.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "会战史话",
+          "summary": "侦探 P 从中文玩家怎样组织交战讲起，把 EVE 欧服的会战放进一个便于入门的战术故事。想知道作者怎样解释双方的选择，可以直接看原片。标题中的指控和阵营说法以视频作者的叙述为准。"
+        }
+      }
+    },
+    {
+      "bvid": "BV1xt411J7Tj",
+      "rank": 3,
+      "score": 828287,
+      "title": "【混剪\\科幻】诱导已亮，前方净空，准许跃迁，祝诸君武运昌隆，燃净星空!",
+      "short_title": "【混剪\\科幻】诱导已亮，前方净空，准许跃迁，祝诸君武运…",
+      "author": "林中枫叶_",
+      "source_url": "https://www.bilibili.com/video/BV1xt411J7Tj/",
+      "published_at": "2019-07-22T16:20:02.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 1845761,
+        "reply": 1292,
+        "danmaku": 2523,
+        "favorite": 28261,
+        "coin": 12950,
+        "like": 53001,
+        "share": 3213
+      },
+      "video": "videos/BV1xt411J7Tj.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "视觉摄影",
+          "summary": "这部科幻混剪把 EVE 和《行星边际 2》的素材放在一起，用音乐与不同游戏的镜头拼出一段太空战斗。喜欢星门、跃迁和舰队场景的话，可以点开原片，看看两种画面是怎样接起来的。"
+        }
+      }
+    },
+    {
+      "bvid": "BV15B4y197MR",
+      "rank": 4,
       "score": 777150,
       "title": "到底得多大本事，玩个游戏才能这么嚣张！",
       "short_title": "到底得多大本事，玩个游戏才能这么嚣张！",
@@ -75,7 +139,7 @@
     },
     {
       "bvid": "BV12z4y1s759",
-      "rank": 3,
+      "rank": 5,
       "score": 707626,
       "title": "16万人参战！WWB2-游戏史上最大的战争",
       "short_title": "16万人参战！WWB2-游戏史上最大的战争",
@@ -106,8 +170,40 @@
       }
     },
     {
+      "bvid": "BV1g4411T7tt",
+      "rank": 6,
+      "score": 706135,
+      "title": "【星海战争|史诗】全军朝向星门，开始跃迁！我们身后是家园，我们没有退路，碾碎他们！【超燃|高能|视觉盛宴|科幻】（上",
+      "short_title": "【星海战争|史诗】全军朝向星门，开始跃迁！我们身后是家…",
+      "author": "阿伽墨",
+      "source_url": "https://www.bilibili.com/video/BV1g4411T7tt/",
+      "published_at": "2019-06-08T14:46:35.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 1334396,
+        "reply": 1150,
+        "danmaku": 3229,
+        "favorite": 20997,
+        "coin": 5467,
+        "like": 25029,
+        "share": 1985
+      },
+      "video": "videos/BV1g4411T7tt.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "视觉摄影",
+          "summary": "这是一支跨作品的太空战争混剪，EVE 是作者列出的素材之一。想看不同科幻作品如何呈现舰队集结和星际战场，可以点开原片，留意剪辑如何用配乐和镜头衔接营造气氛。"
+        }
+      }
+    },
+    {
       "bvid": "BV1uM411b7zR",
-      "rank": 4,
+      "rank": 7,
       "score": 654810,
       "title": "【侦查冰】欧美评分最高的十款MMO，有不少我们却从未玩过？",
       "short_title": "欧美评分最高的十款MMO，有不少我们却从未玩过？",
@@ -138,8 +234,40 @@
       }
     },
     {
+      "bvid": "BV1Dt4y1G7mp",
+      "rank": 8,
+      "score": 626540,
+      "title": "千人作战有多震撼？8年前的超旗会战将再次上演",
+      "short_title": "千人作战有多震撼？8年前的超旗会战将再次上演",
+      "author": "江鸽北主任",
+      "source_url": "https://www.bilibili.com/video/BV1Dt4y1G7mp/",
+      "published_at": "2022-07-24T20:12:24.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 1537946,
+        "reply": 656,
+        "danmaku": 443,
+        "favorite": 10195,
+        "coin": 584,
+        "like": 80392,
+        "share": 596
+      },
+      "video": "videos/BV1Dt4y1G7mp.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "会战史话",
+          "summary": "这支短片把目光放在一场大规模超旗会战开打前。即使没玩过 EVE，也可以把它当作一则战前简报。去原片看看情报、集结和战地报道为什么会成为玩家准备会战的一部分。"
+        }
+      }
+    },
+    {
       "bvid": "BV1Dq4y1B7M4",
-      "rank": 5,
+      "rank": 9,
       "score": 533433,
       "title": "十国联军打不过中国玩家，居然在春节搞偷袭？被中国玩家打到道歉！【侦探P】",
       "short_title": "侦探 P 讲述欧服除夕夜偷袭事件",
@@ -170,8 +298,72 @@
       }
     },
     {
+      "bvid": "BV1hr4y1372v",
+      "rank": 10,
+      "score": 525704,
+      "title": "很多事情真的不能用科学来解释...",
+      "short_title": "很多事情真的不能用科学来解释...",
+      "author": "江鸽北主任",
+      "source_url": "https://www.bilibili.com/video/BV1hr4y1372v/",
+      "published_at": "2022-06-12T19:25:41.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 758255,
+        "reply": 1012,
+        "danmaku": 9857,
+        "favorite": 5893,
+        "coin": 314,
+        "like": 69580,
+        "share": 251
+      },
+      "video": "videos/BV1hr4y1372v.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "整活名场面",
+          "summary": "这段玩家杂谈把一桩反复被翻出来的社区轶事当成趣闻讲。想感受 EVE 社区如何把人物经历讲成梗，可以去原片听作者怎么把几段经历串起来，其中的玄学说法属于节目效果。"
+        }
+      }
+    },
+    {
+      "bvid": "BV1gK411p7qn",
+      "rank": 11,
+      "score": 516302,
+      "title": "我们为什么还不能星际航行：从一款游戏说起",
+      "short_title": "我们为什么还不能星际航行：从一款游戏说起",
+      "author": "芳斯塔芙",
+      "source_url": "https://www.bilibili.com/video/BV1gK411p7qn/",
+      "published_at": "2020-06-05T20:00:15.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 781125,
+        "reply": 1924,
+        "danmaku": 4049,
+        "favorite": 5209,
+        "coin": 6640,
+        "like": 38674,
+        "share": 731
+      },
+      "video": "videos/BV1gK411p7qn.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "科普攻略",
+          "summary": "芳斯塔芙借 EVE 里的星际航行，引出人类在现实中为什么难以跨越星际距离。喜欢科幻设定的观众可以点开原片，跟着作者区分游戏想象、现实工程难题和物理理论上的限制。"
+        }
+      }
+    },
+    {
       "bvid": "BV1dUL36AEcz",
-      "rank": 6,
+      "rank": 12,
       "score": 493910,
       "title": "EVE欧服 老外：你们所有中国人都将向我们下跪！",
       "short_title": "EVE欧服 老外：你们所有中国人都将向我们下跪！",
@@ -203,7 +395,7 @@
     },
     {
       "bvid": "BV1yAdYYLEwh",
-      "rank": 7,
+      "rank": 13,
       "score": 488126,
       "title": "当我一天玩了16小时EVE，我的父母认为我未来的工作Belike【EVE】",
       "short_title": "一天玩16小时EVE，父母眼中我未来的工作Belike",
@@ -235,7 +427,7 @@
     },
     {
       "bvid": "BV1wD421T7TN",
-      "rank": 8,
+      "rank": 14,
       "score": 482144,
       "title": "EVE欧服 \"全频道广播！泰坦被抓！”当泰坦战舰遭遇袭击 华人联盟该如何应对？",
       "short_title": "全频道广播！泰坦被抓！华人联盟如何极限驰援？",
@@ -267,7 +459,7 @@
     },
     {
       "bvid": "BV1Vx411N7xi",
-      "rank": 9,
+      "rank": 15,
       "score": 480925,
       "title": "夭寿啦！央视直播EVE啦！",
       "short_title": "央视《防务新观察》里的 EVE 画面",
@@ -299,7 +491,7 @@
     },
     {
       "bvid": "BV1q54y1v73o",
-      "rank": 10,
+      "rank": 16,
       "score": 456196,
       "title": "《EVE》国外真实战斗语音，泰坦震撼登场！",
       "short_title": "《EVE》国外真实战斗语音，泰坦震撼登场！",
@@ -331,7 +523,7 @@
     },
     {
       "bvid": "BV1Dx41157zt",
-      "rank": 11,
+      "rank": 17,
       "score": 455057,
       "title": "EVE - 胜利属于中国！南方战争最终话！25分钟游戏电影！",
       "short_title": "胜利属于中国！南方战争最终话 25分钟游戏电影",
@@ -362,8 +554,40 @@
       }
     },
     {
+      "bvid": "BV1h34y1W7pK",
+      "rank": 18,
+      "score": 442612,
+      "title": "4000m/s的无人机撞过来是什么体验？",
+      "short_title": "4000m/s的无人机撞过来是什么体验？",
+      "author": "江鸽北主任",
+      "source_url": "https://www.bilibili.com/video/BV1h34y1W7pK/",
+      "published_at": "2022-06-20T21:31:02.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 938796,
+        "reply": 250,
+        "danmaku": 391,
+        "favorite": 3141,
+        "coin": 131,
+        "like": 49867,
+        "share": 44
+      },
+      "video": "videos/BV1h34y1W7pK.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "整活名场面",
+          "summary": "这支 EVE 短片围绕高速飞行与舰船碰撞做了一个游戏实验。没玩过也能从画面入手，点开原片观察两边接近时的速度感，以及飞船碰到一起之后在镜头里会有什么变化。"
+        }
+      }
+    },
+    {
       "bvid": "BV1az421i7Ma",
-      "rank": 12,
+      "rank": 19,
       "score": 441570,
       "title": "当中国玩家愿意和你谈判时你最好接受，否则......",
       "short_title": "当中国玩家愿意和你谈判时你最好接受，否则……",
@@ -395,7 +619,7 @@
     },
     {
       "bvid": "BV1up4y1X7q6",
-      "rank": 13,
+      "rank": 20,
       "score": 439837,
       "title": "这款网游曾让无数人玩的一头雾水",
       "short_title": "这款网游曾让无数人玩的一头雾水",
@@ -426,8 +650,40 @@
       }
     },
     {
+      "bvid": "BV1Yg41177rY",
+      "rank": 21,
+      "score": 390055,
+      "title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈厮杀，中国入局大势所趋",
+      "short_title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈…",
+      "author": "卢克文工作室",
+      "source_url": "https://www.bilibili.com/video/BV1Yg41177rY/",
+      "published_at": "2021-07-31T20:19:27.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 604755,
+        "reply": 880,
+        "danmaku": 4157,
+        "favorite": 1393,
+        "coin": 1962,
+        "like": 16357,
+        "share": 521
+      },
+      "video": "videos/BV1Yg41177rY.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "官方宣传",
+          "summary": "这是卢克文工作室围绕现实太空竞赛制作的视频，内含《星战前夜：无烬星河》的公测推广。想了解手游当年怎样借航天话题做跨圈传播，可以去原片看节目如何从现实议题转入游戏介绍。"
+        }
+      }
+    },
+    {
       "bvid": "BV1tw4m1v7iV",
-      "rank": 14,
+      "rank": 22,
       "score": 384289,
       "title": "EVE国际服 200人VS30人？？？ 你这一句话听错差点把老外们给吓死！",
       "short_title": "200人VS30人？听错一句话差点把老外吓死！",
@@ -459,7 +715,7 @@
     },
     {
       "bvid": "BV1TQJuzMEpr",
-      "rank": 15,
+      "rank": 23,
       "score": 368857,
       "title": "EVE国际服 后半夜极限集结1600人，只为向全宇宙证明自己的决心",
       "short_title": "后半夜极限集结1600人，向全宇宙证明决心",
@@ -491,7 +747,7 @@
     },
     {
       "bvid": "BV1GsJ96sEeP",
-      "rank": 16,
+      "rank": 24,
       "score": 356527,
       "title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
       "short_title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
@@ -523,7 +779,7 @@
     },
     {
       "bvid": "BV1Cw4m1m7Mm",
-      "rank": 17,
+      "rank": 25,
       "score": 351449,
       "title": "EVE欧服 用几个谐音字和形近字如何戏耍老外？",
       "short_title": "用几个谐音字和形近字如何戏耍老外？",
@@ -550,262 +806,6 @@
         "website": {
           "category": "整活名场面",
           "summary": "谐音字和形近字在聊天里很常见，放进欧服情报战会怎样？这则短片适合想看中文语言梗和间谍玩法如何碰到一起的观众。点开原片，留意玩家和机器各自读出了什么。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1Ji4y1X7TR",
-      "rank": 18,
-      "score": 335322,
-      "title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
-      "short_title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
-      "author": "CCheny6",
-      "source_url": "https://www.bilibili.com/video/BV1Ji4y1X7TR/",
-      "published_at": "2021-12-30T20:00:11.000+08:00",
-      "observed_at": "2026-12-07T07:40:00.000+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 593668,
-        "reply": 930,
-        "danmaku": 804,
-        "favorite": 1800,
-        "coin": 908,
-        "like": 22865,
-        "share": 439
-      },
-      "video": "videos/BV1Ji4y1X7TR.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "想了解「不许录音」背后的国服语境，可以从这期长解说入手。作者先把 EVE 当作玩家的「第二人生」来聊，再把录音放进 PIBC 的联盟史。建议看原片的上下文，理解各方说法。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1nY411z75h",
-      "rank": 19,
-      "score": 319190,
-      "title": "爆肝长文：激战一年狂烧1208万！EVE最大决战谁笑到最后？",
-      "short_title": "激战一年狂烧1208万！EVE最大决战谁笑到最后？",
-      "author": "舰长白杉",
-      "source_url": "https://www.bilibili.com/video/BV1nY411z75h/",
-      "published_at": "2023-03-11T13:30:40.000+08:00",
-      "observed_at": "2026-11-25T21:30:19.744+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 508310,
-        "reply": 1004,
-        "danmaku": 1986,
-        "favorite": 4831,
-        "coin": 4024,
-        "like": 16486,
-        "share": 2119
-      },
-      "video": "videos/BV1nY411z75h.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "听到一场大战打掉上千万元，先别急着把它当成现金支出。这期由舰长白杉回看一场长期决战，适合想同时理解战局和数字口径的观众。点开原片，听他如何把估算放回战报里。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1GD421n7ws",
-      "rank": 20,
-      "score": 305370,
-      "title": "EVE欧服 敢惹晚上八九点的中国玩家？那你算是“踢到钢板”了！",
-      "short_title": "敢惹晚上八九点的中国玩家？那你算是踢到钢板了",
-      "author": "银色汤勺",
-      "source_url": "https://www.bilibili.com/video/BV1GD421n7ws/",
-      "published_at": "2024-04-25T12:02:11.000+08:00",
-      "observed_at": "2026-11-25T21:29:49.744+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 640406,
-        "reply": 341,
-        "danmaku": 225,
-        "favorite": 4651,
-        "coin": 219,
-        "like": 47057,
-        "share": 206
-      },
-      "video": "videos/BV1GD421n7ws.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "对欧服的游击队来说，选在什么时候抓矿船，同选什么舰船一样值得考虑。这个短片从中国玩家的晚间在线高峰切入。点开原片看看，时区如何改变一场原本普通的遭遇。"
-        }
-      }
-    },
-    {
-      "bvid": "BV15Q4y1m7wd",
-      "rank": 21,
-      "score": 298581,
-      "title": "可怕！回复神秘邮件，我差点变成美少女！",
-      "short_title": "可怕！回复神秘邮件，我差点变成美少女！",
-      "author": "CCheny6",
-      "source_url": "https://www.bilibili.com/video/BV15Q4y1m7wd/",
-      "published_at": "2021-08-18T14:07:28.000+08:00",
-      "observed_at": "2026-11-25T21:30:03.738+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 532280,
-        "reply": 561,
-        "danmaku": 970,
-        "favorite": 3449,
-        "coin": 1177,
-        "like": 26527,
-        "share": 75
-      },
-      "video": "videos/BV15Q4y1m7wd.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "整活名场面",
-          "summary": "不熟悉 EVE 设定也可以从这支《无烬星河》短剧开始。它借一封神秘邮件开场，把太空探索和航天联动放进喜剧桥段。想看手游宣传能拍成什么样，去原片跟着角色走一趟。"
-        }
-      }
-    },
-    {
-      "bvid": "BV18L411L7iD",
-      "rank": 22,
-      "score": 291974,
-      "title": "怎样在游戏里分辨中国玩家？#太空特供版",
-      "short_title": "怎样在游戏里分辨中国玩家？#太空特供版",
-      "author": "源计划喷",
-      "source_url": "https://www.bilibili.com/video/BV18L411L7iD/",
-      "published_at": "2021-12-28T19:30:19.000+08:00",
-      "observed_at": "2026-11-25T21:29:39.752+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 653382,
-        "reply": 262,
-        "danmaku": 119,
-        "favorite": 2911,
-        "coin": 306,
-        "like": 44860,
-        "share": 86
-      },
-      "video": "videos/BV18L411L7iD.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "整活名场面",
-          "summary": "《无烬文明计划》把问题抛给玩家：隔着宇宙，哪些习惯会让你认出同胞？这支短片适合对玩家文化感兴趣的观众。打开原片，看看基建、协作和社区用语怎样被拿来讲笑话。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1ES4y1b7sm",
-      "rank": 23,
-      "score": 283665,
-      "title": "王权终结！国服最“长寿”的网游霸主联盟遭数千人围攻，星城惨遭击毁",
-      "short_title": "王权终结！国服霸主联盟星城遭数千人围攻击毁",
-      "author": "心事留在风里",
-      "source_url": "https://www.bilibili.com/video/BV1ES4y1b7sm/",
-      "published_at": "2022-05-11T16:16:37.000+08:00",
-      "observed_at": "2026-11-25T21:30:09.742+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 510185,
-        "reply": 980,
-        "danmaku": 443,
-        "favorite": 1340,
-        "coin": 254,
-        "like": 7713,
-        "share": 492
-      },
-      "video": "videos/BV1ES4y1b7sm.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "贸易星城原本是玩家交易的地方，为什么后来成了联盟冲突的焦点？这部回顾适合作为国服 PIBC 故事的入口。去原片理清联盟关系和时代背景，再看作者怎样讲到那座星城。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1gW4y167WV",
-      "rank": 24,
-      "score": 280312,
-      "title": "游戏梗知识：遥修老李的蛋",
-      "short_title": "游戏梗知识：遥修老李的蛋",
-      "author": "YXECG游戏资讯",
-      "source_url": "https://www.bilibili.com/video/BV1gW4y167WV/",
-      "published_at": "2022-06-17T12:04:10.000+08:00",
-      "observed_at": "2026-11-25T21:30:13.202+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 508602,
-        "reply": 664,
-        "danmaku": 667,
-        "favorite": 1572,
-        "coin": 909,
-        "like": 30235,
-        "share": 556
-      },
-      "video": "videos/BV1gW4y167WV.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "整活名场面",
-          "summary": "「遥修」指远程维修，「蛋」是玩家对逃生舱的俗称。知道这两点，就能跟上这期国服老梗科普。想明白玩家为什么一直提起这句话，点开原片听当年的语音以及视频作者的解释。"
-        }
-      }
-    },
-    {
-      "bvid": "BV1Xx411q77K",
-      "rank": 25,
-      "score": 276919,
-      "title": "EVE - 欧服华人反围剿进入第二周！极限集结一致对外！",
-      "short_title": "欧服华人反围剿进入第二周！极限集结一致对外",
-      "author": "hitncl",
-      "source_url": "https://www.bilibili.com/video/BV1Xx411q77K/",
-      "published_at": "2017-07-13T18:29:23.000+08:00",
-      "observed_at": "2026-12-07T07:40:00.000+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 414808,
-        "reply": 1053,
-        "danmaku": 3488,
-        "favorite": 2678,
-        "coin": 2090,
-        "like": 1689,
-        "share": 2124
-      },
-      "video": "videos/BV1Xx411q77K.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "反围剿进入第二周，舰队在星门一带接战，频道里还会出现战后复盘和任务分工。想明白大联盟怎样让玩家各司其职，可以先看原片的实战，再接着听后半段的组织讨论。"
         }
       }
     }

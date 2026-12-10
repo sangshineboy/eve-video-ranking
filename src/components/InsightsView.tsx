@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import type { MouseEvent } from 'react'
 import type { RankedWork, RankingIssue } from '../types/ranking'
 import { formatCompact, formatObservedTime } from '../utils/format'
+import { bilibiliSpaceUrl, openBilibiliSpace } from '../utils/bilibiliLink'
 
 function CategoryChart({ counts, views }: { counts: Map<string, number>; views: Map<string, number> }) {
   const categories = [...counts].sort((a, b) => b[1] - a[1])
@@ -59,7 +61,31 @@ const creatorTypes: Record<string, string> = {
   视觉摄影: '实机与影像类',
 }
 
-const sliceColors = ['#0369a1', '#b45309', '#7c3aed', '#047857', '#be185d', '#1d4ed8', '#9f1239', '#0f766e', '#a16207', '#475569', '#6d28d9']
+const sliceColors = ['#0369a1', '#b45309', '#7c3aed', '#047857', '#be185d', '#1d4ed8', '#9f1239', '#0f766e', '#a16207', '#475569', '#6d28d9', '#a21caf']
+const creatorMids: Record<string, number | undefined> = {
+  hitncl: 1736544,
+  银色汤勺: 54969171,
+  舰长白杉: 27285042,
+  EVE无烬星河: 430385923,
+  EVE星战前夜晨曦: 252343573,
+  源计划喷: 353731697,
+  '4399游戏盒': 251347544,
+}
+const pcHomepage = 'https://evepc.163.com/'
+const mobileHomepage = 'https://evem.163.com/index.html'
+const textLink = 'text-sky-700 underline underline-offset-4 dark:text-sky-300'
+
+function OutboundLink({ href, children, onClick }: { href: string; children: string; onClick?: (event: MouseEvent<HTMLAnchorElement>) => void }) {
+  return (
+    <a className={textLink} href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+      {children}<span aria-hidden="true" className="inline-block text-[0.85em] leading-none">{'\u00a0↗'}</span>
+    </a>
+  )
+}
+
+function CreatorLink({ mid, children }: { mid: number; children: string }) {
+  return <OutboundLink href={bilibiliSpaceUrl(mid)} onClick={event => openBilibiliSpace(event, mid)}>{children}</OutboundLink>
+}
 
 function CreatorPie({ works }: { works: RankedWork[] }) {
   const byAuthor = new Map<string, RankedWork[]>()
@@ -69,8 +95,11 @@ function CreatorPie({ works }: { works: RankedWork[] }) {
     byAuthor.set(work.author, entries)
   }
   const authors = [...byAuthor].sort(([a, left], [b, right]) => right.length - left.length || a.localeCompare(b, 'zh-CN'))
-  const groups = new Map<string, { label: string; count: number; authors: number }>()
-  for (const [, entries] of authors.slice(3)) {
+  const featured = new Set(authors.slice(0, 3).map(([name]) => name))
+  if (byAuthor.has('舰长白杉')) featured.add('舰长白杉')
+  const groups = new Map<string, { label: string; count: number }>()
+  for (const [name, entries] of authors) {
+    if (featured.has(name)) continue
     const counts = new Map<string, number>()
     for (const work of entries) {
       const isDiscussion = work.category === '科普攻略' && /杂谈|奇谈|评测|反坑局/.test(work.title)
@@ -79,23 +108,28 @@ function CreatorPie({ works }: { works: RankedWork[] }) {
     }
     const dominant = [...counts].find(([, count]) => count > entries.length / 2)
     const label = dominant?.[0] ?? '多题材类'
-    const group = groups.get(label) ?? { label, count: 0, authors: 0 }
+    const group = groups.get(label) ?? { label, count: 0 }
     group.count += entries.length
-    group.authors++
     groups.set(label, group)
   }
   const slices = [
-    ...authors.slice(0, 3).map(([label, entries]) => ({ label, count: entries.length, authors: 1 })),
+    ...authors.filter(([name]) => featured.has(name)).map(([label, entries]) => ({ label, count: entries.length })),
     ...[...groups.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'zh-CN')),
   ]
+  const featuredShare = slices.slice(0, featured.size).reduce((sum, slice) => sum + slice.count, 0) / (works.length || 1)
+  const rotation = featuredShare === 1 ? 0 : 90 - featuredShare * 180
   let start = 0
   const segments = slices.map(({ label, count }, index) => {
     const end = start + count / works.length * 100
-    const angle = (start + end) * Math.PI / 100
-    const direction = Math.sin(angle) < 0 ? -1 : 1
+    const angle = ((start + end) * 1.8 + rotation) * Math.PI / 180
+    const direction = index < featured.size ? 1 : -1
+    const mid = direction === 1 ? creatorMids[label] : undefined
     const stop = `${sliceColors[index]} ${start}% ${Math.min(100, end)}%`
     start = end
-    return { label, stop, direction, x: 220 + 77 * Math.sin(angle), y: 116 - 77 * Math.cos(angle) }
+    const dx = Math.sin(angle)
+    const dy = -Math.cos(angle)
+    const stats = `${asWorks(count)} · ${(count / works.length * 100).toFixed(1)}%`
+    return { label, stats, mid, stop, direction, x: 290 + 77 * dx, y: 116 + 77 * dy, outerX: 290 + 87 * dx, outerY: 116 + 87 * dy }
   })
   const labels = [-1, 1].flatMap(direction => {
     const side = segments.filter(segment => segment.direction === direction).sort((a, b) => a.y - b.y)
@@ -107,40 +141,43 @@ function CreatorPie({ works }: { works: RankedWork[] }) {
   return (
     <section className="hud-panel min-w-0 p-4 sm:p-5">
       <h2 className="mb-2 text-lg font-semibold">UP 主与内容类型的上榜作品占比</h2>
-      <p className="text-sm text-slate-600 dark:text-slate-300">当前筛选范围内，单列上榜作品最多的三位 UP 主，其余按主要题材合并。</p>
+      <p className="text-sm text-slate-600 dark:text-slate-300">
+        单列当前筛选范围内上榜作品最多的三位 UP 主{byAuthor.has('舰长白杉') && '及舰长白杉'}，其余按主要题材合并。
+      </p>
       {slices.length === 0 ? <p className="mt-4 text-sm">此范围暂无作品。</p> : (
-        <div className="mt-4 grid items-center gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          <div aria-hidden="true" className="relative mx-auto aspect-[440/232] w-full max-w-xl">
-            <div className="absolute left-1/2 top-1/2 aspect-square w-[35%] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: `conic-gradient(${segments.map(segment => segment.stop).join(', ')})` }} />
-            <svg viewBox="0 0 440 232" className="absolute inset-0 h-full w-full">
-              {labels.map(({ label, direction, x, y, labelY }) => {
-                const turn = 220 + direction * 91
-                const end = 220 + direction * 108
+          <div className="relative mx-auto mt-4 aspect-[580/232] w-full max-w-4xl">
+            <div aria-hidden="true" className="absolute left-1/2 top-1/2 aspect-square w-[26.552%] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: `conic-gradient(from ${rotation}deg, ${segments.map(segment => segment.stop).join(', ')})` }} />
+            <svg viewBox="0 0 580 232" className="absolute inset-0 h-full w-full">
+              {labels.map(({ label, stats, mid, direction, x, y, outerX, outerY, labelY }) => {
+                const turn = 290 + direction * 91
+                const end = 290 + direction * 101
+                const labelX = end + direction * 5
+                const anchor = direction === 1 ? 'start' : 'end'
+                const oppositeSide = (outerX - 290) * direction < 0
+                const detourY = y < 116 ? 23 : 209
+                const leader = oppositeSide
+                  ? `${x},${y} ${outerX},${outerY} ${outerX},${detourY} ${turn},${detourY} ${turn},${labelY} ${end},${labelY}`
+                  : `${x},${y} ${outerX},${outerY} ${turn},${labelY} ${end},${labelY}`
+                const text = (
+                  <>
+                    <text x={labelX} y={labelY} dominantBaseline="middle" textAnchor={anchor} fontSize="13" fill="currentColor">
+                      {label.length > 9 ? `${label.slice(0, 8)}…` : label}
+                      {mid && <tspan aria-hidden="true" dx="3" fontSize="11">↗</tspan>}
+                      <tspan className="hidden sm:inline" dx="5" fontSize="11">{stats}</tspan>
+                    </text>
+                    <text x={labelX} y={labelY + 13} dominantBaseline="middle" textAnchor={anchor} fontSize="11" fill="currentColor" className="sm:hidden">{stats}</text>
+                  </>
+                )
                 return (
                   <g key={`${direction}-${label}`}>
-                    <polyline points={`${x},${y} ${turn},${labelY} ${end},${labelY}`} fill="none" stroke="currentColor" strokeWidth="1.35" className="text-slate-500 dark:text-slate-400" />
-                    <circle cx={x} cy={y} r="2.4" fill="currentColor" />
-                    <text x={end + direction * 5} y={labelY} dominantBaseline="middle" textAnchor={direction === 1 ? 'start' : 'end'} fontSize="13" fill="currentColor">{label.length > 10 ? `${label.slice(0, 9)}…` : label}</text>
+                    <polyline aria-hidden="true" points={leader} fill="none" stroke="currentColor" strokeWidth="1.35" className="text-slate-500 dark:text-slate-400" />
+                    <circle aria-hidden="true" cx={x} cy={y} r="2.4" fill="currentColor" />
+                    {mid ? <a className={textLink} aria-label={`${label}的 B 站主页，${stats}`} href={bilibiliSpaceUrl(mid)} target="_blank" rel="noopener noreferrer" onClick={event => openBilibiliSpace(event, mid)}>{text}</a> : text}
                   </g>
                 )
               })}
             </svg>
           </div>
-          <ul className="grid min-w-0 gap-x-6 gap-y-2 text-sm lg:grid-cols-2">
-            {slices.map((slice, index) => (
-              <li key={index} className="flex min-w-0 items-start gap-2 border-b border-slate-200 py-1 dark:border-slate-800">
-                <span aria-hidden="true" className="mt-1 size-3 shrink-0" style={{ backgroundColor: sliceColors[index] }} />
-                <div className="min-w-0 break-words">
-                  <span className="font-medium">{slice.label}</span>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
-                    {asWorks(slice.count)} · {(slice.count / works.length * 100).toFixed(1)}%
-                    {index >= 3 && ` · ${slice.authors} 位 UP 主`}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       )}
       <p className="mt-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
         分类只看本榜作品。某题材超过该 UP 主上榜作品的一半时归入该类，其余归为多题材。科普攻略中标题含杂谈、奇谈、评测或反坑局的作品归为杂谈与评测。
@@ -149,13 +186,15 @@ function CreatorPie({ works }: { works: RankedWork[] }) {
   )
 }
 
-const yearNotes = [
-  { year: 2017, title: 'H 叔记录欧服华人会战', detail: '当年 15 部上榜作品中，11 部来自 H 叔（hitncl）。他用游戏实录和舰队原声记录了欧服华人玩家的南方战争、反围剿和千人会战。' },
-  { year: 2021, title: '网易代理国服后的内容热度', detail: '端游国服于 2020 年公测，手游《无烬星河》随后于 2021 年上线。' },
-  { year: 2024, title: '银色汤勺讲述 EVE 的战场与玩家社会', detail: '当年 33 部上榜作品中，29 部来自银色汤勺。他记录了欧服会战、旗舰驰援和双语舰队指挥，也用联盟会议录音、泰坦制造和战损估值，解释玩家怎样组织舰队、筹备资源和维系联盟。' },
+type YearNote = { year: number; title: string; detail: string; mid?: number; href?: string; linkMobileTitle?: boolean }
+
+const yearNotes: YearNote[] = [
+  { year: 2017, title: 'H 叔记录欧服华人会战', mid: creatorMids.hitncl, detail: '当年 15 部上榜作品中，11 部来自 H 叔（hitncl）。他用游戏实录和舰队原声记录了欧服华人玩家的南方战争、反围剿和千人会战。' },
+  { year: 2021, title: '网易代理国服后的内容热度', href: pcHomepage, linkMobileTitle: true, detail: '端游国服于 2020 年公测，手游' },
+  { year: 2024, title: '银色汤勺讲述 EVE 的战场与玩家社会', mid: creatorMids.银色汤勺, detail: '当年 33 部上榜作品中，29 部来自银色汤勺。他记录了欧服会战、旗舰驰援和双语舰队指挥，也用联盟会议录音、泰坦制造和战损估值，解释玩家怎样组织舰队、筹备资源和维系联盟。' },
 ]
 
-const platformYearNotes = {
+const platformYearNotes: Record<(typeof platforms)[number], YearNote[]> = {
   全部: yearNotes,
   端游: [
     yearNotes[0],
@@ -163,7 +202,7 @@ const platformYearNotes = {
     yearNotes[2],
   ],
   手游: [
-    { year: 2021, title: '《无烬星河》国服公测', detail: '手游榜的投稿峰值，公测预告、新手指南和玩家二创集中上榜。' },
+    { year: 2021, title: '《无烬星河》国服公测', href: mobileHomepage, detail: '手游榜的投稿峰值，公测预告、新手指南和玩家二创集中上榜。' },
   ],
 }
 
@@ -223,7 +262,8 @@ function YearTrend({ years, yearViews, platform }: { years: Map<string, number>;
             ))}
             {notes.map((note, i) => {
               const index = note.year - first
-              const pointY = y(points[index].count)
+              const point = points[index]
+              const pointY = Math.min(y(point.count), viewsY(point.views))
               return (
                 <g key={note.year} aria-hidden="true" className="text-amber-700 dark:text-amber-300">
                   <line x1={x(index)} x2={x(index)} y1={pointY - 5} y2={pointY - 13} stroke="currentColor" />
@@ -238,8 +278,15 @@ function YearTrend({ years, yearViews, platform }: { years: Map<string, number>;
                 {notes.map((note, i) => (
                   <li key={note.year} className="border border-slate-200 p-3 text-sm dark:border-slate-700">
                     <p className="mb-1 text-xs text-amber-700 dark:text-amber-300">{i + 1} · {note.year} 年 · {years.get(String(note.year))} 部</p>
-                    <p className="font-semibold">{note.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{note.detail}</p>
+                    <p className="font-semibold">
+                      {note.mid ? <CreatorLink mid={note.mid}>{note.title}</CreatorLink> : note.href
+                        ? <OutboundLink href={note.href}>{note.title}</OutboundLink>
+                        : note.title}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {note.detail}
+                      {note.linkMobileTitle && <><OutboundLink href={mobileHomepage}>《无烬星河》</OutboundLink>随后于 2021 年上线。</>}
+                    </p>
                   </li>
                 ))}
               </ol>
