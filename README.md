@@ -4,6 +4,12 @@
 
 友情链接：[EVE 工具箱](https://tools.xn--eve-0i3e503eduh.top/) · [EVE 梗指南](https://xn--eve-0i3e503eduh.top/)
 
+## 开发历程
+
+从最初的计分管线和分享图工坊，到历史主榜、移动端适配、观前导览和榜单观察，这个网站是按这些阶段逐步做起来的。
+
+[查看开发时间线和逐步提交](https://github.com/sangshineboy/eve-video-ranking/tree/codex/%E5%85%AC%E5%BC%80%E5%BC%80%E5%8F%91%E5%8E%86%E5%8F%B2#开发时间线)。整理版保留原提交顺序和日期，使用可运行的示例数据。
+
 ## 核心特性
 
 1. **严格透明的综合计分引擎（`aigirl-weekly-score-v1`）**
