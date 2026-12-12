@@ -5,6 +5,18 @@ import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
 
+import picks from '../../data/picks.json'
+
+const reviews = new Map(Object.entries(picks))
+const hiddenKey = 'eve-ranking-hidden-authors'
+function readHidden(): string[] {
+  try {
+    const names = JSON.parse(localStorage.getItem(hiddenKey) || '[]')
+    if (Array.isArray(names)) return names.filter(name => typeof name === 'string')
+  } catch { /* Storage may be disabled. */ }
+  return []
+}
+
 type PlatformFilter = '全部' | '端游' | '手游'
 type SortKey = 'score' | 'view' | 'coin' | 'favorite' | 'like' | 'published_date' | 'published_oldest'
 type ViewMode = 'list' | 'grid' | 'grid3' | 'grid4'
@@ -91,6 +103,26 @@ export function RankingView({
   rulesHref,
   onOpenFriendLinks,
 }: RankingViewProps) {
+  const [all, setAll] = useState(() => new URLSearchParams(location.search).get('scope') === 'all')
+  const [hidden, setHidden] = useState(readHidden)
+  const [saved, setSaved] = useState(true)
+  function updateHidden(names: string[]) {
+    setHidden(names)
+    try {
+      localStorage.setItem(hiddenKey, JSON.stringify(names))
+      setSaved(true)
+    } catch {
+      setSaved(false)
+    }
+  }
+  const authors = useMemo(() => [...new Set(issue.works.map(w => w.author))]
+    .sort((a, b) => a.localeCompare(b, 'zh-CN')), [issue])
+  const visible = useMemo(() => {
+    const works = issue.works.filter(w => !hidden.includes(w.author))
+    return all ? works : works.filter(w => reviews.has(w.bvid))
+      .map(w => ({ ...w, summary: reviews.get(w.bvid)! }))
+  }, [issue, all, hidden])
+  const pc = visible.filter(w => w.platform === '端游').length
   const categories = useMemo(
     () => ['全部', ...Array.from(new Set(issue.works.map((w) => w.category)))],
     [issue.works],
@@ -148,6 +180,7 @@ export function RankingView({
   useEffect(() => {
     try {
       const sp = new URLSearchParams()
+      if (all) sp.set('scope', 'all')
       if (platform !== '全部') sp.set('platform', platform)
       if (category !== '全部') sp.set('cat', category)
       if (sortBy !== 'score') sp.set('sort', sortBy)
@@ -162,7 +195,7 @@ export function RankingView({
     } catch {
       // ignore history errors
     }
-  }, [platform, category, sortBy, viewRange, query])
+  }, [all, platform, category, sortBy, viewRange, query])
 
   const handleChangeViewMode = (mode: ViewMode) => {
     setPreferredView(mode)
@@ -199,7 +232,7 @@ export function RankingView({
 
   const filteredWorks = useMemo(() => {
     const q = query.trim().toLowerCase()
-    let list = issue.works.filter((w) => {
+    let list = visible.filter((w) => {
       if (platform !== '全部' && w.platform !== platform) return false
       if (category !== '全部' && w.category !== category) return false
       if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
@@ -226,7 +259,7 @@ export function RankingView({
     }
 
     return list
-  }, [issue.works, platform, category, sortBy, viewRange, query])
+  }, [visible, platform, category, sortBy, viewRange, query])
 
   const isFiltered = platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== 'score' || query.trim() !== ''
 
@@ -337,10 +370,10 @@ export function RankingView({
               THE NEW EDEN LINEUP
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mt-0.5">
-              <span>EVE 历史热门视频榜</span>
+              <span>{all ? 'EVE 历史热门视频榜' : 'EVE 玩家精选'}</span>
               <span className="font-mono-num text-sm px-2 py-0.5 bg-amber-400 text-slate-950 font-bold">
-                <span className="sr-only">本期收录作品数 </span>
-                {issue.stats.total_works}
+                <span className="sr-only">当前范围作品数 </span>
+                {visible.length}
               </span>
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
@@ -357,6 +390,41 @@ export function RankingView({
         </div>
 
         <div className="space-y-4">
+            <div className="hud-panel p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex border border-sky-500/50">
+                  {[false, true].map(mode => (
+                    <button key={String(mode)} type="button" aria-pressed={all === mode}
+                      onClick={() => setAll(mode)}
+                      className={`cursor-pointer px-4 py-2 text-sm font-bold ${all === mode ? 'bg-sky-700 text-white dark:bg-sky-400 dark:text-slate-950' : 'hover:bg-sky-500/10'}`}>
+                      {mode ? '查看全部' : '编辑精选'}
+                    </button>
+                  ))}
+                </div>
+                <label className="flex items-center gap-2 text-xs">
+                  隐藏 UP 主
+                  <select className="w-40 border border-slate-300 bg-white p-1.5 dark:bg-slate-950 dark:border-slate-700"
+                    value="" onChange={e => updateHidden([...hidden, e.target.value])}>
+                    <option disabled value="">选择作者</option>
+                    {authors.filter(a => !hidden.includes(a)).map(a => <option key={a}>{a}</option>)}
+                  </select>
+                </label>
+              </div>
+              {hidden.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span>两个榜单均已隐藏，点击恢复</span>
+                  {hidden.map(a => <button key={a} type="button" aria-label={'恢复 ' + a}
+                    className="cursor-pointer break-all bg-sky-500/10 px-2 py-1 text-sky-700 dark:text-sky-300"
+                    onClick={() => updateHidden(hidden.filter(name => name !== a))}>{a} ×</button>)}
+                  <button className="cursor-pointer underline" onClick={() => updateHidden([])}>全部恢复</button>
+                </div>
+              )}
+              {!saved && <p role="alert">浏览器无法保存隐藏设置，本次修改仅在当前页面生效。</p>}
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                {all ? '完整收录也包括入坑科普、泛游戏解说和官方宣传。' : '给 EVE 玩家的片单，精选会战实录、舰队语音、玩家整活和混剪。'}
+                卡片保留全榜原排名。
+              </p>
+            </div>
             {/* Tactical Filter Toolbar */}
             <div className="hud-panel p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -374,10 +442,10 @@ export function RankingView({
                         }`}
                       >
                         {p === '全部'
-                          ? `全部 (${issue.stats.total_works})`
+                          ? `全部 (${visible.length})`
                           : p === '端游'
-                            ? `端游 (${issue.stats.pc_works})`
-                            : `手游 (${issue.stats.mobile_works})`}
+                            ? `端游 (${pc})`
+                            : `手游 (${visible.length - pc})`}
                       </button>
                     ))}
                   </div>
@@ -502,7 +570,7 @@ export function RankingView({
                     key={work.bvid}
                     work={work}
                     displayRank={index + 1}
-                    isFilteredRank={isFiltered}
+                    isFilteredRank={isFiltered || !all || hidden.length > 0}
                     layout={viewMode === 'grid4' ? 'grid3' : viewMode}
                     showScore={showScore}
                     onSelectAuthor={handleSelectAuthor}

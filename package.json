@@ -1,7 +1,7 @@
 {
   "name": "eve-video-ranking",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "EVE 视频榜（EVE Video Ranking）— 参考 weekly-production 构建的 EVE Online（端游 + 手游）B站热门视频排行榜网站、计分引擎与分享图/公众号封面工坊",
   "type": "module",
   "scripts": {

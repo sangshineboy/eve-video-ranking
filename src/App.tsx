@@ -16,6 +16,37 @@ import {
   writeSyncedTheme,
 } from './utils/theme'
 
+declare const __RELEASE__: { version: string, build: number }
+
+function SiteVersion({ root }: { root: string }) {
+  const { version, build } = __RELEASE__
+  const [status, setStatus] = useState('检查中')
+  useEffect(() => {
+    if (import.meta.env.DEV) return
+    async function check() {
+      try {
+        const response = await fetch(root + 'version.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+        if (!response.ok) throw new Error()
+        const remote = await response.json()
+        if (!Number.isFinite(remote.build) || typeof remote.version !== 'string') throw new Error()
+        setStatus(remote.build === build && remote.version === version ? '已是最新版' : '部署已变更，刷新页面')
+      } catch {
+        setStatus('无法检查更新')
+      }
+    }
+    void check()
+    window.addEventListener('focus', check)
+    return () => window.removeEventListener('focus', check)
+  }, [root, build, version])
+  return (
+    <div className="mt-2 text-right text-xs text-slate-500 dark:text-slate-400" title={new Date(build).toLocaleString('zh-CN')}>
+      网站 v{version} · {import.meta.env.DEV ? '开发预览' : status.startsWith('部署')
+        ? <button className="cursor-pointer text-sky-500 underline" onClick={() => location.reload()}>{status}</button>
+        : status}
+    </div>
+  )
+}
+
 const dataset = rawDataset as RankingDataset
 
 interface AppProps {
@@ -171,6 +202,7 @@ export default function App({ page = 'ranking' }: AppProps) {
         </div>
         <div className={`max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pb-4 ${page === 'ranking' ? 'pr-[4.5rem] 2xl:pr-8' : 'pr-4 sm:pr-6 lg:pr-8'}`}>
           <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums" />
+          <SiteVersion root={rootPrefix} />
         </div>
       </footer>
       {page === 'ranking' && currentIssue && <BackToRanking />}
