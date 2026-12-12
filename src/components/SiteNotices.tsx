@@ -120,7 +120,8 @@ export function SiteNotices({ feedback, githubFeedbackHref }: SiteNoticesProps) 
 
       <SiteDialog ref={statsDialog} title="访问统计说明">
         <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-          <p>页脚只读取已有汇总，展示今日访问量、总访问量和总访问人数。读取时不发送访客标识，也不会上报本次访问。今日数据按北京时间划分。</p>
+          <p>页脚展示今日访问量、总访问量和总访问人数，今日数据按北京时间（UTC+8）划分。</p>
+          <p>正式站点仅在页面前台可见时按 30 分钟冷却间隔上报一次匿名计数（首次访问或跨北京时间零点触发），本地通过浏览器存储去重，冷却期内仅做只读查询；请求不携带 Cookie 或 Referer，也不记录可识别个人身份的信息。</p>
         </div>
       </SiteDialog>
     </>
