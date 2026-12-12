@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-12T17:13:58.345+08:00",
+  "built_at": "2026-12-12T23:32:27.570+08:00",
   "site": {
     "site_name": "EVE 视频榜",
     "site_en": "EVE Video Ranking",
@@ -9,7 +9,7 @@
     "site_url": "",
     "github_url": "https://github.com/sangshineboy/eve-video-ranking",
     "feedback": {
-      "video_url": "",
+      "video_url": "https://www.bilibili.com/video/BV1v9CfzpECn/",
       "qq_group": {
         "number": "684345223",
         "url": "https://qm.qq.com/q/EPRc1bJbCU"
@@ -68,30 +68,30 @@
       "basis_label": "全历史累计榜",
       "period": {
         "begin": "2006-06-01T00:00:00+08:00",
-        "end": "2026-12-10T21:20:46.701+08:00",
+        "end": "2026-12-12T23:30:39.113+08:00",
         "label": "2006.06 — 2026.12（全历史累计）",
         "timezone": "Asia/Shanghai"
       },
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
-      "observed_at": "2026-12-10T21:20:46.701+08:00",
+      "observed_at": "2026-12-12T23:30:39.113+08:00",
       "deck": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl《欧服华人建国史》系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
-        "total_works": 161,
-        "pc_works": 139,
-        "mobile_works": 22,
+        "total_works": 176,
+        "pc_works": 151,
+        "mobile_works": 25,
         "pending_works": 0,
-        "authors": 74,
-        "total_views": 63796211,
+        "authors": 84,
+        "total_views": 66472988,
         "excluded_noise": 10,
-        "excluded_low_views": 6,
+        "excluded_low_views": 104,
         "skipped_invalid": 0
       },
       "top_authors": [
         {
           "name": "银色汤勺",
-          "count": 43
+          "count": 45
         },
         {
           "name": "hitncl",
@@ -102,16 +102,2915 @@
           "count": 12
         },
         {
+          "name": "舰长白杉",
+          "count": 7
+        },
+        {
           "name": "EVE星战前夜晨曦",
           "count": 7
         },
         {
-          "name": "舰长白杉",
-          "count": 6
-        },
-        {
           "name": "江鸽北主任",
           "count": 4
+        }
+      ],
+      "pick_extras": [
+        {
+          "rank": 0,
+          "score": 61965,
+          "bvid": "BV19x411P7hh",
+          "aid": 1758897,
+          "title": "【国服中配】这（卜）是EVE",
+          "short_title": "【国服中配】这（卜）是EVE",
+          "author": "灵乌路人",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "2014年国服玩家把国服那些名人名言和官方的《This Is EVE》英文宣传片剪辑在一起做成了中文版的宣传片，什么是EVE？这就是EVE！",
+          "tags": [
+            "国服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV19x411P7hh/",
+          "published_at": "2014-11-29T23:35:22.000+08:00",
+          "published_date": "2014-11-29",
+          "observed_at": "2026-12-12T18:11:30.730+08:00",
+          "duration": 219,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/277a3828e3bce47f9e3a4084e067ca33d6e0be07.jpg",
+          "metrics": {
+            "view": 96189,
+            "reply": 233,
+            "danmaku": 750,
+            "favorite": 2270,
+            "coin": 1437,
+            "like": 561,
+            "share": 1011
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.49,
+            "C": 0.05,
+            "D": 0.599,
+            "viewTerm": 96189,
+            "replyTerm": 5708.5,
+            "coinTerm": 1437,
+            "favoriteTerm": 113.5,
+            "rawScore": 61965.35
+          }
+        },
+        {
+          "rank": 0,
+          "score": 57591,
+          "bvid": "BV1ke4y1W7y7",
+          "aid": 647535680,
+          "title": "一小时超长盛宴，一口气了解EVE四大文明古国，塔洛迦、燕军、塔科马、朱庇特以及三神裔基本概念【EVE大历史合集】",
+          "short_title": "一小时超长盛宴，一口气了解EVE四大文明古国，塔洛迦、…",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "星视寰宇的EVE大历史系列合集。",
+          "tags": [
+            "世界观",
+            "EVE大历史",
+            "塔洛迦",
+            "朱庇特",
+            "三神裔"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ke4y1W7y7/",
+          "published_at": "2022-11-12T14:57:12.000+08:00",
+          "published_date": "2022-11-12",
+          "observed_at": "2026-12-12T19:06:21.984+08:00",
+          "duration": 3998,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/2ac2cc2eda0f382de21d81c660a025012f7a26ed.jpg",
+          "metrics": {
+            "view": 84894,
+            "reply": 210,
+            "danmaku": 721,
+            "favorite": 3561,
+            "coin": 3255,
+            "like": 4857,
+            "share": 723
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.81,
+            "C": 0.04,
+            "D": 0.599,
+            "viewTerm": 84894,
+            "replyTerm": 8505,
+            "coinTerm": 2604,
+            "favoriteTerm": 142.44,
+            "rawScore": 57591.12
+          }
+        },
+        {
+          "rank": 0,
+          "score": 55004,
+          "bvid": "BV1Xx411F71L",
+          "aid": 453400,
+          "title": "【EVE】0127欧服最大规模超旗战【近距离效果全开】",
+          "short_title": "【EVE】0127欧服最大规模超旗战【近距离效果全开】",
+          "author": "MKsyukou",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "2013年1月的远古视频。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Xx411F71L/",
+          "published_at": "2013-01-28T10:46:24.000+08:00",
+          "published_date": "2013-01-28",
+          "observed_at": "2026-12-12T18:11:51.660+08:00",
+          "duration": 1124,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/13f7052050c70fc8b215c60bc6dce7a14f209b8d.jpg",
+          "metrics": {
+            "view": 80601,
+            "reply": 130,
+            "danmaku": 1807,
+            "favorite": 864,
+            "coin": 87,
+            "like": 48,
+            "share": 179
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.21,
+            "C": 0.05,
+            "D": 0.67,
+            "viewTerm": 80601,
+            "replyTerm": 1365,
+            "coinTerm": 87,
+            "favoriteTerm": 43.2,
+            "rawScore": 55004.45
+          }
+        },
+        {
+          "rank": 0,
+          "score": 51952,
+          "bvid": "BV1ix411P7nD",
+          "aid": 1700878,
+          "title": "【EVE】馒头：看我口型",
+          "short_title": "【EVE】馒头：看我口型",
+          "author": "BKN-46",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "《以爹之名》的音频来源。",
+          "tags": [
+            "国服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ix411P7nD/",
+          "published_at": "2014-11-10T17:58:03.000+08:00",
+          "published_date": "2014-11-10",
+          "observed_at": "2026-12-12T18:12:16.526+08:00",
+          "duration": 765,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/fa87fc18094e9766cb307284f3273dd9ec28a7b0.jpg",
+          "metrics": {
+            "view": 86308,
+            "reply": 142,
+            "danmaku": 627,
+            "favorite": 1367,
+            "coin": 304,
+            "like": 1181,
+            "share": 1113
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.04,
+            "D": 0.585,
+            "viewTerm": 86308,
+            "replyTerm": 2201,
+            "coinTerm": 243.2,
+            "favoriteTerm": 54.68,
+            "rawScore": 51952.02
+          }
+        },
+        {
+          "rank": 0,
+          "score": 46657,
+          "bvid": "BV1PK411j76n",
+          "aid": 497765249,
+          "title": "EVE大历史No.1：宇宙大航海",
+          "short_title": "EVE大历史No.1：宇宙大航海",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "星视寰宇的EVE大历史系列第一集。",
+          "tags": [
+            "世界观",
+            "EVE大历史",
+            "宇宙大航海"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1PK411j76n/",
+          "published_at": "2020-04-15T14:56:03.000+08:00",
+          "published_date": "2020-04-15",
+          "observed_at": "2026-12-12T19:06:20.329+08:00",
+          "duration": 817,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/cbf0fb3eb6b0715b8c8bdde138c23b33f34d9cd1.jpg",
+          "metrics": {
+            "view": 63807,
+            "reply": 274,
+            "danmaku": 559,
+            "favorite": 1685,
+            "coin": 3455,
+            "like": 4091,
+            "share": 381
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.61,
+            "C": 0.07,
+            "D": 0.605,
+            "viewTerm": 63807,
+            "replyTerm": 8357,
+            "coinTerm": 4837,
+            "favoriteTerm": 117.95,
+            "rawScore": 46656.96
+          }
+        },
+        {
+          "rank": 0,
+          "score": 44981,
+          "bvid": "BV1nq421F7aj",
+          "aid": 1453325853,
+          "title": "[EVE Online]医生姐姐来了！剩个方向盘也给你救回来！",
+          "short_title": "[EVE Online]医生姐姐来了！剩个方向盘也给你…",
+          "author": "BeliEVE76",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "这把的MVP是...",
+          "tags": [
+            "端游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1nq421F7aj/",
+          "published_at": "2024-04-17T20:00:00.000+08:00",
+          "published_date": "2024-04-17",
+          "observed_at": "2026-12-12T18:12:59.812+08:00",
+          "duration": 21,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/76d6e05ea45eb65a6cdae84b5afe042f57205d4a.jpg",
+          "metrics": {
+            "view": 82291,
+            "reply": 167,
+            "danmaku": 280,
+            "favorite": 379,
+            "coin": 82,
+            "like": 2259,
+            "share": 203
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.09,
+            "C": 0.05,
+            "D": 0.541,
+            "viewTerm": 82291,
+            "replyTerm": 751.5,
+            "coinTerm": 82,
+            "favoriteTerm": 18.95,
+            "rawScore": 44980.61
+          }
+        },
+        {
+          "rank": 0,
+          "score": 44235,
+          "bvid": "BV1px411P72F",
+          "aid": 1662881,
+          "title": "【军用馒头】《因尼亚吃屎战》",
+          "short_title": "【军用馒头】《因尼亚吃屎战》",
+          "author": "低安作死小能手",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "《以爹之名》说的就是这场战役。",
+          "tags": [
+            "国服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1px411P72F/",
+          "published_at": "2014-10-28T18:58:56.000+08:00",
+          "published_date": "2014-10-28",
+          "observed_at": "2026-12-12T18:12:15.571+08:00",
+          "duration": 809,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/7a57b75e6d32f439e09a51684265f7e9c845aa63.jpg",
+          "metrics": {
+            "view": 71511,
+            "reply": 124,
+            "danmaku": 715,
+            "favorite": 919,
+            "coin": 322,
+            "like": 359,
+            "share": 493
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.04,
+            "D": 0.602,
+            "viewTerm": 71511,
+            "replyTerm": 1674,
+            "coinTerm": 257.6,
+            "favoriteTerm": 36.76,
+            "rawScore": 44234.57
+          }
+        },
+        {
+          "rank": 0,
+          "score": 44190,
+          "bvid": "BV1NLDXBDEf2",
+          "aid": 116392271610072,
+          "title": "【EVE欧服】我采访了全EVE所有的华人势力 EVE现在到底值不值得入坑？",
+          "short_title": "【EVE欧服】我采访了全EVE所有的华人势力 EVE现…",
+          "author": "irrrrv",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "以一个中立视角，让不同势力的人聚在一起讨论。",
+          "tags": [
+            "欧服",
+            "联盟访谈"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1NLDXBDEf2/",
+          "published_at": "2026-04-12T22:51:14.000+08:00",
+          "published_date": "2026-04-12",
+          "observed_at": "2026-12-12T18:12:11.723+08:00",
+          "duration": 1116,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/6bde2de9cf1eaf19500e6b87bab9cec4207f243d.jpg",
+          "metrics": {
+            "view": 58369,
+            "reply": 884,
+            "danmaku": 237,
+            "favorite": 666,
+            "coin": 432,
+            "like": 2963,
+            "share": 238
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.17,
+            "C": 0.34,
+            "D": 0.64,
+            "viewTerm": 58369,
+            "replyTerm": 7514,
+            "coinTerm": 2937.6,
+            "favoriteTerm": 226.44,
+            "rawScore": 44190.11
+          }
+        },
+        {
+          "rank": 0,
+          "score": 41912,
+          "bvid": "BV11S4y1f7yt",
+          "aid": 722737546,
+          "title": "【处 处 爆】甜美女声翻唱！回旋听了沉默，娜迦听了流泪！新伊甸真实经历改编（EVE星战前夜：无烬星河）",
+          "short_title": "【处 处 爆】甜美女声翻唱！回旋听了沉默，娜迦听了流泪…",
+          "author": "姜水音",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "神仙填词，甜美声音，根据真实事件改编，玩家听得仿佛看到了自己。",
+          "tags": [
+            "手游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV11S4y1f7yt/",
+          "published_at": "2021-12-31T18:00:16.000+08:00",
+          "published_date": "2021-12-31",
+          "observed_at": "2026-12-12T18:11:27.857+08:00",
+          "duration": 201,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/c93dd2395a7977b543ff78f9512a59ab7aa816da.jpg",
+          "metrics": {
+            "view": 61107,
+            "reply": 329,
+            "danmaku": 150,
+            "favorite": 1669,
+            "coin": 2413,
+            "like": 2834,
+            "share": 1400
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.57,
+            "C": 0.09,
+            "D": 0.559,
+            "viewTerm": 61107,
+            "replyTerm": 9376.5,
+            "coinTerm": 4343.4,
+            "favoriteTerm": 150.21,
+            "rawScore": 41912.2
+          }
+        },
+        {
+          "rank": 0,
+          "score": 41759,
+          "bvid": "BV1aB4y1L7Tq",
+          "aid": 602105029,
+          "title": "“没病谁开后勤舰呀”",
+          "short_title": "“没病谁开后勤舰呀”",
+          "author": "丁脏猫DaggyCat",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "人人都知道奶妈的重要性，人人都不想开奶妈。",
+          "tags": [
+            "端游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1aB4y1L7Tq/",
+          "published_at": "2022-08-14T22:34:51.000+08:00",
+          "published_date": "2022-08-14",
+          "observed_at": "2026-12-12T18:12:54.768+08:00",
+          "duration": 151,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/acdd9c3ba930972ae18ed1d50c957ce040cb2910.jpg",
+          "metrics": {
+            "view": 71631,
+            "reply": 321,
+            "danmaku": 120,
+            "favorite": 797,
+            "coin": 540,
+            "like": 3157,
+            "share": 546
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.23,
+            "C": 0.1,
+            "D": 0.546,
+            "viewTerm": 71631,
+            "replyTerm": 3691.5,
+            "coinTerm": 1080,
+            "favoriteTerm": 79.7,
+            "rawScore": 41759.28
+          }
+        },
+        {
+          "rank": 0,
+          "score": 41246,
+          "bvid": "BV1xX4y1G7nG",
+          "aid": 714811475,
+          "title": "【EVE欧服】空间站无法承受之重",
+          "short_title": "【EVE欧服】空间站无法承受之重",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "空间站拉了条大的。",
+          "tags": [
+            "欧服",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1xX4y1G7nG/",
+          "published_at": "2021-03-23T23:38:52.000+08:00",
+          "published_date": "2021-03-23",
+          "observed_at": "2026-12-12T18:11:59.324+08:00",
+          "duration": 74,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/5b0176ff9df6403eb7c2f550be6fb621136c9ec1.jpg",
+          "metrics": {
+            "view": 83251,
+            "reply": 110,
+            "danmaku": 147,
+            "favorite": 291,
+            "coin": 32,
+            "like": 872,
+            "share": 464
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.03,
+            "D": 0.493,
+            "viewTerm": 83251,
+            "replyTerm": 385,
+            "coinTerm": 19.2,
+            "favoriteTerm": 8.73,
+            "rawScore": 41246.32
+          }
+        },
+        {
+          "rank": 0,
+          "score": 40076,
+          "bvid": "BV11yPreZEUh",
+          "aid": 113947629850943,
+          "title": "[EVE Online]指挥让你打会战时不要舔包，你舔不舔？",
+          "short_title": "[EVE Online]指挥让你打会战时不要舔包，你舔…",
+          "author": "BeliEVE76",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "死都要舔！",
+          "tags": [
+            "端游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV11yPreZEUh/",
+          "published_at": "2025-02-05T05:25:35.000+08:00",
+          "published_date": "2025-02-05",
+          "observed_at": "2026-12-12T18:13:01.826+08:00",
+          "duration": 149,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/79e7cb5d57623edca64606ce8116c1b3e1a10e4d.jpg",
+          "metrics": {
+            "view": 63975,
+            "reply": 265,
+            "danmaku": 421,
+            "favorite": 674,
+            "coin": 478,
+            "like": 1749,
+            "share": 1188
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.22,
+            "C": 0.09,
+            "D": 0.591,
+            "viewTerm": 63975,
+            "replyTerm": 2915,
+            "coinTerm": 860.4,
+            "favoriteTerm": 60.66,
+            "rawScore": 40076.34
+          }
+        },
+        {
+          "rank": 0,
+          "score": 39295,
+          "bvid": "BV1Z3411F7Wu",
+          "aid": 513089812,
+          "title": "【EVE】真男人，结构抗",
+          "short_title": "【EVE】真男人，结构抗",
+          "author": "翔鹤很凶很凶的",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "盖伦特的标准节目。",
+          "tags": [
+            "端游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Z3411F7Wu/",
+          "published_at": "2022-07-03T19:44:12.000+08:00",
+          "published_date": "2022-07-03",
+          "observed_at": "2026-12-12T18:12:53.809+08:00",
+          "duration": 162,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/7929017804f32cc99ab36976d5f6df658c2aa271.jpg",
+          "metrics": {
+            "view": 64955,
+            "reply": 286,
+            "danmaku": 148,
+            "favorite": 842,
+            "coin": 1173,
+            "like": 2043,
+            "share": 933
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.09,
+            "D": 0.549,
+            "viewTerm": 64955,
+            "replyTerm": 4433,
+            "coinTerm": 2111.4,
+            "favoriteTerm": 75.78,
+            "rawScore": 39294.77
+          }
+        },
+        {
+          "rank": 0,
+          "score": 37130,
+          "bvid": "BV1aT4y1u7rK",
+          "aid": 925714033,
+          "title": "EVE大历史No.2 文明遗珠：燕军&塔克玛",
+          "short_title": "EVE大历史No.2 文明遗珠：燕军&塔克玛",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "科普攻略",
+          "summary": "星视寰宇的EVE大历史系列第二集。",
+          "tags": [
+            "世界观",
+            "EVE大历史",
+            "燕军",
+            "殷郡",
+            "塔克玛",
+            "塔科马"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1aT4y1u7rK/",
+          "published_at": "2020-05-18T10:25:42.000+08:00",
+          "published_date": "2020-05-18",
+          "observed_at": "2026-12-12T19:06:21.158+08:00",
+          "duration": 625,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/78bc26f028a0c8393d49c7610d4bd2c00afe334b.jpg",
+          "metrics": {
+            "view": 57172,
+            "reply": 196,
+            "danmaku": 302,
+            "favorite": 1012,
+            "coin": 2905,
+            "like": 3875,
+            "share": 197
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.51,
+            "C": 0.06,
+            "D": 0.565,
+            "viewTerm": 57172,
+            "replyTerm": 4998,
+            "coinTerm": 3486,
+            "favoriteTerm": 60.72,
+            "rawScore": 37129.95
+          }
+        },
+        {
+          "rank": 0,
+          "score": 36723,
+          "bvid": "BV1HfQFBeEcn",
+          "aid": 116378682066465,
+          "title": "【EVE 万人会战】“创造历史”艾蒂斯超旗战全纪实",
+          "short_title": "【EVE 万人会战】“创造历史”艾蒂斯超旗战全纪实",
+          "author": "Ren.Lin",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "EVE史上第一次同星系人数破万，打破吉尼斯世界纪录的战役。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1HfQFBeEcn/",
+          "published_at": "2026-04-10T13:19:29.000+08:00",
+          "published_date": "2026-04-10",
+          "observed_at": "2026-12-12T18:12:10.769+08:00",
+          "duration": 1919,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/4cd0c543e8a33ac2711ec8122db0db5954cd1f93.jpg",
+          "metrics": {
+            "view": 51526,
+            "reply": 426,
+            "danmaku": 591,
+            "favorite": 695,
+            "coin": 320,
+            "like": 935,
+            "share": 410
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.22,
+            "C": 0.19,
+            "D": 0.638,
+            "viewTerm": 51526,
+            "replyTerm": 4686,
+            "coinTerm": 1216,
+            "favoriteTerm": 132.05,
+            "rawScore": 36723.31
+          }
+        },
+        {
+          "rank": 0,
+          "score": 34355,
+          "bvid": "BV1Tt41117sD",
+          "aid": 36239094,
+          "title": "【49-U6U】PIBC指挥部录音",
+          "short_title": "【49-U6U】PIBC指挥部录音",
+          "author": "账号已注销",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "49会战背后不为人知的PIBC指挥部录音，近六小时的时长体现了当时战况的煎熬。",
+          "tags": [
+            "国服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Tt41117sD/",
+          "published_at": "2018-11-18T17:46:10.000+08:00",
+          "published_date": "2018-11-18",
+          "observed_at": "2026-12-12T18:11:24.849+08:00",
+          "duration": 21544,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/9a00075ab8af3daff12ac48de3e0908a5cb1c9d8.jpg",
+          "metrics": {
+            "view": 75477,
+            "reply": 76,
+            "danmaku": 72,
+            "favorite": 782,
+            "coin": 134,
+            "like": 671,
+            "share": 183
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.21,
+            "C": 0.02,
+            "D": 0.45,
+            "viewTerm": 75477,
+            "replyTerm": 798,
+            "coinTerm": 53.6,
+            "favoriteTerm": 15.64,
+            "rawScore": 34354.91
+          }
+        },
+        {
+          "rank": 0,
+          "score": 33016,
+          "bvid": "BV1ZQ4y1a7Sn",
+          "aid": 719891191,
+          "title": "[EVE]这个频道不许录音",
+          "short_title": "[EVE]这个频道不许录音",
+          "author": "诚实守信VVV",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "“这个频道不许录音”的原版音频，成为了EVE最知名的梗之一。",
+          "tags": [
+            "国服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ZQ4y1a7Sn/",
+          "published_at": "2021-12-17T01:37:10.000+08:00",
+          "published_date": "2021-12-17",
+          "observed_at": "2026-12-12T18:11:37.986+08:00",
+          "duration": 2482,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/55b1a8c8c8d46f981d1ba5b93104f78dd84f067a.jpg",
+          "metrics": {
+            "view": 35757,
+            "reply": 604,
+            "danmaku": 658,
+            "favorite": 714,
+            "coin": 613,
+            "like": 1008,
+            "share": 1473
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.28,
+            "C": 0.34,
+            "D": 0.679,
+            "viewTerm": 35757,
+            "replyTerm": 8456,
+            "coinTerm": 4168.4,
+            "favoriteTerm": 242.76,
+            "rawScore": 33015.8
+          }
+        },
+        {
+          "rank": 0,
+          "score": 31926,
+          "bvid": "BV1KJ411g7Ep",
+          "aid": 68568345,
+          "title": "EVE-统合部执法遭大鲸鱼暴力抗法",
+          "short_title": "EVE-统合部执法遭大鲸鱼暴力抗法",
+          "author": "战神喵呜",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "测试服用大鲸鱼碰瓷统合部，然后...",
+          "tags": [
+            "端游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1KJ411g7Ep/",
+          "published_at": "2019-09-22T05:19:14.000+08:00",
+          "published_date": "2019-09-22",
+          "observed_at": "2026-12-12T18:12:51.727+08:00",
+          "duration": 444,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/f0d344508b388491a65d90e5f16b28a4a10b2a59.jpg",
+          "metrics": {
+            "view": 58286,
+            "reply": 84,
+            "danmaku": 303,
+            "favorite": 155,
+            "coin": 44,
+            "like": 477,
+            "share": 402
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.04,
+            "D": 0.545,
+            "viewTerm": 58286,
+            "replyTerm": 252,
+            "coinTerm": 35.2,
+            "favoriteTerm": 6.2,
+            "rawScore": 31925.77
+          }
+        },
+        {
+          "rank": 0,
+          "score": 31339,
+          "bvid": "BV1S5411j7GK",
+          "aid": 457369349,
+          "title": "EVE名场面，解释解释什么叫eve",
+          "short_title": "EVE名场面，解释解释什么叫eve",
+          "author": "eve你快递到了",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "EVE官方的名场面之一。",
+          "tags": [
+            "玩家整活",
+            "解释解释"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1S5411j7GK/",
+          "published_at": "2020-10-01T10:00:16.000+08:00",
+          "published_date": "2020-10-01",
+          "observed_at": "2026-12-12T20:56:48.827+08:00",
+          "duration": 15,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/1a38b47236c7c04b1a3baefc7d0d76568e53e4d0.jpg",
+          "metrics": {
+            "view": 63638,
+            "reply": 157,
+            "danmaku": 24,
+            "favorite": 873,
+            "coin": 255,
+            "like": 1190,
+            "share": 986
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.06,
+            "D": 0.474,
+            "viewTerm": 63638,
+            "replyTerm": 2119.5,
+            "coinTerm": 306,
+            "favoriteTerm": 52.38,
+            "rawScore": 31338.93
+          }
+        },
+        {
+          "rank": 0,
+          "score": 29802,
+          "bvid": "BV1gS411P7Uj",
+          "aid": 1905544805,
+          "title": "【EVE晨曦】北方联盟正式宣布解散 4小时完整版录音【AI字幕】【仅存档不代表立场】",
+          "short_title": "【EVE晨曦】北方联盟正式宣布解散 4小时完整版录音【…",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "从2006年成立到2024年解散，跨越近十八载的北方联盟迎来终章。",
+          "tags": [
+            "国服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1gS411P7Uj/",
+          "published_at": "2024-06-15T03:03:30.000+08:00",
+          "published_date": "2024-06-15",
+          "observed_at": "2026-12-12T18:12:33.291+08:00",
+          "duration": 14315,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/9fff04affe0461f5b36139c3d66725f14314f2df.jpg",
+          "metrics": {
+            "view": 49459,
+            "reply": 399,
+            "danmaku": 64,
+            "favorite": 355,
+            "coin": 120,
+            "like": 738,
+            "share": 357
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.19,
+            "D": 0.569,
+            "viewTerm": 49459,
+            "replyTerm": 2394,
+            "coinTerm": 456,
+            "favoriteTerm": 67.45,
+            "rawScore": 29802.2
+          }
+        },
+        {
+          "rank": 0,
+          "score": 29192,
+          "bvid": "BV1jY4y1P7vX",
+          "aid": 643958012,
+          "title": "6068艘战舰26万亿战损！这就是超旗决战【EVE大战系列，49下篇】",
+          "short_title": "6068艘战舰26万亿战损！这就是超旗决战【EVE大战…",
+          "author": "舰长白杉",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "舰长白杉制作的四九会战深度介绍下集。",
+          "tags": [
+            "国服",
+            "战役复盘"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1jY4y1P7vX/",
+          "published_at": "2022-07-29T19:15:01.000+08:00",
+          "published_date": "2022-07-29",
+          "observed_at": "2026-12-12T18:12:27.983+08:00",
+          "duration": 1199,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/d45240145534e636c1b33c6331225474d3d73f39.jpg",
+          "metrics": {
+            "view": 44888,
+            "reply": 122,
+            "danmaku": 565,
+            "favorite": 506,
+            "coin": 886,
+            "like": 1804,
+            "share": 115
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.32,
+            "C": 0.06,
+            "D": 0.609,
+            "viewTerm": 44888,
+            "replyTerm": 1952,
+            "coinTerm": 1063.2,
+            "favoriteTerm": 30.36,
+            "rawScore": 29191.54
+          }
+        },
+        {
+          "rank": 0,
+          "score": 29142,
+          "bvid": "BV18s411X75B",
+          "aid": 3728390,
+          "title": "EVE国服第二次全服战争开战前动员大会录音",
+          "short_title": "EVE国服第二次全服战争开战前动员大会录音",
+          "author": "CopyLiu",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "49会战前的大会录音。",
+          "tags": [
+            "国服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV18s411X75B/",
+          "published_at": "2016-02-02T00:21:05.000+08:00",
+          "published_date": "2016-02-02",
+          "observed_at": "2026-12-12T18:12:21.909+08:00",
+          "duration": 5025,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/b4703d08ee9f83f418c8b8d7dd1e638c9ce8bd93.png",
+          "metrics": {
+            "view": 48381,
+            "reply": 69,
+            "danmaku": 480,
+            "favorite": 774,
+            "coin": 288,
+            "like": 369,
+            "share": 301
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.34,
+            "C": 0.04,
+            "D": 0.585,
+            "viewTerm": 48381,
+            "replyTerm": 1173,
+            "coinTerm": 230.4,
+            "favoriteTerm": 30.96,
+            "rawScore": 29141.99
+          }
+        },
+        {
+          "rank": 0,
+          "score": 28977,
+          "bvid": "BV1SHDBBJEB9",
+          "aid": 116364891195301,
+          "title": "【EVE】全程录像：艾蒂斯会战，1.1万名玩家参与，创造吉尼斯世界纪录（中字解说）",
+          "short_title": "【EVE】全程录像：艾蒂斯会战，1.1万名玩家参与，创…",
+          "author": "Awakeallnight",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "标题就是简介。",
+          "tags": [
+            "欧服",
+            "艾蒂斯",
+            "万人会战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1SHDBBJEB9/",
+          "published_at": "2026-04-08T02:45:05.000+08:00",
+          "published_date": "2026-04-08",
+          "observed_at": "2026-12-12T19:06:24.467+08:00",
+          "duration": 288,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/ab98ce6bda3cb2d5a79eb4de86c1a4d04abffeee.jpg",
+          "metrics": {
+            "view": 49495,
+            "reply": 348,
+            "danmaku": 51,
+            "favorite": 284,
+            "coin": 194,
+            "like": 626,
+            "share": 304
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.11,
+            "C": 0.17,
+            "D": 0.556,
+            "viewTerm": 49495,
+            "replyTerm": 1914,
+            "coinTerm": 659.6,
+            "favoriteTerm": 48.28,
+            "rawScore": 28976.99
+          }
+        },
+        {
+          "rank": 0,
+          "score": 27296,
+          "bvid": "BV1bs411o7Wo",
+          "aid": 838318,
+          "title": "[EVE]2013年11月16日南共4TT陨落，带YY语音版",
+          "short_title": "[EVE]2013年11月16日南共4TT陨落，带YY…",
+          "author": "小小啊水",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "2013年的视频，语音听着依然热血沸腾。",
+          "tags": [
+            "国服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1bs411o7Wo/",
+          "published_at": "2013-11-16T20:53:50.000+08:00",
+          "published_date": "2013-11-16",
+          "observed_at": "2026-12-12T18:11:26.823+08:00",
+          "duration": 456,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/8f4ae9598487c999f12dfc3461d1621181e9b6b9.jpg",
+          "metrics": {
+            "view": 43665,
+            "reply": 74,
+            "danmaku": 598,
+            "favorite": 581,
+            "coin": 92,
+            "like": 174,
+            "share": 588
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.26,
+            "C": 0.05,
+            "D": 0.61,
+            "viewTerm": 43665,
+            "replyTerm": 962,
+            "coinTerm": 92,
+            "favoriteTerm": 29.05,
+            "rawScore": 27296.31
+          }
+        },
+        {
+          "rank": 0,
+          "score": 27107,
+          "bvid": "BV1oh5dzzEsU",
+          "aid": 114382830831280,
+          "title": "EVE Online欧服PVPGANK 高安货舰惨案 受害者视角",
+          "short_title": "EVE Online欧服PVPGANK 高安货舰惨案 …",
+          "author": "高安幼稚园",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "哪怕是苍蝇，通过尤达玛都得被强暴队扒一层皮，EVE的经典玩法之高安强暴。",
+          "tags": [
+            "欧服",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1oh5dzzEsU/",
+          "published_at": "2025-04-23T01:48:23.000+08:00",
+          "published_date": "2025-04-23",
+          "observed_at": "2026-12-12T18:12:09.790+08:00",
+          "duration": 263,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/2e8e036da5e2c3984a46fe351d52f93964d40e23.jpg",
+          "metrics": {
+            "view": 45339,
+            "reply": 371,
+            "danmaku": 148,
+            "favorite": 147,
+            "coin": 10,
+            "like": 274,
+            "share": 296
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.2,
+            "D": 0.585,
+            "viewTerm": 45339,
+            "replyTerm": 927.5,
+            "coinTerm": 40,
+            "favoriteTerm": 29.4,
+            "rawScore": 27106.5
+          }
+        },
+        {
+          "rank": 0,
+          "score": 25847,
+          "bvid": "BV1kx411A7Qr",
+          "aid": 2054291,
+          "title": "This Is CEVE",
+          "short_title": "This Is CEVE",
+          "author": "chidey",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "EVE国服玩家语音名场面的合集",
+          "tags": [
+            "国服",
+            "联盟往事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1kx411A7Qr/",
+          "published_at": "2015-02-27T16:06:47.000+08:00",
+          "published_date": "2015-02-27",
+          "observed_at": "2026-12-12T18:12:18.805+08:00",
+          "duration": 304,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/67da07fa33edf6553d84fe79cd6de63febb9c917.jpg",
+          "metrics": {
+            "view": 39499,
+            "reply": 141,
+            "danmaku": 425,
+            "favorite": 948,
+            "coin": 296,
+            "like": 167,
+            "share": 344
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.44,
+            "C": 0.08,
+            "D": 0.599,
+            "viewTerm": 39499,
+            "replyTerm": 3102,
+            "coinTerm": 473.6,
+            "favoriteTerm": 75.84,
+            "rawScore": 25847.11
+          }
+        },
+        {
+          "rank": 0,
+          "score": 25544,
+          "bvid": "BV1wb411P76h",
+          "aid": 35020359,
+          "title": "《EVE》打架时洞塌了怎么办？在线等，挺急的。",
+          "short_title": "《EVE》打架时洞塌了怎么办？在线等，挺急的。",
+          "author": "一捆烂胶带",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "EVE名场面之洞难了。",
+          "tags": [
+            "端游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1wb411P76h/",
+          "published_at": "2018-11-01T00:51:05.000+08:00",
+          "published_date": "2018-11-01",
+          "observed_at": "2026-12-12T18:12:48.825+08:00",
+          "duration": 563,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/de77095e24dd0fad4c4660b94992b6b4a15c3692.png",
+          "metrics": {
+            "view": 44382,
+            "reply": 181,
+            "danmaku": 230,
+            "favorite": 187,
+            "coin": 83,
+            "like": 322,
+            "share": 80
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.1,
+            "D": 0.564,
+            "viewTerm": 44382,
+            "replyTerm": 724,
+            "coinTerm": 166,
+            "favoriteTerm": 18.7,
+            "rawScore": 25543.95
+          }
+        },
+        {
+          "rank": 0,
+          "score": 22986,
+          "bvid": "BV1qH4y1U79C",
+          "aid": 961520849,
+          "title": "EVE 2023年最大规模会战 HED铁壁攻防战 电影级录像",
+          "short_title": "EVE 2023年最大规模会战 HED铁壁攻防战 电影…",
+          "author": "快乐的西红柿",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "标题已经介绍了视频的内容。",
+          "tags": [
+            "国服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1qH4y1U79C/",
+          "published_at": "2023-09-28T21:08:58.000+08:00",
+          "published_date": "2023-09-28",
+          "observed_at": "2026-12-12T18:12:31.012+08:00",
+          "duration": 857,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/52fa68ef6064bf8e4dc7253e308bbe8c1629bffe.jpg",
+          "metrics": {
+            "view": 35692,
+            "reply": 206,
+            "danmaku": 330,
+            "favorite": 347,
+            "coin": 237,
+            "like": 944,
+            "share": 238
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.19,
+            "C": 0.13,
+            "D": 0.6,
+            "viewTerm": 35692,
+            "replyTerm": 1957,
+            "coinTerm": 616.2,
+            "favoriteTerm": 45.11,
+            "rawScore": 22986.19
+          }
+        },
+        {
+          "rank": 0,
+          "score": 22428,
+          "bvid": "BV1Vg411j7Rn",
+          "aid": 504789457,
+          "title": "EVE手游星耀联邦对DFT自卫反击战千人会战",
+          "short_title": "EVE手游星耀联邦对DFT自卫反击战千人会战",
+          "author": "koko是koko",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "EVE手游难得一见的千人会战。",
+          "tags": [
+            "手游",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Vg411j7Rn/",
+          "published_at": "2021-08-13T12:32:25.000+08:00",
+          "published_date": "2021-08-13",
+          "observed_at": "2026-12-12T18:12:40.091+08:00",
+          "duration": 983,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/e2e8bdb740f8684cc7826e6cc1c5335d895818ec.jpg",
+          "metrics": {
+            "view": 33012,
+            "reply": 482,
+            "danmaku": 308,
+            "favorite": 89,
+            "coin": 98,
+            "like": 522,
+            "share": 494
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.35,
+            "D": 0.642,
+            "viewTerm": 33012,
+            "replyTerm": 1205,
+            "coinTerm": 686,
+            "favoriteTerm": 31.15,
+            "rawScore": 22427.72
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21963,
+          "bvid": "BV1eW41137i1",
+          "aid": 22893117,
+          "title": "【EVE欧服】N老板的黑历史,憋了半年在电脑,作死上传...",
+          "short_title": "【EVE欧服】N老板的黑历史,憋了半年在电脑,作死上传…",
+          "author": "Neciy",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "EVE名场面之泰坦把自己投出去了，空降1分30秒看N老板的黑历史。",
+          "tags": [
+            "欧服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1eW41137i1/",
+          "published_at": "2018-05-02T21:56:50.000+08:00",
+          "published_date": "2018-05-02",
+          "observed_at": "2026-12-12T18:11:40.964+08:00",
+          "duration": 129,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/81c668058fbc16cf80519a4d6f982a22dc98fd5d.jpg",
+          "metrics": {
+            "view": 47455,
+            "reply": 57,
+            "danmaku": 71,
+            "favorite": 390,
+            "coin": 134,
+            "like": 517,
+            "share": 297
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.18,
+            "C": 0.03,
+            "D": 0.457,
+            "viewTerm": 47455,
+            "replyTerm": 513,
+            "coinTerm": 80.4,
+            "favoriteTerm": 11.7,
+            "rawScore": 21963.47
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21794,
+          "bvid": "BV1r44y1M7Yp",
+          "aid": 979571181,
+          "title": "凛冬华人联盟逆境崛起，我们是真正的战斗民族！【EVE凛冬编年史1】",
+          "short_title": "凛冬华人联盟逆境崛起，我们是真正的战斗民族！【EVE凛…",
+          "author": "舰长白杉",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "舰长白杉讲述EVE凛冬编年史。",
+          "tags": [
+            "欧服",
+            "战役复盘"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1r44y1M7Yp/",
+          "published_at": "2022-03-07T10:03:03.000+08:00",
+          "published_date": "2022-03-07",
+          "observed_at": "2026-12-12T18:12:03.475+08:00",
+          "duration": 316,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/5abfd00e761c80fbaf047511a82c39478aefc3e3.jpg",
+          "metrics": {
+            "view": 37371,
+            "reply": 140,
+            "danmaku": 157,
+            "favorite": 407,
+            "coin": 527,
+            "like": 1128,
+            "share": 182
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.08,
+            "D": 0.543,
+            "viewTerm": 37371,
+            "replyTerm": 1890,
+            "coinTerm": 843.2,
+            "favoriteTerm": 32.56,
+            "rawScore": 21794.26
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21519,
+          "bvid": "BV1ca411m7Pt",
+          "aid": 210846620,
+          "title": "【EVE】《孤庸者》-馒头：AOM灭灯一周纪念",
+          "short_title": "【EVE】《孤庸者》-馒头：AOM灭灯一周纪念",
+          "author": "xxy1333",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "神仙填词，可爱小姐姐翻唱，欧服AOM灭灯一周年，这就是把AOM唤醒的下场。",
+          "tags": [
+            "欧服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ca411m7Pt/",
+          "published_at": "2022-01-19T20:18:23.000+08:00",
+          "published_date": "2022-01-19",
+          "observed_at": "2026-12-12T18:12:02.363+08:00",
+          "duration": 258,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/7efa6535f882d5f350f68e04d6ab135f38d215bf.jpg",
+          "metrics": {
+            "view": 21189,
+            "reply": 315,
+            "danmaku": 219,
+            "favorite": 523,
+            "coin": 1338,
+            "like": 1126,
+            "share": 498
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.47,
+            "C": 0.21,
+            "D": 0.627,
+            "viewTerm": 21189,
+            "replyTerm": 7402.5,
+            "coinTerm": 5619.6,
+            "favoriteTerm": 109.83,
+            "rawScore": 21519.22
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21429,
+          "bvid": "BV1nC4y1S7v5",
+          "aid": 792490697,
+          "title": "『  他們說要光復PIBC      哪怕付出一切  』",
+          "short_title": "『  他們說要光復PIBC      哪怕付出一切  』",
+          "author": "水星Tulpamancers",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "EVE那些名人名言的合集。",
+          "tags": [
+            "国服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1nC4y1S7v5/",
+          "published_at": "2023-12-17T15:02:42.000+08:00",
+          "published_date": "2023-12-17",
+          "observed_at": "2026-12-12T18:12:32.292+08:00",
+          "duration": 335,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/5cc3157305924e00903da2509c1ca26e64177a80.jpg",
+          "metrics": {
+            "view": 40526,
+            "reply": 172,
+            "danmaku": 23,
+            "favorite": 469,
+            "coin": 154,
+            "like": 814,
+            "share": 193
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.22,
+            "C": 0.1,
+            "D": 0.501,
+            "viewTerm": 40526,
+            "replyTerm": 1892,
+            "coinTerm": 308,
+            "favoriteTerm": 46.9,
+            "rawScore": 21429.22
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21296,
+          "bvid": "BV1n94y1f7BU",
+          "aid": 340099122,
+          "title": "EVE北风之刃：你这个纳迦法挺能修啊！纳迦法：给我仓电池，我觉得我还有救！03Z5-G",
+          "short_title": "EVE北风之刃：你这个纳迦法挺能修啊！纳迦法：给我仓电…",
+          "author": "EVE-北风之刃",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "纳迦法最硬的一集？",
+          "tags": [
+            "端游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1n94y1f7BU/",
+          "published_at": "2022-03-25T08:00:00.000+08:00",
+          "published_date": "2022-03-25",
+          "observed_at": "2026-12-12T18:12:52.787+08:00",
+          "duration": 215,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/336a0a79132cfece9d43e1183058010493932a0d.jpg",
+          "metrics": {
+            "view": 38695,
+            "reply": 193,
+            "danmaku": 91,
+            "favorite": 141,
+            "coin": 82,
+            "like": 564,
+            "share": 310
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.12,
+            "D": 0.538,
+            "viewTerm": 38695,
+            "replyTerm": 675.5,
+            "coinTerm": 196.8,
+            "favoriteTerm": 16.92,
+            "rawScore": 21296.31
+          }
+        },
+        {
+          "rank": 0,
+          "score": 20890,
+          "bvid": "BV1gF411x7LG",
+          "aid": 297419033,
+          "title": "【EVE】矿工的故事",
+          "short_title": "【EVE】矿工的故事",
+          "author": "翔鹤很凶很凶的",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "神仙填词，可爱小姐姐翻唱，根据真实事件改编，矿工玩家仿佛看到了自己。",
+          "tags": [
+            "端游",
+            "社区纪念"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1gF411x7LG/",
+          "published_at": "2022-03-21T23:04:16.000+08:00",
+          "published_date": "2022-03-21",
+          "observed_at": "2026-12-12T18:11:31.698+08:00",
+          "duration": 235,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/dbe6531c732dcaaa4ff076541d5ecc3619fb182e.jpg",
+          "metrics": {
+            "view": 32365,
+            "reply": 189,
+            "danmaku": 86,
+            "favorite": 518,
+            "coin": 1126,
+            "like": 1552,
+            "share": 394
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.41,
+            "C": 0.1,
+            "D": 0.542,
+            "viewTerm": 32365,
+            "replyTerm": 3874.5,
+            "coinTerm": 2252,
+            "favoriteTerm": 51.8,
+            "rawScore": 20890.47
+          }
+        },
+        {
+          "rank": 0,
+          "score": 20500,
+          "bvid": "BV1Gs411R7Ee",
+          "aid": 3535478,
+          "title": "【EVE】飞袖李为什么那么恨方向正北？",
+          "short_title": "【EVE】飞袖李为什么那么恨方向正北？",
+          "author": "巨舰大炮小圆脸",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "飞袖李和方向北的那些故事。",
+          "tags": [
+            "国服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Gs411R7Ee/",
+          "published_at": "2016-01-07T22:49:26.000+08:00",
+          "published_date": "2016-01-07",
+          "observed_at": "2026-12-12T18:12:20.910+08:00",
+          "duration": 402,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/4dcf78a5ee80c1566cc6fe3960c0101d6c1951d4.jpg",
+          "metrics": {
+            "view": 32523,
+            "reply": 138,
+            "danmaku": 244,
+            "favorite": 650,
+            "coin": 318,
+            "like": 400,
+            "share": 662
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.38,
+            "C": 0.09,
+            "D": 0.573,
+            "viewTerm": 32523,
+            "replyTerm": 2622,
+            "coinTerm": 572.4,
+            "favoriteTerm": 58.5,
+            "rawScore": 20499.59
+          }
+        },
+        {
+          "rank": 0,
+          "score": 20017,
+          "bvid": "BV1kL411T7BU",
+          "aid": 464288646,
+          "title": "【EVE欧服】\"泰坦不要觉得自己能抗\"",
+          "short_title": "【EVE欧服】\"泰坦不要觉得自己能抗\"",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "站长本人的黑历史。从此之后，老老实实用标配盾抗，别想着盾甲双抗。",
+          "tags": [
+            "欧服",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1kL411T7BU/",
+          "published_at": "2021-11-21T11:42:42.000+08:00",
+          "published_date": "2021-11-21",
+          "observed_at": "2026-12-12T18:12:00.346+08:00",
+          "duration": 2099,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/d8f68738fce3acb30c120cb6d62f908930b3ccf5.jpg",
+          "metrics": {
+            "view": 37424,
+            "reply": 81,
+            "danmaku": 177,
+            "favorite": 114,
+            "coin": 19,
+            "like": 351,
+            "share": 60
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.06,
+            "D": 0.531,
+            "viewTerm": 37424,
+            "replyTerm": 243,
+            "coinTerm": 22.8,
+            "favoriteTerm": 6.84,
+            "rawScore": 20016.92
+          }
+        },
+        {
+          "rank": 0,
+          "score": 19882,
+          "bvid": "BV1nM4y1N7WU",
+          "aid": 932017670,
+          "title": "【EVE手游】最强联盟3V的陨落，一出人性丑陋的舞台剧。",
+          "short_title": "【EVE手游】最强联盟3V的陨落，一出人性丑陋的舞台剧。",
+          "author": "TOTGOD2018",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "近45分钟讲手游3V的权力更迭。真·权力的游戏。",
+          "tags": [
+            "手游",
+            "联盟往事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1nM4y1N7WU/",
+          "published_at": "2021-08-04T12:22:25.000+08:00",
+          "published_date": "2021-08-04",
+          "observed_at": "2026-12-12T18:11:36.024+08:00",
+          "duration": 2692,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/9c7ea0f49bb4224ff2c4597f0fb8ee2c8a253256.jpg",
+          "metrics": {
+            "view": 32003,
+            "reply": 337,
+            "danmaku": 89,
+            "favorite": 141,
+            "coin": 120,
+            "like": 706,
+            "share": 261
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.25,
+            "D": 0.585,
+            "viewTerm": 32003,
+            "replyTerm": 1348,
+            "coinTerm": 600,
+            "favoriteTerm": 35.25,
+            "rawScore": 19881.96
+          }
+        },
+        {
+          "rank": 0,
+          "score": 19803,
+          "bvid": "BV1Xg41167bJ",
+          "aid": 514642068,
+          "title": "PIBC解散前夜",
+          "short_title": "PIBC解散前夜",
+          "author": "dvdeath",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "那个制霸国服8年的PIBC迎来了句号。",
+          "tags": [
+            "国服",
+            "联盟往事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Xg41167bJ/",
+          "published_at": "2022-08-18T21:30:50.000+08:00",
+          "published_date": "2022-08-18",
+          "observed_at": "2026-12-12T18:12:29.947+08:00",
+          "duration": 152,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/cf7c9d15d171a8dfd8445bfcc234b1bab4bb11b5.jpg",
+          "metrics": {
+            "view": 54065,
+            "reply": 39,
+            "danmaku": 5,
+            "favorite": 59,
+            "coin": 4,
+            "like": 218,
+            "share": 19
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.02,
+            "C": 0.02,
+            "D": 0.366,
+            "viewTerm": 54065,
+            "replyTerm": 39,
+            "coinTerm": 1.6,
+            "favoriteTerm": 1.18,
+            "rawScore": 19803.08
+          }
+        },
+        {
+          "rank": 0,
+          "score": 19540,
+          "bvid": "BV1dj411q75v",
+          "aid": 447720541,
+          "title": "【EVE】十年之期，我们是冠军！凛冬华人社区成立十周年微纪录片！",
+          "short_title": "【EVE】十年之期，我们是冠军！凛冬华人社区成立十周年…",
+          "author": "FRT-文华",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "文华出品，必属精品！凛冬华人社区10周年纪念视频，总结了从2013年到2023年的发展历程，走得再远，不忘来时路。",
+          "tags": [
+            "欧服",
+            "社区纪念"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1dj411q75v/",
+          "published_at": "2023-08-23T20:23:20.000+08:00",
+          "published_date": "2023-08-23",
+          "observed_at": "2026-12-12T18:11:37.005+08:00",
+          "duration": 550,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/1a5f7231f9de973dac75b2fe0cd48379431a7203.jpg",
+          "metrics": {
+            "view": 26328,
+            "reply": 263,
+            "danmaku": 95,
+            "favorite": 410,
+            "coin": 815,
+            "like": 1143,
+            "share": 215
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.34,
+            "C": 0.18,
+            "D": 0.578,
+            "viewTerm": 26328,
+            "replyTerm": 4471,
+            "coinTerm": 2934,
+            "favoriteTerm": 73.8,
+            "rawScore": 19540.33
+          }
+        },
+        {
+          "rank": 0,
+          "score": 19027,
+          "bvid": "BV1EW41197nY",
+          "aid": 29764123,
+          "title": "《EVE》傻妹妹战争，价值250亿eve史上最蛋疼的“特洛伊战争”",
+          "short_title": "《EVE》傻妹妹战争，价值250亿eve史上最蛋疼的“…",
+          "author": "eve你快递到了",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "EVE名场面之傻妹妹战争的原版录音。",
+          "tags": [
+            "国服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1EW41197nY/",
+          "published_at": "2018-08-20T13:14:57.000+08:00",
+          "published_date": "2018-08-20",
+          "observed_at": "2026-12-12T18:11:39.914+08:00",
+          "duration": 2095,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/41700708b2720d6283cd603ad13025551bad2441.jpg",
+          "metrics": {
+            "view": 34177,
+            "reply": 130,
+            "danmaku": 126,
+            "favorite": 345,
+            "coin": 104,
+            "like": 336,
+            "share": 445
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.19,
+            "C": 0.09,
+            "D": 0.534,
+            "viewTerm": 34177,
+            "replyTerm": 1235,
+            "coinTerm": 187.2,
+            "favoriteTerm": 31.05,
+            "rawScore": 19026.55
+          }
+        },
+        {
+          "rank": 0,
+          "score": 18207,
+          "bvid": "BV1wJ411i7pi",
+          "aid": 78121172,
+          "title": "【EVE欧服】goons50+大鱼团灭，泰坦救援视角",
+          "short_title": "【EVE欧服】goons50+大鱼团灭，泰坦救援视角",
+          "author": "Freak_03",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "那个多开大鱼挖矿最赚钱的年代，从这场救援就能瞥见大鱼挖矿的规模。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1wJ411i7pi/",
+          "published_at": "2019-12-05T13:58:43.000+08:00",
+          "published_date": "2019-12-05",
+          "observed_at": "2026-12-12T18:11:56.336+08:00",
+          "duration": 740,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/bd28426fed25195e434393fe248a2d6ed23fc17a.jpg",
+          "metrics": {
+            "view": 38354,
+            "reply": 26,
+            "danmaku": 113,
+            "favorite": 68,
+            "coin": 10,
+            "like": 172,
+            "share": 118
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.04,
+            "C": 0.02,
+            "D": 0.474,
+            "viewTerm": 38354,
+            "replyTerm": 52,
+            "coinTerm": 4,
+            "favoriteTerm": 1.36,
+            "rawScore": 18206.98
+          }
+        },
+        {
+          "rank": 0,
+          "score": 17283,
+          "bvid": "BV1Bb411B7KM",
+          "aid": 45243131,
+          "title": "19.3.3 宁静科莫多首杀!凛冬旗舰会战纪实【EVE欧服】【W.C凛冬华人社区】",
+          "short_title": "19.3.3 宁静科莫多首杀!凛冬旗舰会战纪实【EVE…",
+          "author": "EVE神崎",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "EVE欧服科莫多首杀，视频展示了凛冬舰队的第一视角，击杀科莫多的时候，语音一片欢呼。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Bb411B7KM/",
+          "published_at": "2019-03-03T17:29:30.000+08:00",
+          "published_date": "2019-03-03",
+          "observed_at": "2026-12-12T18:11:54.002+08:00",
+          "duration": 1484,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/d38ea325c244be4689973756b69390026b65dccf.jpg",
+          "metrics": {
+            "view": 24642,
+            "reply": 276,
+            "danmaku": 245,
+            "favorite": 194,
+            "coin": 232,
+            "like": 284,
+            "share": 202
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.15,
+            "C": 0.25,
+            "D": 0.619,
+            "viewTerm": 24642,
+            "replyTerm": 2070,
+            "coinTerm": 1160,
+            "favoriteTerm": 48.5,
+            "rawScore": 17282.79
+          }
+        },
+        {
+          "rank": 0,
+          "score": 17003,
+          "bvid": "BV1hpbp6oEkf",
+          "aid": 117222810848040,
+          "title": "空间站无法承受之重2之泰坦篇【EVE】",
+          "short_title": "空间站无法承受之重2之泰坦篇【EVE】",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "视觉摄影",
+          "summary": "女王的大棒。",
+          "tags": [
+            "空间站",
+            "泰坦"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1hpbp6oEkf/",
+          "published_at": "2026-09-06T18:00:00.000+08:00",
+          "published_date": "2026-09-06",
+          "observed_at": "2026-12-12T19:06:19.475+08:00",
+          "duration": 301,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/9eed1ff8f4bcfd78637fa5283d4ec71ec8c0bdfe.jpg",
+          "metrics": {
+            "view": 28990,
+            "reply": 92,
+            "danmaku": 241,
+            "favorite": 315,
+            "coin": 33,
+            "like": 500,
+            "share": 82
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.2,
+            "C": 0.08,
+            "D": 0.567,
+            "viewTerm": 28990,
+            "replyTerm": 920,
+            "coinTerm": 52.8,
+            "favoriteTerm": 25.2,
+            "rawScore": 17003.2
+          }
+        },
+        {
+          "rank": 0,
+          "score": 16750,
+          "bvid": "BV1w5411T7KW",
+          "aid": 461229672,
+          "title": "【EVE手游】你们被我一个人包围了！龙卷风单骑驱离shh 18人堵门队",
+          "short_title": "【EVE手游】你们被我一个人包围了！龙卷风单骑驱离sh…",
+          "author": "将宇宙握在手心",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "最有手法的一集。",
+          "tags": [
+            "手游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1w5411T7KW/",
+          "published_at": "2021-06-14T15:26:39.000+08:00",
+          "published_date": "2021-06-14",
+          "observed_at": "2026-12-12T18:12:39.111+08:00",
+          "duration": 179,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/a5dac9acddc29263f959b03bcb931c439344cd6d.jpg",
+          "metrics": {
+            "view": 29589,
+            "reply": 224,
+            "danmaku": 63,
+            "favorite": 77,
+            "coin": 33,
+            "like": 314,
+            "share": 379
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.19,
+            "D": 0.553,
+            "viewTerm": 29589,
+            "replyTerm": 560,
+            "coinTerm": 125.4,
+            "favoriteTerm": 14.63,
+            "rawScore": 16749.83
+          }
+        },
+        {
+          "rank": 0,
+          "score": 16530,
+          "bvid": "BV18Z421m7Ln",
+          "aid": 1150734597,
+          "title": "【EVE手游国际服】“看好了宝贝，超旗战是这样打的。”",
+          "short_title": "【EVE手游国际服】“看好了宝贝，超旗战是这样打的。”",
+          "author": "七海想当海王",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "画面高清高帧率，看得很舒服。",
+          "tags": [
+            "手游",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV18Z421m7Ln/",
+          "published_at": "2024-02-12T13:40:17.000+08:00",
+          "published_date": "2024-02-12",
+          "observed_at": "2026-12-12T18:12:46.607+08:00",
+          "duration": 290,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/ef4b6aedc42b5fb04d9c91336ee5f41c70b3323b.jpg",
+          "metrics": {
+            "view": 23572,
+            "reply": 322,
+            "danmaku": 116,
+            "favorite": 147,
+            "coin": 269,
+            "like": 479,
+            "share": 457
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.13,
+            "C": 0.3,
+            "D": 0.605,
+            "viewTerm": 23572,
+            "replyTerm": 2093,
+            "coinTerm": 1614,
+            "favoriteTerm": 44.1,
+            "rawScore": 16530.48
+          }
+        },
+        {
+          "rank": 0,
+          "score": 16061,
+          "bvid": "BV1PK411H71Q",
+          "aid": 498706361,
+          "title": "【EVE 无烬星河：致两万年后的华夏后裔】我们能从燕军/殷郡主题曲中解读出什么？",
+          "short_title": "【EVE 无烬星河：致两万年后的华夏后裔】我们能从燕军…",
+          "author": "南冥大鹏",
+          "platform": "手游",
+          "category": "科普攻略",
+          "summary": "EVE手游殷郡势力的深度分析。",
+          "tags": [
+            "手游",
+            "世界观"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1PK411H71Q/",
+          "published_at": "2020-07-05T13:52:18.000+08:00",
+          "published_date": "2020-07-05",
+          "observed_at": "2026-12-12T18:12:36.201+08:00",
+          "duration": 728,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/cae15937f45094249a2a75742053788e15010cc7.jpg",
+          "metrics": {
+            "view": 28735,
+            "reply": 122,
+            "danmaku": 118,
+            "favorite": 244,
+            "coin": 87,
+            "like": 688,
+            "share": 26
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.16,
+            "C": 0.1,
+            "D": 0.537,
+            "viewTerm": 28735,
+            "replyTerm": 976,
+            "coinTerm": 174,
+            "favoriteTerm": 24.4,
+            "rawScore": 16061.35
+          }
+        },
+        {
+          "rank": 0,
+          "score": 15952,
+          "bvid": "BV1Fd4y1m7hq",
+          "aid": 386732603,
+          "title": "【EVE】我在J5A星城看PIBC撤离超旗我比他们还难受",
+          "short_title": "【EVE】我在J5A星城看PIBC撤离超旗我比他们还难受",
+          "author": "高升不牢",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "高升播放量最高的一集。",
+          "tags": [
+            "国服",
+            "联盟往事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Fd4y1m7hq/",
+          "published_at": "2022-08-04T22:51:53.000+08:00",
+          "published_date": "2022-08-04",
+          "observed_at": "2026-12-12T18:12:28.934+08:00",
+          "duration": 589,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/5db5488fe3e66efdc7876305fdea6bb32ea4eb45.jpg",
+          "metrics": {
+            "view": 31418,
+            "reply": 150,
+            "danmaku": 20,
+            "favorite": 53,
+            "coin": 48,
+            "like": 194,
+            "share": 77
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.04,
+            "C": 0.12,
+            "D": 0.501,
+            "viewTerm": 31418,
+            "replyTerm": 300,
+            "coinTerm": 115.2,
+            "favoriteTerm": 6.36,
+            "rawScore": 15951.62
+          }
+        },
+        {
+          "rank": 0,
+          "score": 15459,
+          "bvid": "BV1PNpg6FEHH",
+          "aid": 117416352811820,
+          "title": "欧贝超旗泰坦战!征服者剧本!BBC大战FRT!最高画质!就在刚刚!拉面林首战立威!【EVE欧服】",
+          "short_title": "欧贝超旗泰坦战!征服者剧本!BBC大战FRT!最高画质…",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "站长本人记录的欧贝超旗战。为了赶上这场战役，6点下班，6:11就到家上号开录像了。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1PNpg6FEHH/",
+          "published_at": "2026-10-10T19:24:11.000+08:00",
+          "published_date": "2026-10-10",
+          "observed_at": "2026-12-12T18:12:13.695+08:00",
+          "duration": 210,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/255b6cd6af164b716d95c1e30920a3b708cd60ad.jpg",
+          "metrics": {
+            "view": 21739,
+            "reply": 350,
+            "danmaku": 164,
+            "favorite": 92,
+            "coin": 182,
+            "like": 297,
+            "share": 143
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.09,
+            "C": 0.37,
+            "D": 0.626,
+            "viewTerm": 21739,
+            "replyTerm": 1575,
+            "coinTerm": 1346.8,
+            "favoriteTerm": 34.04,
+            "rawScore": 15458.97
+          }
+        },
+        {
+          "rank": 0,
+          "score": 14881,
+          "bvid": "BV1tZHW6TEbS",
+          "aid": 117387395338455,
+          "title": "Eve手游全服首艘泰坦下水",
+          "short_title": "Eve手游全服首艘泰坦下水",
+          "author": "醒了不起的盖茨比x",
+          "platform": "手游",
+          "category": "视觉摄影",
+          "summary": "字越少，事越大，简介都在标题里。",
+          "tags": [
+            "手游",
+            "舰船下水"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1tZHW6TEbS/",
+          "published_at": "2026-10-05T16:49:32.000+08:00",
+          "published_date": "2026-10-05",
+          "observed_at": "2026-12-12T18:12:47.881+08:00",
+          "duration": 179,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/8e9050218808f46aa5b2a3901139df36dd968c96.jpg",
+          "metrics": {
+            "view": 24290,
+            "reply": 303,
+            "danmaku": 18,
+            "favorite": 104,
+            "coin": 94,
+            "like": 437,
+            "share": 359
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.29,
+            "D": 0.574,
+            "viewTerm": 24290,
+            "replyTerm": 1060.5,
+            "coinTerm": 545.2,
+            "favoriteTerm": 30.16,
+            "rawScore": 14881.44
+          }
+        },
+        {
+          "rank": 0,
+          "score": 14719,
+          "bvid": "BV1SG4y127tr",
+          "aid": 861944565,
+          "title": "EVE冥场面，“转火我爷爷的凤凰”",
+          "short_title": "EVE冥场面，“转火我爷爷的凤凰”",
+          "author": "仙阁百里",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "因为游戏ID诞生的又一个名场面。",
+          "tags": [
+            "端游",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1SG4y127tr/",
+          "published_at": "2022-12-31T00:06:35.000+08:00",
+          "published_date": "2022-12-31",
+          "observed_at": "2026-12-12T18:12:55.816+08:00",
+          "duration": 12,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/ac4c5655109a033df6f72cf04f062908c9a36ea6.jpg",
+          "metrics": {
+            "view": 39083,
+            "reply": 36,
+            "danmaku": 7,
+            "favorite": 146,
+            "coin": 55,
+            "like": 513,
+            "share": 277
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.02,
+            "D": 0.375,
+            "viewTerm": 39083,
+            "replyTerm": 144,
+            "coinTerm": 22,
+            "favoriteTerm": 2.92,
+            "rawScore": 14719.47
+          }
+        },
+        {
+          "rank": 0,
+          "score": 14554,
+          "bvid": "BV1xs411w7Bo",
+          "aid": 28236598,
+          "title": "【EVE】快报，网易确认代理EVE国服",
+          "short_title": "【EVE】快报，网易确认代理EVE国服",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "EVE开启网易时代。",
+          "tags": [
+            "国服",
+            "晨曦",
+            "网易",
+            "更换代理"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1xs411w7Bo/",
+          "published_at": "2018-08-01T11:51:15.000+08:00",
+          "published_date": "2018-08-01",
+          "observed_at": "2026-12-12T19:06:25.301+08:00",
+          "duration": 95,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/6a50156b6a3aecf71383d1a13e0ce9fab76642e7.jpg",
+          "metrics": {
+            "view": 21777,
+            "reply": 461,
+            "danmaku": 122,
+            "favorite": 52,
+            "coin": 27,
+            "like": 73,
+            "share": 140
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.03,
+            "C": 0.52,
+            "D": 0.639,
+            "viewTerm": 21777,
+            "replyTerm": 691.5,
+            "coinTerm": 280.8,
+            "favoriteTerm": 27.04,
+            "rawScore": 14554.08
+          }
+        },
+        {
+          "rank": 0,
+          "score": 14218,
+          "bvid": "BV143411g7aC",
+          "aid": 427419587,
+          "title": "【EVE手游】旗舰集结点的鄙视链",
+          "short_title": "【EVE手游】旗舰集结点的鄙视链",
+          "author": "David梁-",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "手游知名梗。",
+          "tags": [
+            "手游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV143411g7aC/",
+          "published_at": "2022-06-13T22:45:55.000+08:00",
+          "published_date": "2022-06-13",
+          "observed_at": "2026-12-12T18:12:44.705+08:00",
+          "duration": 137,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/c1ee5edbcb8f2e26f4dd520ac51da3244f6d9281.jpg",
+          "metrics": {
+            "view": 28413,
+            "reply": 56,
+            "danmaku": 95,
+            "favorite": 121,
+            "coin": 52,
+            "like": 546,
+            "share": 337
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.09,
+            "C": 0.05,
+            "D": 0.495,
+            "viewTerm": 28413,
+            "replyTerm": 252,
+            "coinTerm": 52,
+            "favoriteTerm": 6.05,
+            "rawScore": 14217.91
+          }
+        },
+        {
+          "rank": 0,
+          "score": 13426,
+          "bvid": "BV1A54y1z7f9",
+          "aid": 841153633,
+          "title": "N老板的指挥艺术1——脸扛炸弹",
+          "short_title": "N老板的指挥艺术1——脸扛炸弹",
+          "author": "狮子头喵",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "N老板带队名场面。",
+          "tags": [
+            "欧服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1A54y1z7f9/",
+          "published_at": "2020-06-30T21:11:35.000+08:00",
+          "published_date": "2020-06-30",
+          "observed_at": "2026-12-12T18:11:57.339+08:00",
+          "duration": 395,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/92c70925f88d35162830713c6ecec309aa145e15.jpg",
+          "metrics": {
+            "view": 29438,
+            "reply": 55,
+            "danmaku": 39,
+            "favorite": 141,
+            "coin": 49,
+            "like": 315,
+            "share": 80
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.1,
+            "C": 0.05,
+            "D": 0.451,
+            "viewTerm": 29438,
+            "replyTerm": 275,
+            "coinTerm": 49,
+            "favoriteTerm": 7.05,
+            "rawScore": 13425.84
+          }
+        },
+        {
+          "rank": 0,
+          "score": 13338,
+          "bvid": "BV1m8411V7MD",
+          "aid": 221219466,
+          "title": "EVE欧服4K FRT极限救大航现场语音版",
+          "short_title": "EVE欧服4K FRT极限救大航现场语音版",
+          "author": "RaysGames",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "11%结构存活的夜神，被打的只剩方向盘竟然极限救回来了，炸弹马立大功！",
+          "tags": [
+            "欧服",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1m8411V7MD/",
+          "published_at": "2022-12-13T23:42:46.000+08:00",
+          "published_date": "2022-12-13",
+          "observed_at": "2026-12-12T18:11:25.833+08:00",
+          "duration": 335,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/433072048175237864532be5616fb7907323add8.jpg",
+          "metrics": {
+            "view": 26500,
+            "reply": 69,
+            "danmaku": 81,
+            "favorite": 93,
+            "coin": 30,
+            "like": 218,
+            "share": 129
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.06,
+            "D": 0.498,
+            "viewTerm": 26500,
+            "replyTerm": 241.5,
+            "coinTerm": 36,
+            "favoriteTerm": 5.58,
+            "rawScore": 13337.97
+          }
+        },
+        {
+          "rank": 0,
+          "score": 13266,
+          "bvid": "BV1Ru411f759",
+          "aid": 505794967,
+          "title": "EVE手游国服反馒战役第一枪，300人vs1000人战胜馒军，元宇宙联盟首场胜利",
+          "short_title": "EVE手游国服反馒战役第一枪，300人vs1000人战…",
+          "author": "阿衣老莫",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "一场将决定EVE手游大局走势的战役。",
+          "tags": [
+            "手游",
+            "会战战报"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Ru411f759/",
+          "published_at": "2021-09-30T19:49:58.000+08:00",
+          "published_date": "2021-09-30",
+          "observed_at": "2026-12-12T18:12:41.786+08:00",
+          "duration": 551,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/497f25247c2a6782c2c6ada6ac1c0d06fd05dd9f.jpg",
+          "metrics": {
+            "view": 20939,
+            "reply": 265,
+            "danmaku": 93,
+            "favorite": 61,
+            "coin": 103,
+            "like": 355,
+            "share": 189
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.3,
+            "D": 0.593,
+            "viewTerm": 20939,
+            "replyTerm": 795,
+            "coinTerm": 618,
+            "favoriteTerm": 18.3,
+            "rawScore": 13265.59
+          }
+        },
+        {
+          "rank": 0,
+          "score": 12640,
+          "bvid": "BV1Sb411j73t",
+          "aid": 46952002,
+          "title": "阿瓦隆宣言!凛冬负责人Linkin HY发表战后总结【EVE欧服】【W.C凛冬华人社区】",
+          "short_title": "阿瓦隆宣言!凛冬负责人Linkin HY发表战后总结【…",
+          "author": "EVE神崎",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "回顾欧服凛冬华人社区的发展历程，Linkin HY发表了战后总结，讲到后面不禁让人泪目。",
+          "tags": [
+            "欧服",
+            "联盟会议"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Sb411j73t/",
+          "published_at": "2019-03-22T03:49:44.000+08:00",
+          "published_date": "2019-03-22",
+          "observed_at": "2026-12-12T18:11:55.368+08:00",
+          "duration": 237,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/d06aa5c3b3a9f70bfca5381d29d68f67c88662cf.jpg",
+          "metrics": {
+            "view": 20004,
+            "reply": 157,
+            "danmaku": 58,
+            "favorite": 265,
+            "coin": 321,
+            "like": 378,
+            "share": 269
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.16,
+            "D": 0.545,
+            "viewTerm": 20004,
+            "replyTerm": 2119.5,
+            "coinTerm": 1027.2,
+            "favoriteTerm": 42.4,
+            "rawScore": 12640.24
+          }
+        },
+        {
+          "rank": 0,
+          "score": 12321,
+          "bvid": "BV1MZ4y1S74K",
+          "aid": 380459441,
+          "title": "AOM(PIBC)回应FRT宣战【EVE欧服】【凛冬华人社区】",
+          "short_title": "AOM(PIBC)回应FRT宣战【EVE欧服】【凛冬华…",
+          "author": "EVE神崎",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "从此之后，欧服再也没有了AOM的星系。",
+          "tags": [
+            "欧服",
+            "联盟往事"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1MZ4y1S74K/",
+          "published_at": "2022-01-07T21:59:13.000+08:00",
+          "published_date": "2022-01-07",
+          "observed_at": "2026-12-12T18:12:01.364+08:00",
+          "duration": 416,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/037de9546f849ed55050ed2867949fac846d9655.jpg",
+          "metrics": {
+            "view": 24825,
+            "reply": 69,
+            "danmaku": 68,
+            "favorite": 47,
+            "coin": 18,
+            "like": 143,
+            "share": 42
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.04,
+            "C": 0.07,
+            "D": 0.493,
+            "viewTerm": 24825,
+            "replyTerm": 138,
+            "coinTerm": 25.2,
+            "favoriteTerm": 3.29,
+            "rawScore": 12320.8
+          }
+        },
+        {
+          "rank": 0,
+          "score": 12241,
+          "bvid": "BV1bs4y157D7",
+          "aid": 950733552,
+          "title": "【EVE手游国际服】“会战使用脉冲的情况下请确认你家有没有后勤。”",
+          "short_title": "【EVE手游国际服】“会战使用脉冲的情况下请确认你家有…",
+          "author": "七海想当海王",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "看这集的时候电容器没电了。",
+          "tags": [
+            "手游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1bs4y157D7/",
+          "published_at": "2023-03-09T15:23:19.000+08:00",
+          "published_date": "2023-03-09",
+          "observed_at": "2026-12-12T18:12:45.639+08:00",
+          "duration": 31,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/d3ce02ce43634d0a1ff54edccccbef2fd78909df.jpg",
+          "metrics": {
+            "view": 21593,
+            "reply": 138,
+            "danmaku": 114,
+            "favorite": 49,
+            "coin": 19,
+            "like": 326,
+            "share": 30
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.04,
+            "C": 0.16,
+            "D": 0.558,
+            "viewTerm": 21593,
+            "replyTerm": 276,
+            "coinTerm": 60.8,
+            "favoriteTerm": 7.84,
+            "rawScore": 12241.2
+          }
+        },
+        {
+          "rank": 0,
+          "score": 12050,
+          "bvid": "BV1jt9yBHEMR",
+          "aid": 116483237813062,
+          "title": "能死两次的星城诞生了！EVE异闻录+1 EVE欧服凛冬4H星城的诡异死法",
+          "short_title": "能死两次的星城诞生了！EVE异闻录+1 EVE欧服凛冬…",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "土豆服务器冒烟了。",
+          "tags": [
+            "欧服",
+            "凛冬",
+            "4-HWWF",
+            "星城"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1jt9yBHEMR/",
+          "published_at": "2026-04-29T00:20:48.000+08:00",
+          "published_date": "2026-04-29",
+          "observed_at": "2026-12-12T19:06:23.631+08:00",
+          "duration": 96,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/92dedff133220117e606545afdbd7b8add4ea0c4.jpg",
+          "metrics": {
+            "view": 23728,
+            "reply": 134,
+            "danmaku": 8,
+            "favorite": 59,
+            "coin": 45,
+            "like": 373,
+            "share": 42
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.14,
+            "D": 0.498,
+            "viewTerm": 23728,
+            "replyTerm": 335,
+            "coinTerm": 126,
+            "favoriteTerm": 8.26,
+            "rawScore": 12050.24
+          }
+        },
+        {
+          "rank": 0,
+          "score": 11061,
+          "bvid": "BV1zb411B7cR",
+          "aid": 45248148,
+          "title": "《转载》科摩多首杀 高清视角",
+          "short_title": "《转载》科摩多首杀 高清视角",
+          "author": "泰山神号",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "科莫多首杀的高清视角，泰坦舰队进场的时候太帅了！科莫多被杀的时候太惨了！",
+          "tags": [
+            "欧服",
+            "科莫多",
+            "科摩多",
+            "首杀"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1zb411B7cR/",
+          "published_at": "2019-03-03T17:51:51.000+08:00",
+          "published_date": "2019-03-03",
+          "observed_at": "2026-12-12T23:30:37.526+08:00",
+          "duration": 335,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/bfbe4907b60d0b19f8da9efec3e6c47fd7772ade.jpg",
+          "metrics": {
+            "view": 21402,
+            "reply": 51,
+            "danmaku": 80,
+            "favorite": 342,
+            "coin": 110,
+            "like": 319,
+            "share": 348
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.32,
+            "C": 0.05,
+            "D": 0.495,
+            "viewTerm": 21402,
+            "replyTerm": 816,
+            "coinTerm": 110,
+            "favoriteTerm": 17.1,
+            "rawScore": 11060.82
+          }
+        },
+        {
+          "rank": 0,
+          "score": 10421,
+          "bvid": "BV1Yt4y1r7GM",
+          "aid": 628534603,
+          "title": "【EVE欧服】N老板勒维亚坦生前最后影像",
+          "short_title": "【EVE欧服】N老板勒维亚坦生前最后影像",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "N老板名场面之“我的勒维亚坦呢？”",
+          "tags": [
+            "欧服",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Yt4y1r7GM/",
+          "published_at": "2021-01-10T18:42:46.000+08:00",
+          "published_date": "2021-01-10",
+          "observed_at": "2026-12-12T18:11:58.282+08:00",
+          "duration": 426,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/ba75f537bf54b72d26b2d2dcc5d4c229c6cfc73c.jpg",
+          "metrics": {
+            "view": 24881,
+            "reply": 18,
+            "danmaku": 41,
+            "favorite": 56,
+            "coin": 8,
+            "like": 183,
+            "share": 45
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.02,
+            "D": 0.418,
+            "viewTerm": 24881,
+            "replyTerm": 45,
+            "coinTerm": 3.2,
+            "favoriteTerm": 1.12,
+            "rawScore": 10420.87
+          }
+        },
+        {
+          "rank": 0,
+          "score": 8815,
+          "bvid": "BV1MAzoY1ENs",
+          "aid": 113576618494353,
+          "title": "1N-FJ8无畏炸弹【EVE欧服】",
+          "short_title": "1N-FJ8无畏炸弹【EVE欧服】",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "一场大鱼挖矿，无畏捕鱼，泰坦吃无畏，炸弹无畏吃泰坦，泰坦群吃炸弹无畏的标准EVE玩法。",
+          "tags": [
+            "欧服",
+            "1N-FJ8",
+            "无畏炸弹"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1MAzoY1ENs/",
+          "published_at": "2024-12-01T16:30:35.000+08:00",
+          "published_date": "2024-12-01",
+          "observed_at": "2026-12-12T23:30:39.113+08:00",
+          "duration": 878,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/0b4f6f3fafe914a7997cbc2893324e5e2a53463a.jpg",
+          "metrics": {
+            "view": 14279,
+            "reply": 121,
+            "danmaku": 118,
+            "favorite": 91,
+            "coin": 70,
+            "like": 158,
+            "share": 213
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.2,
+            "D": 0.576,
+            "viewTerm": 14279,
+            "replyTerm": 726,
+            "coinTerm": 280,
+            "favoriteTerm": 18.2,
+            "rawScore": 8814.64
+          }
+        },
+        {
+          "rank": 0,
+          "score": 8677,
+          "bvid": "BV1NS4y1f7ht",
+          "aid": 723131704,
+          "title": "原AOM星城陨落，掉落物品达20万亿【一鲸落，万物生】【EVE欧服】",
+          "short_title": "原AOM星城陨落，掉落物品达20万亿【一鲸落，万物生】…",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "馒头，GO F**K YOURSELF。",
+          "tags": [
+            "欧服",
+            "AOM",
+            "星城"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1NS4y1f7ht/",
+          "published_at": "2022-01-18T01:16:01.000+08:00",
+          "published_date": "2022-01-18",
+          "observed_at": "2026-12-12T23:30:38.323+08:00",
+          "duration": 253,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/62e2537e8a9a8216d8b2d25d3446aac5c744b469.jpg",
+          "metrics": {
+            "view": 14405,
+            "reply": 168,
+            "danmaku": 38,
+            "favorite": 62,
+            "coin": 69,
+            "like": 397,
+            "share": 87
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.27,
+            "D": 0.561,
+            "viewTerm": 14405,
+            "replyTerm": 672,
+            "coinTerm": 372.6,
+            "favoriteTerm": 16.74,
+            "rawScore": 8676.62
+          }
         }
       ],
       "works": [
@@ -3335,6 +6234,51 @@
         },
         {
           "rank": 71,
+          "score": 164058,
+          "bvid": "BV1vX6EYDEpw",
+          "aid": 113746638804549,
+          "title": "EVE欧服 “相当于损失13艘泰坦！！？” 2024年中国玩家损失最为惨重的一次战斗",
+          "short_title": "EVE欧服 “相当于损失13艘泰坦！！？” 2024年…",
+          "author": "银色汤勺",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "把战损换算成泰坦的价格，比单报一串游戏币数字更容易看懂。银色汤勺在元旦回看上一年一场重损。适合补看凛冬的败仗，和胜仗混剪换个视角。",
+          "tags": [
+            "欧服",
+            "会战战报"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1vX6EYDEpw/",
+          "published_at": "2025-01-01T15:00:00.000+08:00",
+          "published_date": "2025-01-01",
+          "observed_at": "2026-12-12T18:12:08.803+08:00",
+          "duration": 245,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/332ee9c840ba649b616f5aa346989275f0445ea5.jpg",
+          "metrics": {
+            "view": 286590,
+            "reply": 595,
+            "danmaku": 626,
+            "favorite": 862,
+            "coin": 842,
+            "like": 6007,
+            "share": 331
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.05,
+            "D": 0.566,
+            "viewTerm": 286590,
+            "replyTerm": 2380,
+            "coinTerm": 842,
+            "favoriteTerm": 43.1,
+            "rawScore": 164057.99
+          }
+        },
+        {
+          "rank": 72,
           "score": 159602,
           "bvid": "BV1px411W7UE",
           "aid": 12707875,
@@ -3380,7 +6324,7 @@
           }
         },
         {
-          "rank": 72,
+          "rank": 73,
           "score": 156070,
           "bvid": "BV1ojqPYMEep",
           "aid": 113621665323735,
@@ -3426,7 +6370,7 @@
           }
         },
         {
-          "rank": 73,
+          "rank": 74,
           "score": 154619,
           "bvid": "BV1pd4y1m7fa",
           "aid": 386845386,
@@ -3468,7 +6412,7 @@
           }
         },
         {
-          "rank": 74,
+          "rank": 75,
           "score": 152680,
           "bvid": "BV1ts411S7ZR",
           "aid": 2614634,
@@ -3514,7 +6458,52 @@
           }
         },
         {
-          "rank": 75,
+          "rank": 76,
+          "score": 150337,
+          "bvid": "BV1Jy4y1k7f6",
+          "aid": 797196526,
+          "title": "【手游EVE】据说EVE玩家听到这个闹铃没有起不来床的。",
+          "short_title": "【手游EVE】据说EVE玩家听到这个闹铃没有起不来床的。",
+          "author": "TOTGOD2018",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "游戏里，舰船的几层防御相继告急时，驾驶员会听见不同的警报。把爆船前最熟悉的几声警报做成闹铃。半分钟就能分出来，谁曾经在刷怪时打过瞌睡。",
+          "tags": [
+            "手游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Jy4y1k7f6/",
+          "published_at": "2020-09-29T01:39:07.000+08:00",
+          "published_date": "2020-09-29",
+          "observed_at": "2026-12-12T18:12:37.172+08:00",
+          "duration": 30,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/1918ad13186a9ae3dd5a2dfaa663f1528aaaaaa9.jpg",
+          "metrics": {
+            "view": 276893,
+            "reply": 429,
+            "danmaku": 396,
+            "favorite": 1890,
+            "coin": 636,
+            "like": 4556,
+            "share": 1945
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.14,
+            "C": 0.04,
+            "D": 0.536,
+            "viewTerm": 276893,
+            "replyTerm": 3003,
+            "coinTerm": 508.8,
+            "favoriteTerm": 75.6,
+            "rawScore": 150337.49
+          }
+        },
+        {
+          "rank": 77,
           "score": 148104,
           "bvid": "BV1r4421Z73U",
           "aid": 1756424086,
@@ -3556,7 +6545,7 @@
           }
         },
         {
-          "rank": 76,
+          "rank": 78,
           "score": 146594,
           "bvid": "BV1kF411h7SS",
           "aid": 294306655,
@@ -3598,7 +6587,7 @@
           }
         },
         {
-          "rank": 77,
+          "rank": 79,
           "score": 144722,
           "bvid": "BV1th41167Lr",
           "aid": 206614409,
@@ -3644,7 +6633,7 @@
           }
         },
         {
-          "rank": 78,
+          "rank": 80,
           "score": 144004,
           "bvid": "BV1tJ4m1T78k",
           "aid": 1255985620,
@@ -3690,7 +6679,7 @@
           }
         },
         {
-          "rank": 79,
+          "rank": 81,
           "score": 143517,
           "bvid": "BV1sm411B72H",
           "aid": 1903022996,
@@ -3736,7 +6725,7 @@
           }
         },
         {
-          "rank": 80,
+          "rank": 82,
           "score": 142031,
           "bvid": "BV1Yx411P783",
           "aid": 1695638,
@@ -3783,7 +6772,7 @@
           }
         },
         {
-          "rank": 81,
+          "rank": 83,
           "score": 141812,
           "bvid": "BV1QE41187xh",
           "aid": 73694627,
@@ -3825,7 +6814,7 @@
           }
         },
         {
-          "rank": 82,
+          "rank": 84,
           "score": 137525,
           "bvid": "BV1YHpFeMEHU",
           "aid": 113078452621274,
@@ -3867,7 +6856,7 @@
           }
         },
         {
-          "rank": 83,
+          "rank": 85,
           "score": 137339,
           "bvid": "BV15pCyBtEB4",
           "aid": 115553679182903,
@@ -3913,7 +6902,7 @@
           }
         },
         {
-          "rank": 84,
+          "rank": 86,
           "score": 135591,
           "bvid": "BV1244y1C7sQ",
           "aid": 974690909,
@@ -3959,7 +6948,7 @@
           }
         },
         {
-          "rank": 85,
+          "rank": 87,
           "score": 131801,
           "bvid": "BV1cG4y167et",
           "aid": 815037482,
@@ -4005,7 +6994,52 @@
           }
         },
         {
-          "rank": 86,
+          "rank": 88,
+          "score": 128552,
+          "bvid": "BV1hs411Z7hc",
+          "aid": 1036446,
+          "title": "[EVE] Titan Fall 鏖战49，超旗坟场，全程剪辑",
+          "short_title": "[EVE] Titan Fall 鏖战49，超旗坟场，…",
+          "author": "noroTo",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "国服49-U6U会战里，驾驶不同舰船的玩家看到的是完全不同的战场。看过《奥德赛黄昏》再切到无畏和万古的座舱，换个位置重看49那一夜。",
+          "tags": [
+            "国服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1hs411Z7hc/",
+          "published_at": "2014-03-31T07:43:12.000+08:00",
+          "published_date": "2014-03-31",
+          "observed_at": "2026-12-12T18:11:38.961+08:00",
+          "duration": 4720,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/87847d271df3edf9f588032599d583d965adc6ba.jpg",
+          "metrics": {
+            "view": 210832,
+            "reply": 249,
+            "danmaku": 1296,
+            "favorite": 2835,
+            "coin": 553,
+            "like": 1833,
+            "share": 1313
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.03,
+            "D": 0.599,
+            "viewTerm": 210832,
+            "replyTerm": 3361.5,
+            "coinTerm": 331.8,
+            "favoriteTerm": 85.05,
+            "rawScore": 128551.6
+          }
+        },
+        {
+          "rank": 89,
           "score": 127561,
           "bvid": "BV1qQ4y1A7DT",
           "aid": 710725618,
@@ -4047,7 +7081,7 @@
           }
         },
         {
-          "rank": 87,
+          "rank": 90,
           "score": 127231,
           "bvid": "BV1HiKpeuE6q",
           "aid": 113995344253853,
@@ -4093,7 +7127,7 @@
           }
         },
         {
-          "rank": 88,
+          "rank": 91,
           "score": 126580,
           "bvid": "BV1Zd4y1K75A",
           "aid": 344025188,
@@ -4135,7 +7169,7 @@
           }
         },
         {
-          "rank": 89,
+          "rank": 92,
           "score": 125824,
           "bvid": "BV1o14y1v7tK",
           "aid": 787347595,
@@ -4181,7 +7215,7 @@
           }
         },
         {
-          "rank": 90,
+          "rank": 93,
           "score": 124878,
           "bvid": "BV12unBzpEGU",
           "aid": 115287072442752,
@@ -4223,7 +7257,7 @@
           }
         },
         {
-          "rank": 91,
+          "rank": 94,
           "score": 124296,
           "bvid": "BV19s411D75w",
           "aid": 2338429,
@@ -4269,7 +7303,7 @@
           }
         },
         {
-          "rank": 92,
+          "rank": 95,
           "score": 124219,
           "bvid": "BV1UH4y1G7zv",
           "aid": 1053822257,
@@ -4311,7 +7345,7 @@
           }
         },
         {
-          "rank": 93,
+          "rank": 96,
           "score": 123171,
           "bvid": "BV1Ah4y1f7MY",
           "aid": 658393951,
@@ -4357,7 +7391,7 @@
           }
         },
         {
-          "rank": 94,
+          "rank": 97,
           "score": 122062,
           "bvid": "BV1HP411F7f4",
           "aid": 307405539,
@@ -4403,7 +7437,7 @@
           }
         },
         {
-          "rank": 95,
+          "rank": 98,
           "score": 121646,
           "bvid": "BV1xx411M7va",
           "aid": 15560188,
@@ -4445,7 +7479,7 @@
           }
         },
         {
-          "rank": 96,
+          "rank": 99,
           "score": 119202,
           "bvid": "BV1c64y1R73m",
           "aid": 758404659,
@@ -4487,7 +7521,7 @@
           }
         },
         {
-          "rank": 97,
+          "rank": 100,
           "score": 115585,
           "bvid": "BV1ux411t7iH",
           "aid": 13937876,
@@ -4533,7 +7567,54 @@
           }
         },
         {
-          "rank": 98,
+          "rank": 101,
+          "score": 113500,
+          "bvid": "BV1Gs411w7r3",
+          "aid": 28156224,
+          "title": "【EVE】稳了，世纪天成宣布于9月30日停止晨曦服务器运营，将更换新代理商",
+          "short_title": "【EVE】稳了，世纪天成宣布于9月30日停止晨曦服务器…",
+          "author": "星视寰宇",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "2018年7月31日，星视寰宇报道了世纪天成将于9月底停止运营晨曦的消息。想回顾国服代理交接的那段日子，可以接着看次日的网易代理快报。",
+          "tags": [
+            "国服",
+            "晨曦",
+            "世纪天成",
+            "更换代理"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Gs411w7r3/",
+          "published_at": "2018-07-31T12:14:03.000+08:00",
+          "published_date": "2018-07-31",
+          "observed_at": "2026-12-12T19:06:22.791+08:00",
+          "duration": 94,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/1a9ba18bb55896bc0e9a38e18ad8a16b637d30fa.jpg",
+          "metrics": {
+            "view": 194096,
+            "reply": 1043,
+            "danmaku": 131,
+            "favorite": 208,
+            "coin": 72,
+            "like": 381,
+            "share": 244
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.02,
+            "C": 0.13,
+            "D": 0.581,
+            "viewTerm": 194096,
+            "replyTerm": 1043,
+            "coinTerm": 187.2,
+            "favoriteTerm": 27.04,
+            "rawScore": 113500.23
+          }
+        },
+        {
+          "rank": 102,
           "score": 113323,
           "bvid": "BV12x411P7T7",
           "aid": 1734128,
@@ -4579,7 +7660,52 @@
           }
         },
         {
-          "rank": 99,
+          "rank": 103,
+          "score": 112532,
+          "bvid": "BV1V34y1372p",
+          "aid": 831818559,
+          "title": "指挥官：所有旗舰买保险！EVE华人联盟2000人会战",
+          "short_title": "指挥官：所有旗舰买保险！EVE华人联盟2000人会战",
+          "author": "银色汤勺",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "旗舰一旦沉没，驾驶员就得重新买船，保险能挽回一部分损失。会战还没开打，指挥先让旗舰买保险。银色汤勺按真实事件改编，切入点很有舰队味。",
+          "tags": [
+            "欧服",
+            "会战战报"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1V34y1372p/",
+          "published_at": "2023-10-06T17:34:16.000+08:00",
+          "published_date": "2023-10-06",
+          "observed_at": "2026-12-12T18:12:04.578+08:00",
+          "duration": 163,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/d8790f7374e1bb35a7d4b71730f55fb405e0cbf7.jpg",
+          "metrics": {
+            "view": 249924,
+            "reply": 184,
+            "danmaku": 71,
+            "favorite": 874,
+            "coin": 106,
+            "like": 6318,
+            "share": 159
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.02,
+            "D": 0.449,
+            "viewTerm": 249924,
+            "replyTerm": 644,
+            "coinTerm": 42.4,
+            "favoriteTerm": 17.48,
+            "rawScore": 112531.92
+          }
+        },
+        {
+          "rank": 104,
           "score": 111667,
           "bvid": "BV1rP411L7X2",
           "aid": 302039592,
@@ -4621,7 +7747,7 @@
           }
         },
         {
-          "rank": 100,
+          "rank": 105,
           "score": 110968,
           "bvid": "BV1pPjc67ELe",
           "aid": 116770279069308,
@@ -4667,7 +7793,7 @@
           }
         },
         {
-          "rank": 101,
+          "rank": 106,
           "score": 110949,
           "bvid": "BV1KX4y1P7zv",
           "aid": 716362013,
@@ -4713,7 +7839,7 @@
           }
         },
         {
-          "rank": 102,
+          "rank": 107,
           "score": 110918,
           "bvid": "BV1Zp411R7CK",
           "aid": 24043721,
@@ -4759,7 +7885,7 @@
           }
         },
         {
-          "rank": 103,
+          "rank": 108,
           "score": 110089,
           "bvid": "BV1kV411Y79k",
           "aid": 417137246,
@@ -4805,7 +7931,7 @@
           }
         },
         {
-          "rank": 104,
+          "rank": 109,
           "score": 108402,
           "bvid": "BV1Xp4y1S72Q",
           "aid": 968367627,
@@ -4851,7 +7977,7 @@
           }
         },
         {
-          "rank": 105,
+          "rank": 110,
           "score": 105612,
           "bvid": "BV13x411n7HK",
           "aid": 13135071,
@@ -4897,7 +8023,54 @@
           }
         },
         {
-          "rank": 106,
+          "rank": 111,
+          "score": 104063,
+          "bvid": "BV1t44y157ae",
+          "aid": 978109432,
+          "title": "在EVE当主权团就得跪着要饭？",
+          "short_title": "在EVE当主权团就得跪着要饭？",
+          "author": "CBIP伊同学",
+          "platform": "手游",
+          "category": "整活名场面",
+          "summary": "在 EVE 手游里，争夺星系控制权的军团还得想办法筹集军费。CBIP伊同学借《让子弹飞》的对白节奏，把军团管理谈钱时的尴尬做成了配音喜剧。",
+          "tags": [
+            "手游",
+            "主权团",
+            "绝地会战",
+            "搞笑配音"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1t44y157ae/",
+          "published_at": "2022-01-12T17:47:52.000+08:00",
+          "published_date": "2022-01-12",
+          "observed_at": "2026-12-12T19:06:17.843+08:00",
+          "duration": 348,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/d6a6cba900c0d7281f106d42383d575bab3347f9.jpg",
+          "metrics": {
+            "view": 149691,
+            "reply": 734,
+            "danmaku": 458,
+            "favorite": 2023,
+            "coin": 6572,
+            "like": 10388,
+            "share": 2102
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.42,
+            "C": 0.08,
+            "D": 0.592,
+            "viewTerm": 149691,
+            "replyTerm": 15414,
+            "coinTerm": 10515.2,
+            "favoriteTerm": 161.84,
+            "rawScore": 104062.97
+          }
+        },
+        {
+          "rank": 112,
           "score": 101685,
           "bvid": "BV1pq4y1W7dm",
           "aid": 546679905,
@@ -4939,7 +8112,7 @@
           }
         },
         {
-          "rank": 107,
+          "rank": 113,
           "score": 100010,
           "bvid": "BV1Dx411z7ZR",
           "aid": 12058258,
@@ -4985,7 +8158,52 @@
           }
         },
         {
-          "rank": 108,
+          "rank": 114,
+          "score": 99597,
+          "bvid": "BV1rb411S7uz",
+          "aid": 43168459,
+          "title": "【EVE】这是一个普通的吃鱼。。。卧槽夜神！卧槽泰坦！卧槽波色！算了算了。。告辞！",
+          "short_title": "【EVE】这是一个普通的吃鱼。。。卧槽夜神！卧槽泰坦！…",
+          "author": "梦之天籁",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "玩家把出门找落单目标叫做“吃鱼”，但猎物也可能叫来援军。出门吃鱼遇上超旗反抓，跟过收割队的人很容易听懂为什么前后语气差这么多。",
+          "tags": [
+            "端游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1rb411S7uz/",
+          "published_at": "2019-02-11T03:46:26.000+08:00",
+          "published_date": "2019-02-11",
+          "observed_at": "2026-12-12T18:12:49.766+08:00",
+          "duration": 538,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/66915dd0e7d50bfeba8e240a4b212c4ca271afba.jpg",
+          "metrics": {
+            "view": 182840,
+            "reply": 89,
+            "danmaku": 634,
+            "favorite": 407,
+            "coin": 84,
+            "like": 1260,
+            "share": 339
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.05,
+            "C": 0.01,
+            "D": 0.544,
+            "viewTerm": 182840,
+            "replyTerm": 222.5,
+            "coinTerm": 16.8,
+            "favoriteTerm": 4.07,
+            "rawScore": 99597.35
+          }
+        },
+        {
+          "rank": 115,
           "score": 98227,
           "bvid": "BV1T24y1q7sa",
           "aid": 693998208,
@@ -5031,7 +8249,7 @@
           }
         },
         {
-          "rank": 109,
+          "rank": 116,
           "score": 97896,
           "bvid": "BV1Zt411d7yo",
           "aid": 34163502,
@@ -5073,7 +8291,7 @@
           }
         },
         {
-          "rank": 110,
+          "rank": 117,
           "score": 96571,
           "bvid": "BV1yx411u7Pq",
           "aid": 15289803,
@@ -5119,7 +8337,7 @@
           }
         },
         {
-          "rank": 111,
+          "rank": 118,
           "score": 95991,
           "bvid": "BV1hFxvzhEFk",
           "aid": 115337236454218,
@@ -5165,7 +8383,7 @@
           }
         },
         {
-          "rank": 112,
+          "rank": 119,
           "score": 95492,
           "bvid": "BV1KF411P7CB",
           "aid": 301668090,
@@ -5207,7 +8425,7 @@
           }
         },
         {
-          "rank": 113,
+          "rank": 120,
           "score": 92960,
           "bvid": "BV1CG411P7d9",
           "aid": 433921635,
@@ -5253,7 +8471,7 @@
           }
         },
         {
-          "rank": 114,
+          "rank": 121,
           "score": 92260,
           "bvid": "BV1SE411R73i",
           "aid": 69454610,
@@ -5298,7 +8516,52 @@
           }
         },
         {
-          "rank": 115,
+          "rank": 122,
+          "score": 91723,
+          "bvid": "BV1uY4y1N7iT",
+          "aid": 645704378,
+          "title": "【EVE】我的PIBC灭灯故事:《寄》---联盟寄了，那就开摆！",
+          "short_title": "【EVE】我的PIBC灭灯故事:《寄》---联盟寄了，…",
+          "author": "xxy1333",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "主权地图上，一个联盟的名字消失，玩家管这叫“灭灯”。把PIBC灭灯唱成一首团员自嘲的歌。配着《以爹之名》看，两个时期的玩家都拿馒头开了什么玩笑？",
+          "tags": [
+            "国服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1uY4y1N7iT/",
+          "published_at": "2022-09-19T00:42:47.000+08:00",
+          "published_date": "2022-09-19",
+          "observed_at": "2026-12-12T18:11:22.937+08:00",
+          "duration": 211,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/5e129b76f0a82c99f6669f810cc98df2ee637f41.jpg",
+          "metrics": {
+            "view": 148267,
+            "reply": 555,
+            "danmaku": 192,
+            "favorite": 2472,
+            "coin": 3892,
+            "like": 4469,
+            "share": 3080
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.41,
+            "C": 0.07,
+            "D": 0.555,
+            "viewTerm": 148267,
+            "replyTerm": 11377.5,
+            "coinTerm": 5448.8,
+            "favoriteTerm": 173.04,
+            "rawScore": 91722.82
+          }
+        },
+        {
+          "rank": 123,
           "score": 91228,
           "bvid": "BV11D4y1c7UC",
           "aid": 722601539,
@@ -5344,7 +8607,7 @@
           }
         },
         {
-          "rank": 116,
+          "rank": 124,
           "score": 90812,
           "bvid": "BV1qK411P7No",
           "aid": 499689138,
@@ -5390,7 +8653,7 @@
           }
         },
         {
-          "rank": 117,
+          "rank": 125,
           "score": 89917,
           "bvid": "BV1dn4y1d7bZ",
           "aid": 1054914019,
@@ -5436,7 +8699,7 @@
           }
         },
         {
-          "rank": 118,
+          "rank": 126,
           "score": 87192,
           "bvid": "BV1jd4y1X7zu",
           "aid": 387799366,
@@ -5482,7 +8745,7 @@
           }
         },
         {
-          "rank": 119,
+          "rank": 127,
           "score": 86890,
           "bvid": "BV1WA411M7DW",
           "aid": 331769350,
@@ -5528,7 +8791,7 @@
           }
         },
         {
-          "rank": 120,
+          "rank": 128,
           "score": 86848,
           "bvid": "BV1Nr4y1b7cA",
           "aid": 769048810,
@@ -5570,7 +8833,7 @@
           }
         },
         {
-          "rank": 121,
+          "rank": 129,
           "score": 80933,
           "bvid": "BV1JMQLY5Ekj",
           "aid": 114144577590349,
@@ -5616,7 +8879,7 @@
           }
         },
         {
-          "rank": 122,
+          "rank": 130,
           "score": 80816,
           "bvid": "BV1ni4y1g7vg",
           "aid": 541731957,
@@ -5662,7 +8925,7 @@
           }
         },
         {
-          "rank": 123,
+          "rank": 131,
           "score": 80553,
           "bvid": "BV1Y8zQBwEFD",
           "aid": 115954755378634,
@@ -5708,7 +8971,7 @@
           }
         },
         {
-          "rank": 124,
+          "rank": 132,
           "score": 80510,
           "bvid": "BV1VW411S7zt",
           "aid": 32640160,
@@ -5750,8 +9013,8 @@
           }
         },
         {
-          "rank": 125,
-          "score": 79763,
+          "rank": 133,
+          "score": 79790,
           "bvid": "BV1Ny4y1J7yi",
           "aid": 801742150,
           "title": "【EVE】卖家秀和买家秀",
@@ -5767,19 +9030,19 @@
           ],
           "meme_ref": null,
           "source_url": "https://www.bilibili.com/video/BV1Ny4y1J7yi/",
-          "published_at": "2021-02-10T15:36:12.000Z",
+          "published_at": "2021-02-10T23:36:12.000+08:00",
           "published_date": "2021-02-10",
-          "observed_at": "2026-12-08T20:29:28.107+08:00",
+          "observed_at": "2026-12-12T19:06:18.674+08:00",
           "duration": 73,
           "part_count": 1,
           "web_cover_url": "https://i2.hdslb.com/bfs/archive/916316cb9be7dc8ffaee067bbc963a1b5c4d3071.jpg",
           "metrics": {
-            "view": 170465,
+            "view": 170523,
             "reply": 149,
             "danmaku": 118,
             "favorite": 285,
             "coin": 76,
-            "like": 1687,
+            "like": 1688,
             "share": 170
           },
           "breakdown": {
@@ -5788,15 +9051,15 @@
             "B": 0.04,
             "C": 0.02,
             "D": 0.467,
-            "viewTerm": 170465,
+            "viewTerm": 170523,
             "replyTerm": 298,
             "coinTerm": 30.4,
             "favoriteTerm": 5.7,
-            "rawScore": 79763.18
+            "rawScore": 79790.27
           }
         },
         {
-          "rank": 126,
+          "rank": 134,
           "score": 78601,
           "bvid": "BV1mx41127zW",
           "aid": 10227992,
@@ -5842,7 +9105,7 @@
           }
         },
         {
-          "rank": 127,
+          "rank": 135,
           "score": 77985,
           "bvid": "BV1GT421r7m5",
           "aid": 1706460321,
@@ -5888,7 +9151,97 @@
           }
         },
         {
-          "rank": 128,
+          "rank": 136,
+          "score": 77397,
+          "bvid": "BV1Lt411K7ho",
+          "aid": 62410340,
+          "title": "《EVE》！抠脚萌新在刷怪的路上捡到一条泰坦",
+          "short_title": "《EVE》！抠脚萌新在刷怪的路上捡到一条泰坦",
+          "author": "矿丶宝鸽",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "一条泰坦往往要靠整个团队才能造出来，难怪这样的标题能让老玩家停下来。刷怪路上居然能捡到泰坦？留给喜欢翻老玩家奇遇短片的人，先别急着看评论区。",
+          "tags": [
+            "端游",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Lt411K7ho/",
+          "published_at": "2019-08-06T04:21:51.000+08:00",
+          "published_date": "2019-08-06",
+          "observed_at": "2026-12-12T18:12:50.756+08:00",
+          "duration": 77,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/415cdf25c8f86791068fff5bd0f9948f165f71d4.jpg",
+          "metrics": {
+            "view": 182458,
+            "reply": 76,
+            "danmaku": 84,
+            "favorite": 129,
+            "coin": 26,
+            "like": 983,
+            "share": 95
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.02,
+            "C": 0.01,
+            "D": 0.424,
+            "viewTerm": 182458,
+            "replyTerm": 76,
+            "coinTerm": 5.2,
+            "favoriteTerm": 1.29,
+            "rawScore": 77397.17
+          }
+        },
+        {
+          "rank": 137,
+          "score": 76437,
+          "bvid": "BV1Ft4y1V7eJ",
+          "aid": 983864190,
+          "title": "23个小时5843名玩家，带你领略宇宙决战的魅力！【EVE大战系列，49篇上】",
+          "short_title": "23个小时5843名玩家，带你领略宇宙决战的魅力！【E…",
+          "author": "舰长白杉",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "为什么那么多人会为一个星系死守一整夜？白杉的49上篇从2014年初的主权局势讲起。先补足战前背景，再进会战录像。",
+          "tags": [
+            "国服",
+            "战役复盘"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Ft4y1V7eJ/",
+          "published_at": "2022-07-25T16:49:23.000+08:00",
+          "published_date": "2022-07-25",
+          "observed_at": "2026-12-12T18:12:26.997+08:00",
+          "duration": 1370,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/72db0d1f8bffd9d4d36a08178f3ae98bc98941a9.jpg",
+          "metrics": {
+            "view": 123843,
+            "reply": 226,
+            "danmaku": 799,
+            "favorite": 1769,
+            "coin": 1832,
+            "like": 4409,
+            "share": 944
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.35,
+            "C": 0.04,
+            "D": 0.591,
+            "viewTerm": 123843,
+            "replyTerm": 3955,
+            "coinTerm": 1465.6,
+            "favoriteTerm": 70.76,
+            "rawScore": 76436.61
+          }
+        },
+        {
+          "rank": 138,
           "score": 76247,
           "bvid": "BV1bm411R7gf",
           "aid": 1901929038,
@@ -5934,7 +9287,7 @@
           }
         },
         {
-          "rank": 129,
+          "rank": 139,
           "score": 76044,
           "bvid": "BV1MH4y1K7S9",
           "aid": 1053043215,
@@ -5980,7 +9333,52 @@
           }
         },
         {
-          "rank": 130,
+          "rank": 140,
+          "score": 76020,
+          "bvid": "BV1zs411S7bk",
+          "aid": 2129666,
+          "title": "EVE 第一次世界碰撞  国服对欧服",
+          "short_title": "EVE 第一次世界碰撞  国服对欧服",
+          "author": "CopyLiu",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "平时分属两个服务器的队伍，难得有机会面对面比一场。国服参考消息直播间留下的两服对决全程。想给AT冠军那部配一段早年的赛事记忆，就选它。",
+          "tags": [
+            "跨服",
+            "赛事录像"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1zs411S7bk/",
+          "published_at": "2015-03-21T10:57:38.000+08:00",
+          "published_date": "2015-03-21",
+          "observed_at": "2026-12-12T18:12:34.261+08:00",
+          "duration": 6660,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/a1500b0df241d845c04b622c6964eb91bf815a49.png",
+          "metrics": {
+            "view": 122975,
+            "reply": 171,
+            "danmaku": 1133,
+            "favorite": 807,
+            "coin": 121,
+            "like": 105,
+            "share": 70
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.13,
+            "C": 0.04,
+            "D": 0.612,
+            "viewTerm": 122975,
+            "replyTerm": 1111.5,
+            "coinTerm": 96.8,
+            "favoriteTerm": 32.28,
+            "rawScore": 76019.93
+          }
+        },
+        {
+          "rank": 141,
           "score": 74116,
           "bvid": "BV1gHWVezEK8",
           "aid": 113004263768666,
@@ -6026,7 +9424,52 @@
           }
         },
         {
-          "rank": 131,
+          "rank": 142,
+          "score": 73819,
+          "bvid": "BV1Fs411Z7Eo",
+          "aid": 934736,
+          "title": "[1080P] EVE史上最大戰役一瞥",
+          "short_title": "[1080P] EVE史上最大戰役一瞥",
+          "author": "CopyLiu",
+          "platform": "端游",
+          "category": "会战史话",
+          "summary": "超旗是联盟最昂贵的一批大型战舰，平时很少这样集中出动。2014年一月底的B-R5RB影像，UP主注明为搬运。和同年国服49放在一起，看看两服当年的超旗规模。",
+          "tags": [
+            "欧服",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Fs411Z7Eo/",
+          "published_at": "2014-01-29T14:03:21.000+08:00",
+          "published_date": "2014-01-29",
+          "observed_at": "2026-12-12T18:11:53.085+08:00",
+          "duration": 276,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/a1cc5b50390bd0a92b127ac178d67b9a329c7d45.jpg",
+          "metrics": {
+            "view": 136264,
+            "reply": 70,
+            "danmaku": 517,
+            "favorite": 838,
+            "coin": 45,
+            "like": 206,
+            "share": 443
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.12,
+            "C": 0.01,
+            "D": 0.54,
+            "viewTerm": 136264,
+            "replyTerm": 420,
+            "coinTerm": 9,
+            "favoriteTerm": 8.38,
+            "rawScore": 73818.75
+          }
+        },
+        {
+          "rank": 143,
           "score": 72195,
           "bvid": "BV18CDSYsEWQ",
           "aid": 113440924438983,
@@ -6072,7 +9515,7 @@
           }
         },
         {
-          "rank": 132,
+          "rank": 144,
           "score": 70285,
           "bvid": "BV1xf4y1u7mV",
           "aid": 378979982,
@@ -6114,7 +9557,52 @@
           }
         },
         {
-          "rank": 133,
+          "rank": 145,
+          "score": 69403,
+          "bvid": "BV16b4y1m7Bh",
+          "aid": 632652183,
+          "title": "EVE手游国服第一次大型会战，最高达到三倍时间膨胀！",
+          "short_title": "EVE手游国服第一次大型会战，最高达到三倍时间膨胀！",
+          "author": "玉白的墨",
+          "platform": "手游",
+          "category": "会战史话",
+          "summary": "人多到服务器忙不过来，游戏里的每一秒也会被拉长。2021年手游国服开服当月的会战记录。想看当时玩家怎样熬过时间膨胀，可以从这部开始。",
+          "tags": [
+            "手游",
+            "会战实录"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV16b4y1m7Bh/",
+          "published_at": "2021-08-28T22:46:52.000+08:00",
+          "published_date": "2021-08-28",
+          "observed_at": "2026-12-12T18:11:34.707+08:00",
+          "duration": 1674,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/b496ba005a56b9018feb515ff47e5db9637e3390.jpg",
+          "metrics": {
+            "view": 131430,
+            "reply": 255,
+            "danmaku": 179,
+            "favorite": 495,
+            "coin": 1259,
+            "like": 1851,
+            "share": 333
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.14,
+            "C": 0.04,
+            "D": 0.517,
+            "viewTerm": 131430,
+            "replyTerm": 1785,
+            "coinTerm": 1007.2,
+            "favoriteTerm": 19.8,
+            "rawScore": 69403.11
+          }
+        },
+        {
+          "rank": 146,
           "score": 69064,
           "bvid": "BV14Q4y1Z7KD",
           "aid": 715230382,
@@ -6156,7 +9644,7 @@
           }
         },
         {
-          "rank": 134,
+          "rank": 147,
           "score": 68779,
           "bvid": "BV1LM4y1M7Cf",
           "aid": 931505954,
@@ -6198,7 +9686,7 @@
           }
         },
         {
-          "rank": 135,
+          "rank": 148,
           "score": 67232,
           "bvid": "BV1UikqYwE1z",
           "aid": 113695384408353,
@@ -6244,7 +9732,7 @@
           }
         },
         {
-          "rank": 136,
+          "rank": 149,
           "score": 66599,
           "bvid": "BV16F411S7sA",
           "aid": 275794612,
@@ -6291,7 +9779,7 @@
           }
         },
         {
-          "rank": 137,
+          "rank": 150,
           "score": 66445,
           "bvid": "BV1cJ411678v",
           "aid": 79457787,
@@ -6337,7 +9825,97 @@
           }
         },
         {
-          "rank": 138,
+          "rank": 151,
+          "score": 66367,
+          "bvid": "BV1ox411P7jY",
+          "aid": 1766007,
+          "title": "【EVE】摇修老李的蛋",
+          "short_title": "【EVE】摇修老李的蛋",
+          "author": "傲娇のSAMA",
+          "platform": "端游",
+          "category": "高燃语音",
+          "summary": "后勤舰能救队友的船，船炸了以后却只剩下逃生舱。老李和后勤的梗，标题用的是“摇修”。适合和梗知识解说分开看，先听当年的演绎。",
+          "tags": [
+            "国服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ox411P7jY/",
+          "published_at": "2014-12-02T08:44:12.000+08:00",
+          "published_date": "2014-12-02",
+          "observed_at": "2026-12-12T18:12:17.504+08:00",
+          "duration": 204,
+          "part_count": 2,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/d934a3340fa493b8c636849e3430c72163855044.png",
+          "metrics": {
+            "view": 149256,
+            "reply": 245,
+            "danmaku": 335,
+            "favorite": 2159,
+            "coin": 952,
+            "like": 2023,
+            "share": 2607
+          },
+          "breakdown": {
+            "P": 0.8,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.04,
+            "D": 0.535,
+            "viewTerm": 119404.8,
+            "replyTerm": 3797.5,
+            "coinTerm": 761.6,
+            "favoriteTerm": 86.36,
+            "rawScore": 66366.89
+          }
+        },
+        {
+          "rank": 152,
+          "score": 66278,
+          "bvid": "BV1eK4y1E7Dm",
+          "aid": 885197223,
+          "title": "EVE【谐星堂】之军用馒头《走不了的就撸》全程高能！",
+          "short_title": "EVE【谐星堂】之军用馒头《走不了的就撸》全程高能！",
+          "author": "EVE雷霆救兵",
+          "platform": "端游",
+          "category": "整活名场面",
+          "summary": "玩家把联盟指挥的临场喊话剪成节奏鲜明的歌，连口头禅都成了副歌。《以爹之名》听完还想再来一首，可以接谐星堂这版馒头语音鬼畜。",
+          "tags": [
+            "国服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1eK4y1E7Dm/",
+          "published_at": "2020-11-02T14:40:40.000+08:00",
+          "published_date": "2020-11-02",
+          "observed_at": "2026-12-12T18:12:24.918+08:00",
+          "duration": 155,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/a1689bb36c85441c07779c8198f73859bc69189b.jpg",
+          "metrics": {
+            "view": 131360,
+            "reply": 231,
+            "danmaku": 69,
+            "favorite": 1653,
+            "coin": 1711,
+            "like": 3095,
+            "share": 2478
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.04,
+            "D": 0.486,
+            "viewTerm": 131360,
+            "replyTerm": 3580.5,
+            "coinTerm": 1368.8,
+            "favoriteTerm": 66.12,
+            "rawScore": 66278.45
+          }
+        },
+        {
+          "rank": 153,
           "score": 65255,
           "bvid": "BV1WP4y1x7ik",
           "aid": 889616128,
@@ -6379,7 +9957,7 @@
           }
         },
         {
-          "rank": 139,
+          "rank": 154,
           "score": 64865,
           "bvid": "BV1J14y1J7xs",
           "aid": 775913053,
@@ -6425,7 +10003,7 @@
           }
         },
         {
-          "rank": 140,
+          "rank": 155,
           "score": 63510,
           "bvid": "BV1cw4m1U7qg",
           "aid": 1103277525,
@@ -6471,7 +10049,7 @@
           }
         },
         {
-          "rank": 141,
+          "rank": 156,
           "score": 63243,
           "bvid": "BV1HfjCzSEyT",
           "aid": 114589408695250,
@@ -6517,7 +10095,7 @@
           }
         },
         {
-          "rank": 142,
+          "rank": 157,
           "score": 62986,
           "bvid": "BV1j4411s7wG",
           "aid": 53526523,
@@ -6559,7 +10137,7 @@
           }
         },
         {
-          "rank": 143,
+          "rank": 158,
           "score": 62610,
           "bvid": "BV1y3411A7XZ",
           "aid": 426638113,
@@ -6605,7 +10183,7 @@
           }
         },
         {
-          "rank": 144,
+          "rank": 159,
           "score": 61831,
           "bvid": "BV16r4y1p7ep",
           "aid": 767965575,
@@ -6651,7 +10229,7 @@
           }
         },
         {
-          "rank": 145,
+          "rank": 160,
           "score": 61181,
           "bvid": "BV1p9BxYjEac",
           "aid": 113537124932452,
@@ -6697,7 +10275,7 @@
           }
         },
         {
-          "rank": 146,
+          "rank": 161,
           "score": 59390,
           "bvid": "BV1Ju41117PJ",
           "aid": 508388556,
@@ -6739,7 +10317,7 @@
           }
         },
         {
-          "rank": 147,
+          "rank": 162,
           "score": 58154,
           "bvid": "BV1REdJYoEk8",
           "aid": 114300672808232,
@@ -6785,7 +10363,7 @@
           }
         },
         {
-          "rank": 148,
+          "rank": 163,
           "score": 57482,
           "bvid": "BV1nt411X7vr",
           "aid": 37122703,
@@ -6831,7 +10409,7 @@
           }
         },
         {
-          "rank": 149,
+          "rank": 164,
           "score": 57185,
           "bvid": "BV1ys4y1a79K",
           "aid": 949412937,
@@ -6873,7 +10451,7 @@
           }
         },
         {
-          "rank": 150,
+          "rank": 165,
           "score": 56970,
           "bvid": "BV1hz4y1o7jp",
           "aid": 585018525,
@@ -6915,7 +10493,7 @@
           }
         },
         {
-          "rank": 151,
+          "rank": 166,
           "score": 56102,
           "bvid": "BV1geHSzfELZ",
           "aid": 115178960066533,
@@ -6961,7 +10539,7 @@
           }
         },
         {
-          "rank": 152,
+          "rank": 167,
           "score": 54483,
           "bvid": "BV1Hj411Q7k8",
           "aid": 445100016,
@@ -7003,7 +10581,7 @@
           }
         },
         {
-          "rank": 153,
+          "rank": 168,
           "score": 53636,
           "bvid": "BV1QJ4m1A7ck",
           "aid": 1254723720,
@@ -7049,7 +10627,7 @@
           }
         },
         {
-          "rank": 154,
+          "rank": 169,
           "score": 51508,
           "bvid": "BV1q1421k7qi",
           "aid": 1556067320,
@@ -7095,7 +10673,7 @@
           }
         },
         {
-          "rank": 155,
+          "rank": 170,
           "score": 50382,
           "bvid": "BV1jA411n7Pt",
           "aid": 329331272,
@@ -7141,7 +10719,7 @@
           }
         },
         {
-          "rank": 156,
+          "rank": 171,
           "score": 50105,
           "bvid": "BV1s64y1675E",
           "aid": 759420765,
@@ -7183,7 +10761,7 @@
           }
         },
         {
-          "rank": 157,
+          "rank": 172,
           "score": 49432,
           "bvid": "BV12t4y1S7if",
           "aid": 626995152,
@@ -7229,7 +10807,7 @@
           }
         },
         {
-          "rank": 158,
+          "rank": 173,
           "score": 48147,
           "bvid": "BV14s411L7g2",
           "aid": 25501226,
@@ -7275,7 +10853,7 @@
           }
         },
         {
-          "rank": 159,
+          "rank": 174,
           "score": 41589,
           "bvid": "BV12n4y1d7Xe",
           "aid": 1054917832,
@@ -7321,7 +10899,7 @@
           }
         },
         {
-          "rank": 160,
+          "rank": 175,
           "score": 34564,
           "bvid": "BV1EY411d77m",
           "aid": 263077083,
@@ -7367,7 +10945,7 @@
           }
         },
         {
-          "rank": 161,
+          "rank": 176,
           "score": 23685,
           "bvid": "BV1DW411H7Pf",
           "aid": 19129190,

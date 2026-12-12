@@ -164,6 +164,8 @@ function processIssue(issueDef, editorial, siteConfig) {
   const excludeSet = new Set([...(editorial.excluded_bvids || []), ...(issueDef.excluded_bvids || [])])
   const minimumViews = issueDef.minimum_views ?? 0
 
+  const picks = readJson(path.join(DATA_DIR, 'picks.json'))
+  const extras = []
   const valid = []
   const excluded = []
   let excludedLowViews = 0
@@ -207,11 +209,14 @@ function processIssue(issueDef, editorial, siteConfig) {
 
     try {
       rankWorks([candidate])
-      if (raw.view < minimumViews) {
+      const below = raw.view < minimumViews
+      if (below) {
         excludedLowViews++
-        continue
+        if (issueDef.metric_basis !== 'cumulative' || !picks[raw.bvid]) continue
+        if (raw.view <= 20000 && !note.pick_exception) continue
       }
-      valid.push({
+      const target = below ? extras : valid
+      target.push({
         ...candidate,
         platform,
         category,
@@ -237,7 +242,7 @@ function processIssue(issueDef, editorial, siteConfig) {
   const observedTimes = ranked.map((w) => w.observed_at).filter(Boolean).sort()
   const observedAt = currSnap.observed_at || observedTimes[observedTimes.length - 1] || beijingIso()
 
-  const works = ranked.map((w) => ({
+  const toCard = (w) => ({
     rank: w.rank,
     score: w.calc.score,
     bvid: w.bvid,
@@ -278,8 +283,8 @@ function processIssue(issueDef, editorial, siteConfig) {
       favoriteTerm: w.calc.favoriteTerm,
       rawScore: w.calc.rawScore,
     },
-  }))
-
+  })
+  const works = ranked.map(toCard)
   const pcCount = works.filter((w) => w.platform === '端游').length
   const mobileCount = works.filter((w) => w.platform === '手游').length
   const pendingCount = works.filter((w) => w.platform === '待核').length
@@ -324,6 +329,7 @@ function processIssue(issueDef, editorial, siteConfig) {
       skipped_invalid: skipped.length,
     },
     top_authors: topAuthors,
+    pick_extras: rankWorks(extras).map(w => ({ ...toCard(w), rank: 0, summary: picks[w.bvid] })),
     works,
   }
 

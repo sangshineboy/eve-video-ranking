@@ -195,7 +195,7 @@ export function WorkCard({
               <span
                 className={`font-mono-num px-1.5 py-0.5 text-[11px] sm:text-xs font-extrabold leading-none shadow-sm ${rankBadgeClass}`}
               >
-                #{String(work.rank).padStart(2, '0')}
+                {work.rank ? '#' + String(work.rank).padStart(2, '0') : '精选'}
               </span>
               {publishedMonth && (
                 <time
@@ -408,7 +408,7 @@ export function WorkCard({
           <div className="flex sm:flex-col items-baseline sm:items-center gap-1.5 sm:gap-0">
             <span className="font-mono-num text-[10px] tracking-widest text-slate-400">NO.</span>
             <span className={`font-mono-num text-3xl sm:text-4xl font-extrabold leading-none ${rankColor}`}>
-              {String(work.rank).padStart(2, '0')}
+              {work.rank ? String(work.rank).padStart(2, '0') : <span className="text-base">精选</span>}
             </span>
           </div>
           <div className="flex sm:flex-col items-center gap-1.5 sm:mt-1.5">
@@ -418,7 +418,7 @@ export function WorkCard({
               </span>
             )}
             <span className="font-mono-num text-[9px] tracking-wider text-slate-400 uppercase">
-              {work.rank <= 3 ? 'TOP 3' : 'RANKED'}
+              {!work.rank ? 'PICK' : work.rank <= 3 ? 'TOP 3' : 'RANKED'}
             </span>
           </div>
         </div>

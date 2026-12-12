@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Columns4, Filter, Grid3x3, LayoutGrid, Link2, List, Search, X } from 'lucide-react'
+import { ArrowRight, Columns4, Filter, Grid3x3, LayoutGrid, Link2, List, PenLine, Search, X } from 'lucide-react'
 import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
@@ -61,6 +61,8 @@ const VIEW_RANGES = [
   { value: '1m-up', label: '100万+', min: 1_000_000, max: Infinity },
   { value: '500k-1m', label: '50万~100万', min: 500_000, max: 1_000_000 },
   { value: '100k-500k', label: '10万~50万', min: 100_000, max: 500_000 },
+  { value: '20k-100k', label: '超过2万且不足10万', min: 20_001, max: 100_000 },
+  { value: 'up-to-20k', label: '2万及以下', min: 0, max: 20_001 },
 ] as const
 
 function readViewRange(value: string | null) {
@@ -77,7 +79,7 @@ function readInitialFilters(validCategories: Set<string>) {
     return {
       platform: p && VALID_PLATFORMS.has(p) ? p : ('全部' as PlatformFilter),
       category: c && validCategories.has(c) ? c : '全部',
-      sortBy: s && VALID_SORTS.has(s) ? s : ('score' as SortKey),
+      sortBy: s && VALID_SORTS.has(s) ? s : null,
       viewRange: readViewRange(sp.get('views')),
       query: q,
     }
@@ -85,7 +87,7 @@ function readInitialFilters(validCategories: Set<string>) {
     return {
       platform: '全部' as PlatformFilter,
       category: '全部',
-      sortBy: 'score' as SortKey,
+      sortBy: null,
       viewRange: VIEW_RANGES[0],
       query: '',
     }
@@ -115,13 +117,13 @@ export function RankingView({
       setSaved(false)
     }
   }
-  const authors = useMemo(() => [...new Set(issue.works.map(w => w.author))]
-    .sort((a, b) => a.localeCompare(b, 'zh-CN')), [issue])
-  const visible = useMemo(() => {
-    const works = issue.works.filter(w => !hidden.includes(w.author))
-    return all ? works : works.filter(w => reviews.has(w.bvid))
+  const scoped = useMemo(() => all ? issue.works :
+    [...issue.works, ...issue.pick_extras].filter(w => reviews.has(w.bvid))
       .map(w => ({ ...w, summary: reviews.get(w.bvid)! }))
-  }, [issue, all, hidden])
+      .sort((a, b) => b.score - a.score || a.bvid.localeCompare(b.bvid)), [issue, all])
+  const authors = useMemo(() => [...new Set(scoped.map(w => w.author))]
+    .sort((a, b) => a.localeCompare(b, 'zh-CN')), [scoped])
+  const visible = useMemo(() => scoped.filter(w => !hidden.includes(w.author)), [scoped, hidden])
   const pc = visible.filter(w => w.platform === '端游').length
   const categories = useMemo(
     () => ['全部', ...Array.from(new Set(issue.works.map((w) => w.category)))],
@@ -134,8 +136,10 @@ export function RankingView({
 
   const [platform, setPlatform] = useState<PlatformFilter>(initialFilters.platform)
   const [category, setCategory] = useState<string>(initialFilters.category)
-  const [sortBy, setSortBy] = useState<SortKey>(initialFilters.sortBy)
-  const [viewRange, setViewRange] = useState(initialFilters.viewRange)
+  const defaultSort = all ? 'score' : 'published_oldest'
+  const [sortOverride, setSortBy] = useState<SortKey | null>(initialFilters.sortBy)
+  const sortBy = sortOverride ?? defaultSort
+  const [viewRange, setViewRange] = useState(all && initialFilters.viewRange.max <= 100_000 ? VIEW_RANGES[0] : initialFilters.viewRange)
   const [preferredView, setPreferredView] = useState<ViewMode>(getInitialViewMode)
   const [gridLimit, setGridLimit] = useState(getGridLimit)
   const viewMode = preferredView === 'grid4' && gridLimit < 4
@@ -183,7 +187,7 @@ export function RankingView({
       if (all) sp.set('scope', 'all')
       if (platform !== '全部') sp.set('platform', platform)
       if (category !== '全部') sp.set('cat', category)
-      if (sortBy !== 'score') sp.set('sort', sortBy)
+      if (sortBy !== defaultSort) sp.set('sort', sortBy)
       if (viewRange.value !== 'all') sp.set('views', viewRange.value)
       if (query.trim()) sp.set('q', query.trim())
       const qs = sp.toString()
@@ -195,7 +199,7 @@ export function RankingView({
     } catch {
       // ignore history errors
     }
-  }, [all, platform, category, sortBy, viewRange, query])
+  }, [all, platform, category, sortBy, defaultSort, viewRange, query])
 
   const handleChangeViewMode = (mode: ViewMode) => {
     setPreferredView(mode)
@@ -261,7 +265,7 @@ export function RankingView({
     return list
   }, [visible, platform, category, sortBy, viewRange, query])
 
-  const isFiltered = platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== 'score' || query.trim() !== ''
+  const isFiltered = platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== defaultSort || query.trim() !== ''
 
   const handleSelectAuthor = (author: string) => {
     setQuery(author)
@@ -395,9 +399,13 @@ export function RankingView({
                 <div className="flex border border-sky-500/50">
                   {[false, true].map(mode => (
                     <button key={String(mode)} type="button" aria-pressed={all === mode}
-                      onClick={() => setAll(mode)}
+                      onClick={() => {
+                        if (mode && viewRange.max <= 100_000) setViewRange(VIEW_RANGES[0])
+                        if (mode !== all) setSortBy(null)
+                        setAll(mode)
+                      }}
                       className={`cursor-pointer px-4 py-2 text-sm font-bold ${all === mode ? 'bg-sky-700 text-white dark:bg-sky-400 dark:text-slate-950' : 'hover:bg-sky-500/10'}`}>
-                      {mode ? '查看全部' : '编辑精选'}
+                      {mode ? '热门总榜' : '编辑精选'}
                     </button>
                   ))}
                 </div>
@@ -420,9 +428,17 @@ export function RankingView({
                 </div>
               )}
               {!saved && <p role="alert">浏览器无法保存隐藏设置，本次修改仅在当前页面生效。</p>}
+              {!all && (
+                <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
+                  <span className="mr-2 inline-flex items-center gap-1 whitespace-nowrap bg-amber-400/15 px-2 align-middle text-xs font-bold leading-6 text-amber-900 dark:text-amber-300">
+                    <PenLine aria-hidden="true" className="size-3.5" />
+                    站长手选
+                  </span>
+                  这里的简介都是站长自己写的。想知道啥叫一股 AI 味儿？去隔壁「热门总榜」瞅瞅。
+                </p>
+              )}
               <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                {all ? '完整收录也包括入坑科普、泛游戏解说和官方宣传。' : '给 EVE 玩家的片单，精选会战实录、舰队语音、玩家整活和混剪。'}
-                卡片保留全榜原排名。
+                {all ? '总榜收录播放量达到 10 万的作品，也包括入坑科普和官方宣传。' : '从最早的投稿开始，回看两服会战、舰队语音和玩家整活。入榜作品保留总榜名次，其余标为「精选」。'}
               </p>
             </div>
             {/* Tactical Filter Toolbar */}
@@ -508,7 +524,7 @@ export function RankingView({
                       aria-label="播放量筛选"
                       className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                     >
-                      {VIEW_RANGES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                      {VIEW_RANGES.filter(r => !all || r.max > 100_000).map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                     </select>
 
                     <div ref={layoutControlsRef} className={`flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full ${dockedControlsTop !== null ? 'invisible' : ''}`}>
@@ -539,7 +555,7 @@ export function RankingView({
                     onClick={() => {
                       setPlatform('全部')
                       setCategory('全部')
-                      setSortBy('score')
+                      setSortBy(null)
                       setViewRange(VIEW_RANGES[0])
                       setQuery('')
                     }}

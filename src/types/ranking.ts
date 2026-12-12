@@ -86,6 +86,7 @@ export interface RankingIssue {
   intro: string
   stats: IssueStats
   top_authors: Array<{ name: string; count: number }>
+  pick_extras: RankedWork[]
   works: RankedWork[]
 }
 
