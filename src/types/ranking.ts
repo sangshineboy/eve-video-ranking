@@ -37,6 +37,7 @@ export interface RankedWork {
   title: string
   short_title: string
   author: string
+  server: string
   platform: Platform
   category: string
   summary: string

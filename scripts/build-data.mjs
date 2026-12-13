@@ -36,7 +36,7 @@ const GENERATED_OUT = path.join(ROOT, 'src', 'data', 'generated', 'ranking-data.
 
 const MISSING_GUIDE = '暂无导览，可直接观看原片。'
 
-const SHEET_WIDTHS = [6, 12, 8, 12, 15, 42, 16, 12, 6, 12, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 22, 42]
+const SHEET_WIDTHS = [6, 12, 8, 10, 12, 15, 42, 16, 12, 6, 12, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 22, 42]
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'))
@@ -52,6 +52,7 @@ function toSheetRows(list) {
     '名次',
     '综合得分',
     '平台',
+    '服区',
     '类型',
     'BV号',
     '标题',
@@ -77,6 +78,7 @@ function toSheetRows(list) {
     i + 1,
     w.score,
     w.platform,
+    w.server || '—',
     w.category,
     w.bvid,
     w.title,
@@ -251,6 +253,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     short_title: w.short_title,
     author: w.author || '未知 UP 主',
     platform: w.platform,
+    server: editorialWorks[w.bvid]?.server || '',
     category: w.category,
     summary: w.summary,
     tags: w.tags,
@@ -376,11 +379,11 @@ function processIssue(issueDef, editorial, siteConfig) {
     '',
     '## 总榜',
     '',
-    '| 名次 | 综合得分 | 平台 | 类型 | 标题 | UP主 | 发布日期 | 播放 | 评论 | 弹幕 | 收藏 | 投币 | 点赞 | 链接 |',
-    '| --- | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
+    '| 名次 | 综合得分 | 平台 | 服区 | 类型 | 标题 | UP主 | 发布日期 | 播放 | 评论 | 弹幕 | 收藏 | 投币 | 点赞 | 链接 |',
+    '| --- | ---: | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
     ...works.map(
       (w) =>
-        `| ${w.rank} | ${fmt(w.score)} | ${w.platform} | ${w.category} | ${w.title.replace(/\|/g, '\\|')} | ${w.author.replace(/\|/g, '\\|')} | ${w.published_date} | ${fmt(w.metrics.view)} | ${fmt(w.metrics.reply)} | ${fmt(w.metrics.danmaku)} | ${fmt(w.metrics.favorite)} | ${fmt(w.metrics.coin)} | ${fmt(w.metrics.like)} | [${w.bvid}](${w.source_url}) |`,
+        `| ${w.rank} | ${fmt(w.score)} | ${w.platform} | ${w.server || '—'} | ${w.category} | ${w.title.replace(/\|/g, '\\|')} | ${w.author.replace(/\|/g, '\\|')} | ${w.published_date} | ${fmt(w.metrics.view)} | ${fmt(w.metrics.reply)} | ${fmt(w.metrics.danmaku)} | ${fmt(w.metrics.favorite)} | ${fmt(w.metrics.coin)} | ${fmt(w.metrics.like)} | [${w.bvid}](${w.source_url}) |`,
     ),
     '',
   ]

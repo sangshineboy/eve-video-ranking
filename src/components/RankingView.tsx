@@ -54,6 +54,7 @@ function getInitialShowScore(): boolean {
   }
 }
 
+const SERVERS = ['国服', '欧服', '跨服', '国际服', '通用']
 const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
 const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date', 'published_oldest'])
 const VIEW_RANGES = [
@@ -73,11 +74,13 @@ function readInitialFilters(validCategories: Set<string>) {
   try {
     const sp = new URLSearchParams(window.location.search)
     const p = sp.get('platform') as PlatformFilter | null
+    const server = sp.get('server') || ''
     const c = sp.get('cat')
     const s = sp.get('sort') as SortKey | null
     const q = sp.get('q') || ''
     return {
       platform: p && VALID_PLATFORMS.has(p) ? p : ('全部' as PlatformFilter),
+      server: SERVERS.includes(server) ? server : '',
       category: c && validCategories.has(c) ? c : '全部',
       sortBy: s && VALID_SORTS.has(s) ? s : null,
       viewRange: readViewRange(sp.get('views')),
@@ -86,6 +89,7 @@ function readInitialFilters(validCategories: Set<string>) {
   } catch {
     return {
       platform: '全部' as PlatformFilter,
+      server: '',
       category: '全部',
       sortBy: null,
       viewRange: VIEW_RANGES[0],
@@ -117,10 +121,11 @@ export function RankingView({
       setSaved(false)
     }
   }
-  const scoped = useMemo(() => all ? issue.works :
+  const pickScoped = useMemo(() =>
     [...issue.works, ...issue.pick_extras].filter(w => reviews.has(w.bvid))
       .map(w => ({ ...w, summary: reviews.get(w.bvid)! }))
-      .sort((a, b) => b.score - a.score || a.bvid.localeCompare(b.bvid)), [issue, all])
+      .sort((a, b) => b.score - a.score || a.bvid.localeCompare(b.bvid)), [issue])
+  const scoped = all ? issue.works : pickScoped
   const authors = useMemo(() => [...new Set(scoped.map(w => w.author))]
     .sort((a, b) => a.localeCompare(b, 'zh-CN')), [scoped])
   const visible = useMemo(() => scoped.filter(w => !hidden.includes(w.author)), [scoped, hidden])
@@ -135,6 +140,13 @@ export function RankingView({
   )
 
   const [platform, setPlatform] = useState<PlatformFilter>(initialFilters.platform)
+  const [server, setServer] = useState(() => {
+    if (!initialFilters.server) return ''
+    const hasMatch = visible.some(
+      (w) => (initialFilters.platform === '全部' || w.platform === initialFilters.platform) && w.server === initialFilters.server,
+    )
+    return hasMatch ? initialFilters.server : ''
+  })
   const [category, setCategory] = useState<string>(initialFilters.category)
   const defaultSort = all ? 'score' : 'published_oldest'
   const [sortOverride, setSortBy] = useState<SortKey | null>(initialFilters.sortBy)
@@ -186,6 +198,7 @@ export function RankingView({
       const sp = new URLSearchParams()
       if (all) sp.set('scope', 'all')
       if (platform !== '全部') sp.set('platform', platform)
+      if (server) sp.set('server', server)
       if (category !== '全部') sp.set('cat', category)
       if (sortBy !== defaultSort) sp.set('sort', sortBy)
       if (viewRange.value !== 'all') sp.set('views', viewRange.value)
@@ -199,7 +212,7 @@ export function RankingView({
     } catch {
       // ignore history errors
     }
-  }, [all, platform, category, sortBy, defaultSort, viewRange, query])
+  }, [all, platform, server, category, sortBy, defaultSort, viewRange, query])
 
   const handleChangeViewMode = (mode: ViewMode) => {
     setPreferredView(mode)
@@ -234,14 +247,37 @@ export function RankingView({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const serverOptions = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const w of visible) {
+      if (platform !== '全部' && w.platform !== platform) continue
+      if (w.server) counts.set(w.server, (counts.get(w.server) ?? 0) + 1)
+    }
+    return SERVERS
+      .map((name) => ({ name, count: counts.get(name) ?? 0 }))
+      .filter(({ name, count }) => count > 0 || name === server)
+  }, [visible, platform, server])
+
+  const handleSelectPlatform = (nextPlatform: PlatformFilter) => {
+    setPlatform(nextPlatform)
+    if (
+      server &&
+      !visible.some((w) => (nextPlatform === '全部' || w.platform === nextPlatform) && w.server === server)
+    ) {
+      setServer('')
+    }
+  }
+
   const filteredWorks = useMemo(() => {
     const q = query.trim().toLowerCase()
     let list = visible.filter((w) => {
       if (platform !== '全部' && w.platform !== platform) return false
+      if (server && w.server !== server) return false
       if (category !== '全部' && w.category !== category) return false
       if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
       if (q) {
-        const hay = `${w.title} ${w.author} ${w.bvid} ${w.category} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
+        const serverText = w.server && w.server !== '未标注' ? w.server : ''
+        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
@@ -263,22 +299,22 @@ export function RankingView({
     }
 
     return list
-  }, [visible, platform, category, sortBy, viewRange, query])
+  }, [visible, platform, server, category, sortBy, viewRange, query])
 
-  const isFiltered = platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== defaultSort || query.trim() !== ''
+  const isFiltered = server !== '' || platform !== '全部' || category !== '全部' || viewRange.value !== 'all' || sortBy !== defaultSort || query.trim() !== ''
 
   const handleSelectAuthor = (author: string) => {
     setQuery(author)
     document.getElementById('ranking-main')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const layoutControls = (
+  const renderLayoutControls = (docked: boolean) => (
     <>
       <select
         aria-label="排序方式"
         value={sortBy}
         onChange={(e) => setSortBy(e.target.value as SortKey)}
-        className="min-h-7 shrink-0 border border-slate-300 bg-white px-1.5 text-xs text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+        className={`${docked ? 'py-[11px]' : 'py-[5px]'} shrink-0 border border-slate-300 bg-white px-1.5 text-xs leading-4 text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500`}
       >
         <option value="score">综合得分</option>
         <option value="view">按播放量</option>
@@ -289,7 +325,7 @@ export function RankingView({
         <option value="published_oldest">按最早投稿</option>
       </select>
       <div
-        className="inline-flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0"
+        className={`inline-flex ${docked ? 'h-10' : 'h-7'} items-stretch bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0`}
         role="group"
         aria-label="排布模式"
       >
@@ -298,7 +334,7 @@ export function RankingView({
           onClick={() => handleChangeViewMode('list')}
           aria-pressed={viewMode === 'list'}
           title="单排列表视图"
-          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'list'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -312,7 +348,7 @@ export function RankingView({
           onClick={() => handleChangeViewMode('grid')}
           aria-pressed={viewMode === 'grid'}
           title="双排卡片视图"
-          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'grid'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -326,7 +362,7 @@ export function RankingView({
           onClick={() => handleChangeViewMode('grid3')}
           aria-pressed={viewMode === 'grid3'}
           title="三排卡片视图（电脑端）"
-          className={`hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`hidden md:inline-flex items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'grid3'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -340,7 +376,7 @@ export function RankingView({
           onClick={() => handleChangeViewMode('grid4')}
           aria-pressed={viewMode === 'grid4'}
           title="四排卡片视图（宽屏）"
-          className={`hidden xl:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`hidden xl:inline-flex items-center gap-1 px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'grid4'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -350,7 +386,7 @@ export function RankingView({
           <span>四排</span>
         </button>
       </div>
-      <label className="inline-flex min-h-7 shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+      <label className={`inline-flex ${docked ? 'h-10' : 'h-7'} shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200`}>
         <input
           type="checkbox"
           checked={showScore}
@@ -401,7 +437,16 @@ export function RankingView({
                     <button key={String(mode)} type="button" aria-pressed={all === mode}
                       onClick={() => {
                         if (mode && viewRange.max <= 100_000) setViewRange(VIEW_RANGES[0])
-                        if (mode !== all) setSortBy(null)
+                        if (mode !== all) {
+                          setSortBy(null)
+                          if (server) {
+                            const nextScope = mode ? issue.works : pickScoped
+                            const hasMatch = nextScope.some(
+                              (w) => !hidden.includes(w.author) && (platform === '全部' || w.platform === platform) && w.server === server,
+                            )
+                            if (!hasMatch) setServer('')
+                          }
+                        }
                         setAll(mode)
                       }}
                       className={`cursor-pointer px-4 py-2 text-sm font-bold ${all === mode ? 'bg-sky-700 text-white dark:bg-sky-400 dark:text-slate-950' : 'hover:bg-sky-500/10'}`}>
@@ -450,7 +495,7 @@ export function RankingView({
                       <button
                         key={p}
                         type="button"
-                        onClick={() => setPlatform(p)}
+                        onClick={() => handleSelectPlatform(p)}
                         className={`flex-1 sm:flex-none whitespace-nowrap px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                           platform === p
                             ? 'bg-sky-600 text-white'
@@ -466,8 +511,22 @@ export function RankingView({
                     ))}
                   </div>
 
+                  <select
+                    aria-label="服区筛选"
+                    className="shrink-0 border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500"
+                    value={server}
+                    onChange={e => setServer(e.target.value)}
+                  >
+                    <option value="">全部服区</option>
+                    {serverOptions.map(({ name, count }) => (
+                      <option key={name} value={name}>
+                        {name === '国际服' ? '手游国际服' : name} ({count})
+                      </option>
+                    ))}
+                  </select>
+
                   {/* Search Input */}
-                  <div className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
+                  <div className="relative flex-1 min-w-[160px] w-full sm:min-w-[200px] sm:max-w-sm">
                     <Search aria-hidden="true" className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       ref={searchInputRef}
@@ -522,13 +581,13 @@ export function RankingView({
                       value={viewRange.value}
                       onChange={(event) => setViewRange(readViewRange(event.target.value))}
                       aria-label="播放量筛选"
-                      className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
+                      className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-2 py-[5px] text-xs leading-4 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                     >
                       {VIEW_RANGES.filter(r => !all || r.max > 100_000).map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                     </select>
 
                     <div ref={layoutControlsRef} className={`flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full ${dockedControlsTop !== null ? 'invisible' : ''}`}>
-                      {layoutControls}
+                      {renderLayoutControls(false)}
                     </div>
                   </div>
                 </div>
@@ -539,9 +598,9 @@ export function RankingView({
                 role="group"
                 aria-label="悬浮榜单显示选项"
                 style={{ top: dockedControlsTop }}
-                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950 [&_button]:min-h-9 [&_label]:min-h-10 [&_select]:min-h-10"
+                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950"
               >
-                {layoutControls}
+                {renderLayoutControls(true)}
               </div>
             )}
 
@@ -554,6 +613,7 @@ export function RankingView({
                     type="button"
                     onClick={() => {
                       setPlatform('全部')
+                      setServer('')
                       setCategory('全部')
                       setSortBy(null)
                       setViewRange(VIEW_RANGES[0])

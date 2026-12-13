@@ -106,6 +106,7 @@ export function WorkCard({
   onSelectAuthor,
 }: WorkCardProps) {
   const [openPanel, setOpenPanel] = useState<'score' | 'summary' | null>(null)
+  const serverLabel = work.server && work.server !== '未标注' ? work.server : ''
   const expanded = openPanel === 'score'
   const summaryExpanded = openPanel === 'summary'
   const togglePanel = (panel: 'score' | 'summary') => {
@@ -214,13 +215,14 @@ export function WorkCard({
           </div>
 
           <span
-            className={`pointer-events-none absolute top-1.5 right-1.5 z-30 px-1.5 py-0.5 text-[10px] font-bold leading-none shadow-sm ${
+            className={`pointer-events-none absolute top-1.5 right-1.5 z-30 px-1.5 py-0.5 text-[10px] font-bold leading-none whitespace-nowrap shadow-sm ${
               work.platform === '手游'
                 ? 'bg-amber-500/95 text-slate-950'
                 : 'bg-sky-600/95 text-white'
             }`}
           >
             {work.platform}
+            {serverLabel && <span className="hidden sm:inline">·{serverLabel}</span>}
           </span>
         </div>
 
@@ -460,7 +462,7 @@ export function WorkCard({
                     : 'border-sky-500/45 bg-sky-500/12 text-sky-700 dark:text-sky-300'
                 }`}
               >
-                {work.platform === '手游' ? '手游 · 无烬星河' : '端游 · EVE Online'}
+                {serverLabel ? `${work.platform} · ${serverLabel}` : work.platform}
               </span>
               <span className="px-2 py-0.5 text-[11px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
                 {work.category}
