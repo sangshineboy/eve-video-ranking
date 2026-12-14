@@ -113,6 +113,25 @@ export default function App({ page = 'ranking' }: AppProps) {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* 临时备案维护公告横幅：备案通过恢复上线后删除本段 */}
+      <div
+        role="status"
+        className="border-b border-amber-300/80 bg-amber-50 text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-100"
+      >
+        <div className="mx-auto flex max-w-7xl items-start justify-start gap-2 px-4 py-2 text-xs leading-relaxed sm:items-center sm:justify-center sm:gap-2.5 sm:px-6 sm:text-[13px] lg:px-8">
+          <span className="mt-0.5 shrink-0 rounded-full border border-amber-700/25 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-900 sm:mt-0 dark:border-amber-300/35 dark:bg-amber-400/20 dark:text-amber-200">
+            备案公告
+          </span>
+          <p className="min-w-0">
+            本站正在申请 ICP 备案，将于
+            <strong className="font-bold text-amber-950 dark:text-white">
+              今晚 24:00
+            </strong>
+            起暂停访问配合审核，取得备案号后立即恢复上线，感谢理解与等待。
+          </p>
+        </div>
+      </div>
+
       <Header
         site={dataset.site}
         activeTab={page}
