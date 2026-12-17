@@ -325,7 +325,7 @@
       "provenance": {
         "website": {
           "category": "整活名场面",
-          "summary": "这段玩家杂谈把一桩反复被翻出来的社区轶事当成趣闻讲。想感受 EVE 社区如何把人物经历讲成梗，可以去原片听作者怎么把几段经历串起来，其中的玄学说法属于节目效果。"
+          "summary": "这段玩家杂谈把一桩反复被翻出来的圈内轶事当成趣闻讲。想感受 EVE 圈子如何把人物经历讲成梗，可以去原片听作者怎么把几段经历串起来，其中的玄学说法属于节目效果。"
         }
       }
     },
@@ -485,7 +485,7 @@
       "provenance": {
         "website": {
           "category": "整活名场面",
-          "summary": "央视《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个社区梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。"
+          "summary": "央视《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个圈内梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。"
         }
       }
     },
@@ -812,7 +812,7 @@
   ],
   "copy": {
     "opening_subtitle": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
-    "outro_text": "数据快照归档于EVE 视频榜，点击标题前往 B 站支持原作者。"
+    "outro_text": "数据快照归档于星海漫游笔记 · 视频榜，点击标题前往 B 站支持原作者。"
   },
   "music": {
     "file": "audio/bgm.flac",
@@ -821,9 +821,9 @@
     "source_url": "https://www.bilibili.com/"
   },
   "branding": {
-    "producer": "EVE 视频榜",
-    "website_name": "EVE 视频榜",
-    "website_url": "https://tools.xn--eve-0i3e503eduh.top/",
+    "producer": "星海漫游笔记 · 视频榜",
+    "website_name": "星海漫游笔记 · 视频榜",
+    "website_url": "https://xn--eve-0i3e503eduh.top/",
     "update_schedule": "全历史累计榜不定期刷新"
   }
 }

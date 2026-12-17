@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Github } from 'lucide-react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { BackToRanking } from './components/BackToRanking'
@@ -9,43 +10,24 @@ import { InsightsView } from './components/InsightsView'
 import { FriendLinksView } from './components/FriendLinksView'
 import { FriendLinksDialog } from './components/FriendLinksDialog'
 import { SiteNotices } from './components/SiteNotices'
+import { WelcomeNoticeModal } from './components/WelcomeNoticeModal'
+import {
+  BRAND_NAME,
+  ICP_NUMBER,
+  ICP_URL,
+  NOTICE_VERSION,
+  PUBLIC_SECURITY_NUMBER,
+  PUBLIC_SECURITY_URL,
+  SITE_NAME,
+  STORAGE_KEY,
+} from './config/siteCompliance'
 import {
   applyThemeToDocument,
   readSyncedTheme,
   subscribeThemeSync,
   writeSyncedTheme,
 } from './utils/theme'
-
-declare const __RELEASE__: { version: string, build: number }
-
-function SiteVersion({ root }: { root: string }) {
-  const { version, build } = __RELEASE__
-  const [status, setStatus] = useState('检查中')
-  useEffect(() => {
-    if (import.meta.env.DEV) return
-    async function check() {
-      try {
-        const response = await fetch(root + 'version.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
-        if (!response.ok) throw new Error()
-        const remote = await response.json()
-        if (!Number.isFinite(remote.build) || typeof remote.version !== 'string') throw new Error()
-        setStatus(remote.build === build && remote.version === version ? '已是最新版' : '部署已变更，刷新页面')
-      } catch {
-        setStatus('无法检查更新')
-      }
-    }
-    void check()
-    window.addEventListener('focus', check)
-    return () => window.removeEventListener('focus', check)
-  }, [root, build, version])
-  return (
-    <div className="mt-2 text-right text-xs text-slate-500 dark:text-slate-400" title={new Date(build).toLocaleString('zh-CN')}>
-      网站 v{version} · {import.meta.env.DEV ? '开发预览' : status.startsWith('部署')
-        ? <button className="cursor-pointer text-sky-500 underline" onClick={() => location.reload()}>{status}</button>
-        : status}
-    </div>
-  )
-}
+import { useScrollRestoration } from './utils/scrollRestore'
 
 const dataset = rawDataset as RankingDataset
 
@@ -54,14 +36,29 @@ interface AppProps {
 }
 
 export default function App({ page = 'ranking' }: AppProps) {
+  useScrollRestoration()
   const [theme, setTheme] = useState<ThemeMode>(readSyncedTheme)
+  const [showWelcomeNotice, setShowWelcomeNotice] = useState(() => {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) !== NOTICE_VERSION
+    } catch {
+      return true
+    }
+  })
   const friendLinksDialog = useRef<HTMLDialogElement>(null)
   const openFriendLinks = () => friendLinksDialog.current?.showModal()
 
+  const acceptWelcomeNotice = () => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, NOTICE_VERSION)
+    } catch {
+      // The notice still closes for the current visit when storage is blocked.
+    }
+    setShowWelcomeNotice(false)
+  }
+
   const currentIssue = dataset.issues[0]
   const friendLinks = dataset.site.friend_links || []
-  const repositoryUrl = dataset.site.github_url?.replace(/\/$/, '')
-  const feedbackHref = repositoryUrl && `${repositoryUrl}/issues/new`
 
   const rootPrefix = page === 'ranking' ? './' : '../'
   const pageHrefs: Record<NavTab, string> = {
@@ -92,13 +89,13 @@ export default function App({ page = 'ranking' }: AppProps) {
 
   useEffect(() => {
     if (page === 'rules') {
-      document.title = `计分规则 · ${dataset.site.site_name}`
+      document.title = `计分规则 · ${SITE_NAME}`
     } else if (page === 'insights') {
-      document.title = `榜单观察 · ${dataset.site.site_name}`
+      document.title = `榜单观察 · ${SITE_NAME}`
     } else if (page === 'links') {
-      document.title = `友情链接 · ${dataset.site.site_name}`
+      document.title = `友情链接 · ${SITE_NAME}`
     } else {
-      document.title = `${dataset.site.site_name} · EVE Online B站历史热门视频榜`
+      document.title = SITE_NAME
     }
   }, [page])
 
@@ -113,25 +110,6 @@ export default function App({ page = 'ranking' }: AppProps) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* 临时备案维护公告横幅：备案通过恢复上线后删除本段 */}
-      <div
-        role="status"
-        className="border-b border-amber-300/80 bg-amber-50 text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-100"
-      >
-        <div className="mx-auto flex max-w-7xl items-start justify-start gap-2 px-4 py-2 text-xs leading-relaxed sm:items-center sm:justify-center sm:gap-2.5 sm:px-6 sm:text-[13px] lg:px-8">
-          <span className="mt-0.5 shrink-0 rounded-full border border-amber-700/25 bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-900 sm:mt-0 dark:border-amber-300/35 dark:bg-amber-400/20 dark:text-amber-200">
-            备案公告
-          </span>
-          <p className="min-w-0">
-            本站正在申请 ICP 备案，将于
-            <strong className="font-bold text-amber-950 dark:text-white">
-              今晚 24:00
-            </strong>
-            起暂停访问配合审核，取得备案号后立即恢复上线，感谢理解与等待。
-          </p>
-        </div>
-      </div>
-
       <Header
         site={dataset.site}
         activeTab={page}
@@ -170,62 +148,59 @@ export default function App({ page = 'ranking' }: AppProps) {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 dark:border-sky-400/20 bg-white/75 dark:bg-[#050a14]/90 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-500 dark:text-slate-400">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-sm">
-              <span>{dataset.site.site_name}</span>
-              <span className="font-mono-num text-[11px] font-normal text-sky-600 dark:text-sky-400">
-                // {dataset.site.site_en}
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              玩家独立维护的非官方站点。榜单依据已收录视频的公开数据快照计算，简介由站方整理。视频、封面等素材的权利归各自权利人，点击封面或标题可访问 B 站原片。
-            </p>
-          </div>
-
-          <div className="flex flex-wrap md:justify-end items-center gap-x-5 gap-y-1.5 font-medium text-slate-700 dark:text-slate-300">
-            <a href={pageHrefs.rules} className="hover:text-sky-500">
-              收录与计分
-            </a>
-            <SiteNotices feedback={dataset.site.feedback} githubFeedbackHref={feedbackHref} />
-            <button type="button" onClick={openFriendLinks} aria-haspopup="dialog" className="cursor-pointer hover:text-sky-500">
-              友情链接
-            </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col items-center gap-2.5 text-center text-xs">
+          <nav
+            aria-label="站点信息与声明"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-medium text-slate-700 dark:text-slate-300"
+          >
+            <SiteNotices githubUrl={dataset.site.github_url} />
             {dataset.site.github_url && (
-              <a
-                href={dataset.site.github_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-sky-500"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-3.5 h-3.5 shrink-0"
-                  aria-hidden="true"
+              <>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                <a
+                  href={dataset.site.github_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-sky-500"
                 >
-                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                </svg>
-                <span>GitHub 开源仓库</span>
-              </a>
+                  <Github aria-hidden="true" className="size-3.5 shrink-0" />
+                  <span>GitHub 开源仓库</span>
+                </a>
+              </>
             )}
+          </nav>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-slate-500 dark:text-slate-400">
+            <span className="whitespace-nowrap">© 2026 {BRAND_NAME}</span>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
             <a
-              href="https://github.com/lmy414/weekly-production"
+              href={ICP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sky-500 font-normal text-slate-500 dark:text-slate-400"
+              className="break-words transition-colors hover:text-sky-500"
             >
-              参考：weekly-production
+              {ICP_NUMBER}
             </a>
+            {PUBLIC_SECURITY_NUMBER && (
+              <>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                <a
+                  href={PUBLIC_SECURITY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="break-words transition-colors hover:text-sky-500"
+                >
+                  {PUBLIC_SECURITY_NUMBER}
+                </a>
+              </>
+            )}
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+            <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 tabular-nums" />
           </div>
-        </div>
-        <div className={`max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pb-4 ${page === 'ranking' ? 'pr-[4.5rem] 2xl:pr-8' : 'pr-4 sm:pr-6 lg:pr-8'}`}>
-          <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums" />
-          <SiteVersion root={rootPrefix} />
         </div>
       </footer>
       {page === 'ranking' && currentIssue && <BackToRanking />}
       <FriendLinksDialog ref={friendLinksDialog} links={friendLinks} />
+      <WelcomeNoticeModal open={showWelcomeNotice} onAccept={acceptWelcomeNotice} />
     </div>
   )
 }

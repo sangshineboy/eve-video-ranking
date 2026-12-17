@@ -1,127 +1,238 @@
-import { useEffect, useRef } from 'react'
-import { CirclePlay, Info, Users } from 'lucide-react'
-import type { SiteConfig } from '../types/ranking'
+import { useCallback, useRef, useState } from 'react'
+import { Check, Copy, Github, Info, Mail, ScrollText, Users } from 'lucide-react'
+import {
+  ABOUT_SITE_TEXT,
+  CONTACT_EMAIL,
+  NOTICE_TITLE,
+  QQ_GROUP_JOIN_URL,
+  QQ_GROUP_NUMBER,
+} from '../config/siteCompliance'
 import { SiteDialog } from './SiteDialog'
-
-const ABOUT_SEEN_KEY = 'eve-ranking-about-seen-v1'
+import { FullNoticeSections } from './WelcomeNoticeModal'
 
 interface SiteNoticesProps {
-  feedback?: SiteConfig['feedback']
-  githubFeedbackHref?: string
+  githubUrl?: string
 }
 
-export function SiteNotices({ feedback, githubFeedbackHref }: SiteNoticesProps) {
+type CopyTarget = 'email' | 'qq'
+
+export function SiteNotices({ githubUrl }: SiteNoticesProps) {
   const aboutDialog = useRef<HTMLDialogElement>(null)
-  const feedbackDialog = useRef<HTMLDialogElement>(null)
-  const statsDialog = useRef<HTMLDialogElement>(null)
-  const hasFeedback = Boolean(feedback || githubFeedbackHref)
+  const noticeDialog = useRef<HTMLDialogElement>(null)
+  const contactDialog = useRef<HTMLDialogElement>(null)
+  const [copied, setCopied] = useState<CopyTarget | null>(null)
 
-  useEffect(() => {
-    const dialog = aboutDialog.current
-    if (!dialog || dialog.open) return
+  const publicGithubUrl = githubUrl && /^https:\/\/github\.com\//i.test(githubUrl)
+    ? githubUrl.replace(/\/$/, '')
+    : ''
+
+  const copyText = useCallback(async (text: string, target: CopyTarget) => {
     try {
-      if (window.localStorage.getItem(ABOUT_SEEN_KEY) === '1') return
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = text
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      }
+      setCopied(target)
     } catch {
-      // Browsing is still available when storage is blocked.
+      setCopied(null)
     }
-    dialog.showModal()
   }, [])
-
-  const rememberAbout = () => {
-    try {
-      window.localStorage.setItem(ABOUT_SEEN_KEY, '1')
-    } catch {
-      // Browsing is still available when storage is blocked.
-    }
-  }
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" onClick={() => aboutDialog.current?.showModal()} className="cursor-pointer hover:text-sky-500">
-        关于这个网站
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => aboutDialog.current?.showModal()}
+        className="cursor-pointer transition-colors hover:text-sky-500"
+      >
+        关于本站
       </button>
-      {hasFeedback && (
-        <button type="button" aria-haspopup="dialog" onClick={() => feedbackDialog.current?.showModal()} className="cursor-pointer hover:text-sky-500">
-          纠错与展示反馈
-        </button>
-      )}
-      <button type="button" aria-haspopup="dialog" onClick={() => statsDialog.current?.showModal()} className="cursor-pointer hover:text-sky-500">
-        访问统计说明
+      <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => noticeDialog.current?.showModal()}
+        className="cursor-pointer transition-colors hover:text-sky-500"
+      >
+        {NOTICE_TITLE}
+      </button>
+      <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setCopied(null)
+          contactDialog.current?.showModal()
+        }}
+        className="cursor-pointer transition-colors hover:text-sky-500"
+      >
+        反馈与申诉
       </button>
 
       <SiteDialog
         ref={aboutDialog}
-        title="关于这个网站"
+        title="关于本站"
         icon={<Info aria-hidden="true" className="size-5 shrink-0 text-sky-600 dark:text-sky-400" />}
-        onClose={rememberAbout}
       >
         <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-          <section className="space-y-1">
-            <h3 className="font-semibold text-slate-900 dark:text-slate-100">建站初衷</h3>
-            <p>EVE 视频榜是玩家独立维护的非官方、非营利项目。我们想让更多人找到值得一看的 EVE 视频，让观看和支持回到原作者。</p>
-          </section>
-          <section className="space-y-1">
-            <h3 className="font-semibold text-slate-900 dark:text-slate-100">站点做什么</h3>
-            <p>本站提供公开数据快照、热度榜单和 50–150 字的观前导览。播放、互动和支持创作者请前往 B 站原片，相关素材权利归各自权利人。</p>
-          </section>
-          <section className="space-y-1">
-            <h3 className="font-semibold text-slate-900 dark:text-slate-100">版权与适当引用</h3>
-            <p>《中华人民共和国著作权法》第二十四条规定，为介绍、评论作品或说明问题，可以在符合法定条件时适当引用已发表作品。引用应标明作者与作品名，避免妨碍原作的正常使用或不合理地损害权利人的合法权益。</p>
-            <a href="https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html" target="_blank" rel="noopener noreferrer" className="inline-block text-xs text-sky-700 underline underline-offset-4 dark:text-sky-300">查阅著作权法原文</a>
-          </section>
+          {ABOUT_SITE_TEXT.split('\n').map((paragraph) => (
+            <p key={paragraph} className="break-words">
+              {paragraph}
+            </p>
+          ))}
           <form method="dialog" className="flex justify-end">
-            <button type="submit" className="min-h-11 cursor-pointer border border-sky-500/50 bg-sky-500/10 px-4 font-semibold text-sky-700 hover:bg-sky-500/20 dark:text-sky-300">了解了</button>
+            <button
+              type="submit"
+              className="min-h-10 cursor-pointer border border-sky-500/50 bg-sky-500/10 px-4 text-xs font-semibold text-sky-700 hover:bg-sky-500/20 sm:text-sm dark:text-sky-300"
+            >
+              了解了
+            </button>
           </form>
         </div>
       </SiteDialog>
 
-      {hasFeedback && (
-        <SiteDialog ref={feedbackDialog} title="纠错与展示反馈">
-          <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-            <p>纠错或申请隐藏封面、作品时，请附上 BV 号或原片链接，并说明希望如何处理。若图片仍可通过直链或仓库访问，请一并提供对应链接。</p>
-
-            <section className="space-y-2 border border-pink-500/30 bg-pink-500/5 p-3 dark:border-pink-400/25 dark:bg-pink-500/10">
-              <h3 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
-                <CirclePlay aria-hidden="true" className="size-4 shrink-0 text-pink-600 dark:text-pink-400" />
-                B 站视频评论区
-              </h3>
-              {feedback?.video_url ? (
-                <a href={feedback.video_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center border border-pink-500/40 px-3 font-semibold text-pink-700 hover:bg-pink-500/10 dark:text-pink-300">
-                  前往视频评论区留言
-                </a>
-              ) : (
-                <p className="text-xs text-slate-600 dark:text-slate-300">反馈视频筹备中，发布后可在视频下方留言。</p>
-              )}
-            </section>
-
-            {feedback?.qq_group && (
-              <section className="space-y-2 border border-sky-500/30 bg-sky-500/5 p-3 dark:border-sky-400/25 dark:bg-sky-500/10">
-                <h3 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
-                  <Users aria-hidden="true" className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
-                  QQ 群反馈
-                </h3>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="whitespace-nowrap">群号 <span className="font-mono-num font-semibold select-all">{feedback.qq_group.number}</span></p>
-                  <a href={feedback.qq_group.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center border border-sky-500/50 bg-sky-500/10 px-3 text-xs font-semibold text-sky-700 hover:bg-sky-500/20 dark:text-sky-300">
-                    加入 QQ 群
-                  </a>
-                </div>
-              </section>
-            )}
-
-            {githubFeedbackHref && (
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                也可在 <a href={githubFeedbackHref} target="_blank" rel="noopener noreferrer" className="text-sky-700 underline underline-offset-4 dark:text-sky-300">GitHub Issues 留言</a>。反馈会公开，请隐去私人信息。
-              </p>
-            )}
+      <SiteDialog
+        ref={noticeDialog}
+        title={NOTICE_TITLE}
+        icon={<ScrollText aria-hidden="true" className="size-5 shrink-0 text-sky-600 dark:text-sky-400" />}
+      >
+        <div className="px-4 py-5 sm:px-5">
+          <div className="max-h-[min(60dvh,32rem)] overflow-y-auto overscroll-contain pr-1">
+            <FullNoticeSections />
           </div>
-        </SiteDialog>
-      )}
+          <form method="dialog" className="mt-4 flex justify-end">
+            <button
+              type="submit"
+              className="min-h-10 cursor-pointer border border-sky-500/50 bg-sky-500/10 px-4 text-xs font-semibold text-sky-700 hover:bg-sky-500/20 sm:text-sm dark:text-sky-300"
+            >
+              关闭
+            </button>
+          </form>
+        </div>
+      </SiteDialog>
 
-      <SiteDialog ref={statsDialog} title="访问统计说明">
-        <div className="space-y-4 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
-          <p>页脚展示今日访问量、总访问量和总访问人数，今日数据按北京时间（UTC+8）划分。</p>
-          <p>正式站点仅在页面前台可见时按 30 分钟冷却间隔上报一次匿名计数（首次访问或跨北京时间零点触发），本地通过浏览器存储去重，冷却期内仅做只读查询；请求不携带 Cookie 或 Referer，也不记录可识别个人身份的信息。</p>
+      <SiteDialog
+        ref={contactDialog}
+        title="反馈与申诉"
+        subtitle="内容勘误、失效反馈与版权申诉"
+        icon={<Mail aria-hidden="true" className="size-5 shrink-0 text-sky-600 dark:text-sky-400" />}
+        onClose={() => setCopied(null)}
+      >
+        <div className="space-y-3 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
+          <p className="break-words">
+            如发现内容有误、链接失效或涉及权利通知与版权申诉，请通过以下方式联系。
+          </p>
+
+          <section className="space-y-2.5 border border-sky-500/35 bg-sky-500/5 p-3.5 dark:border-sky-400/25 dark:bg-sky-500/10">
+            <h3 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+              <Mail aria-hidden="true" className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
+              电子邮箱（纠错与申诉首选）
+            </h3>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="block break-all font-mono-num text-xs font-semibold text-slate-900 select-all sm:text-sm dark:text-slate-100"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                onClick={() => void copyText(CONTACT_EMAIL, 'email')}
+                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 border border-sky-500/40 bg-sky-500/10 px-3 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 sm:w-auto dark:text-sky-300"
+              >
+                {copied === 'email' ? (
+                  <Check aria-hidden="true" className="size-3.5 shrink-0" />
+                ) : (
+                  <Copy aria-hidden="true" className="size-3.5 shrink-0" />
+                )}
+                <span>{copied === 'email' ? '已复制' : '复制邮箱'}</span>
+              </button>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex min-h-10 w-full items-center justify-center border border-sky-600 bg-sky-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-sky-500 sm:w-auto dark:border-sky-500 dark:bg-sky-500 dark:text-slate-950"
+              >
+                发送邮件
+              </a>
+            </div>
+            <p className="break-words text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              涉及版权申诉或内容下架，请附权属证明与具体页面链接，核实后第一时间处理。
+            </p>
+          </section>
+
+          <section className="space-y-2.5 border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+            <h3 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+              <Users aria-hidden="true" className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
+              QQ 反馈群
+            </h3>
+            <p className="break-words text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              用于反馈页面异常、链接失效或内容勘误（仅作站点维护反馈，群内禁止广告与违规内容）。
+            </p>
+            <p className="whitespace-nowrap">
+              群号 <span className="font-mono-num font-semibold select-all">{QQ_GROUP_NUMBER}</span>
+            </p>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                onClick={() => void copyText(QQ_GROUP_NUMBER, 'qq')}
+                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                {copied === 'qq' ? (
+                  <Check aria-hidden="true" className="size-3.5 shrink-0" />
+                ) : (
+                  <Copy aria-hidden="true" className="size-3.5 shrink-0" />
+                )}
+                <span>{copied === 'qq' ? '已复制' : '复制群号'}</span>
+              </button>
+              {QQ_GROUP_JOIN_URL && (
+                <a
+                  href={QQ_GROUP_JOIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 w-full items-center justify-center border border-sky-500/50 bg-sky-500/10 px-3 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 sm:w-auto dark:text-sky-300"
+                >
+                  一键加群
+                </a>
+              )}
+            </div>
+          </section>
+
+          {publicGithubUrl && (
+            <section className="space-y-2.5 border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+              <h3 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                <Github aria-hidden="true" className="size-4 shrink-0 text-slate-600 dark:text-slate-300" />
+                GitHub Issue
+              </h3>
+              <p className="break-words text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                熟悉 GitHub 的访客可直接提交内容勘误、页面异常或改进建议。
+              </p>
+              <a
+                href={`${publicGithubUrl}/issues/new`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 w-full items-center justify-center border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                前往 GitHub 提交 Issue
+              </a>
+            </section>
+          )}
+
+          <form method="dialog" className="flex justify-end">
+            <button
+              type="submit"
+              className="min-h-10 cursor-pointer border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              关闭
+            </button>
+          </form>
         </div>
       </SiteDialog>
     </>

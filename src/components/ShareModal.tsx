@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, Copy, Download, Loader2, QrCode, X } from 'lucide-react'
 import type { RankedWork, RankingIssue, SiteConfig, ThemeMode } from '../types/ranking'
+import { SITE_NAME } from '../config/siteCompliance'
 import {
   copyDataUrlToClipboard,
   renderIssueLongChart,
@@ -89,8 +90,8 @@ export function ShareModal({
 
   const filename =
     mode === 'work' && work
-      ? `EVE 视频榜-${issue.id}-NO${String(work.rank).padStart(2, '0')}-${work.bvid}.png`
-      : `EVE 视频榜-${issue.id}-Top${topN}.png`
+      ? `${SITE_NAME}-${issue.id}-NO${String(work.rank).padStart(2, '0')}-${work.bvid}.png`
+      : `${SITE_NAME}-${issue.id}-Top${topN}.png`
 
   const handleCopy = async () => {
     if (!previewUrl) return

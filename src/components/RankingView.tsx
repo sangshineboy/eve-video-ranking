@@ -4,6 +4,7 @@ import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
+import { getVideoType, VIDEO_TYPE_OPTIONS } from '../utils/videoTypes'
 
 import picks from '../../data/picks.json'
 
@@ -131,8 +132,8 @@ export function RankingView({
   const visible = useMemo(() => scoped.filter(w => !hidden.includes(w.author)), [scoped, hidden])
   const pc = visible.filter(w => w.platform === '端游').length
   const categories = useMemo(
-    () => ['全部', ...Array.from(new Set(issue.works.map((w) => w.category)))],
-    [issue.works],
+    () => ['全部', ...VIDEO_TYPE_OPTIONS],
+    [],
   )
   const initialFilters = useMemo(
     () => readInitialFilters(new Set(categories)),
@@ -273,11 +274,11 @@ export function RankingView({
     let list = visible.filter((w) => {
       if (platform !== '全部' && w.platform !== platform) return false
       if (server && w.server !== server) return false
-      if (category !== '全部' && w.category !== category) return false
+      if (category !== '全部' && getVideoType(w) !== category) return false
       if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
       if (q) {
         const serverText = w.server && w.server !== '未标注' ? w.server : ''
-        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
+        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${getVideoType(w)} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
@@ -600,6 +601,16 @@ export function RankingView({
                 style={{ top: dockedControlsTop }}
                 className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950"
               >
+                <select
+                  aria-label="视频类型筛选"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="h-10 shrink-0 border border-slate-300 bg-white px-1.5 text-xs text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>{cat === '全部' ? '全部类型' : cat}</option>
+                  ))}
+                </select>
                 {renderLayoutControls(true)}
               </div>
             )}

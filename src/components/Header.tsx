@@ -8,6 +8,7 @@ import {
   Sun,
 } from 'lucide-react'
 import type { NavTab, SiteConfig, ThemeMode } from '../types/ranking'
+import { BRAND_NAME, SITE_NAME } from '../config/siteCompliance'
 
 interface HeaderProps {
   site: SiteConfig
@@ -55,7 +56,10 @@ export function Header({
             </div>
             <div className="min-w-0">
               <span className="block text-sm sm:text-base font-bold tracking-tight leading-tight text-slate-900 dark:text-slate-100 truncate">
-                {site.site_name}
+                <span>{BRAND_NAME}</span>
+                <span className="ml-1 text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {SITE_NAME.slice(BRAND_NAME.length)}
+                </span>
               </span>
               <p className="font-mono-num text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.18em] text-slate-500 dark:text-slate-400 uppercase truncate">
                 {site.site_en}

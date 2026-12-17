@@ -108,7 +108,7 @@ export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProp
                 <p className="text-xs sm:text-sm">本期作品的累计播放量需达到 {formatCompact(minimumViews)} 次。</p>
               )}
               <p className="text-xs sm:text-sm">
-                综合得分用于比较样本中的互动热度。简介为 50–150 字的观前导览，战史、录音与玩家争议中的说法可结合原片和其他资料核对。
+                综合得分用于比较样本中的互动热度。简介为 50–150 字的观前导览，战史、录音与争议说法中的内容可结合原片和其他资料核对。
               </p>
             </section>
 

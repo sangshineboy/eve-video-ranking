@@ -5,12 +5,13 @@ interface SiteDialogProps {
   ref: Ref<HTMLDialogElement>
   id?: string
   title: string
+  subtitle?: string
   icon?: ReactNode
   children: ReactNode
   onClose?: () => void
 }
 
-export function SiteDialog({ ref, id, title, icon, children, onClose }: SiteDialogProps) {
+export function SiteDialog({ ref, id, title, subtitle, icon, children, onClose }: SiteDialogProps) {
   const titleId = useId()
 
   return (
@@ -23,14 +24,21 @@ export function SiteDialog({ ref, id, title, icon, children, onClose }: SiteDial
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain border border-slate-300 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain border border-slate-300 bg-white p-0 text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100"
     >
       <div>
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white py-2 pl-4 pr-2 sm:pl-5 dark:border-slate-800 dark:bg-[#0d1526]">
-          <h2 id={titleId} className="flex items-center gap-2.5 text-base font-bold">
+          <div className="flex min-w-0 items-center gap-2.5">
             {icon}
-            {title}
-          </h2>
+            <div className="min-w-0">
+              <h2 id={titleId} className="text-base font-bold">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">{subtitle}</p>
+              )}
+            </div>
+          </div>
           <form method="dialog">
             <button
               type="submit"

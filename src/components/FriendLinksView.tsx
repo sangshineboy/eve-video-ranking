@@ -1,6 +1,25 @@
 import { ArrowLeft, Compass, ExternalLink, Link2 } from 'lucide-react'
 import type { FriendLink } from '../types/ranking'
 
+const CROSS_SITE_NAMES: Record<string, string> = {
+  'xn--eve-0i3e503eduh.top': '星海漫游笔记',
+  'www.xn--eve-0i3e503eduh.top': '星海漫游笔记',
+  'tools.xn--eve-0i3e503eduh.top': '星海漫游笔记 · 工具箱',
+  'videos.xn--eve-0i3e503eduh.top': '星海漫游笔记 · 视频榜',
+  'tieba.xn--eve-0i3e503eduh.top': '星海漫游笔记 · 故事榜',
+}
+
+export function resolveFriendLinkTitle(link: FriendLink): string {
+  try {
+    const host = new URL(link.url).hostname.toLowerCase()
+    const mapped = CROSS_SITE_NAMES[host]
+    if (mapped) return mapped
+  } catch {
+    // Fall through to configured title when URL is malformed.
+  }
+  return link.name || link.url
+}
+
 interface FriendLinksViewProps {
   links: FriendLink[]
   rankingHref: string
@@ -19,7 +38,7 @@ export function FriendLinksView({ links, rankingHref }: FriendLinksViewProps) {
           <span>友情链接</span>
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-          收录新伊甸相关工具导航与社区资料站点，点击任意卡片即可在新标签页访问。
+          收录星海漫游笔记同系列站点与相关资料导航，点击任意卡片即可在新标签页访问。
         </p>
       </section>
 
@@ -58,7 +77,7 @@ export function FriendLinkCards({ links }: { links: FriendLink[] }) {
               <Compass className="w-4 h-4" />
             </div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors wrap-anywhere">
-              {link.name}
+              {resolveFriendLinkTitle(link)}
             </h3>
           </div>
           {link.tag && (
