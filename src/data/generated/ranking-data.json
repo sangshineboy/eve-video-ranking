@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-19T10:15:41.354+08:00",
+  "built_at": "2026-12-19T11:19:45.741+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "EVE Video Ranking",
@@ -89,17 +89,17 @@
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
       "observed_at": "2026-12-13T10:51:04.369+08:00",
-      "deck": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
+      "deck": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与公开公式总榜，支持按分类、服区与年份多维检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl 欧服华人系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
-        "total_works": 170,
-        "pc_works": 146,
-        "mobile_works": 24,
+        "total_works": 177,
+        "pc_works": 152,
+        "mobile_works": 25,
         "pending_works": 0,
-        "authors": 81,
-        "total_views": 64933267,
-        "excluded_noise": 19,
-        "excluded_low_views": 114,
+        "authors": 85,
+        "total_views": 66660658,
+        "excluded_noise": 10,
+        "excluded_low_views": 122,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -108,11 +108,11 @@
           "count": 45
         },
         {
-          "name": "EVE无烬星河",
-          "count": 12
+          "name": "hitncl",
+          "count": 14
         },
         {
-          "name": "hitncl",
+          "name": "EVE无烬星河",
           "count": 12
         },
         {
@@ -318,6 +318,53 @@
         },
         {
           "rank": 0,
+          "score": 47199,
+          "bvid": "BV1a34y127fe",
+          "aid": 808631460,
+          "title": "《21万亿三太》",
+          "short_title": "《21万亿三太》",
+          "author": "那位至高无上的大人",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "21万亿三钛，掏空一颗星球做渡神名场面。",
+          "tags": [
+            "21万亿三钛",
+            "渡神",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1a34y127fe/",
+          "published_at": "2022-01-31T16:05:35.000+08:00",
+          "published_date": "2022-01-31",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 108,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/c4ee13ed8186e89f16c92bc8b9b49463b176be6c.jpg",
+          "metrics": {
+            "view": 83323,
+            "reply": 368,
+            "danmaku": 72,
+            "favorite": 822,
+            "coin": 415,
+            "like": 2964,
+            "share": 1438
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.19,
+            "C": 0.1,
+            "D": 0.538,
+            "viewTerm": 83323,
+            "replyTerm": 3496,
+            "coinTerm": 830,
+            "favoriteTerm": 82.2,
+            "rawScore": 47199.39
+          }
+        },
+        {
+          "rank": 0,
           "score": 46657,
           "bvid": "BV1PK411j76n",
           "aid": 497765249,
@@ -407,6 +454,52 @@
             "coinTerm": 82,
             "favoriteTerm": 18.95,
             "rawScore": 44980.61
+          }
+        },
+        {
+          "rank": 0,
+          "score": 44235,
+          "bvid": "BV1px411P72F",
+          "aid": 1662881,
+          "title": "【馒头】《因尼亚大战》",
+          "short_title": "【馒头】《因尼亚大战》",
+          "author": "低安作死小能手",
+          "platform": "端游",
+          "server": "国服",
+          "category": "高燃语音",
+          "summary": "《以爹之名》说的就是这场战役。",
+          "tags": [
+            "国服",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1px411P72F/",
+          "published_at": "2014-10-28T18:58:56.000+08:00",
+          "published_date": "2014-10-28",
+          "observed_at": "2026-12-12T18:12:15.571+08:00",
+          "duration": 809,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/7a57b75e6d32f439e09a51684265f7e9c845aa63.jpg",
+          "metrics": {
+            "view": 71511,
+            "reply": 124,
+            "danmaku": 715,
+            "favorite": 919,
+            "coin": 322,
+            "like": 359,
+            "share": 493
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.04,
+            "D": 0.602,
+            "viewTerm": 71511,
+            "replyTerm": 1674,
+            "coinTerm": 257.6,
+            "favoriteTerm": 36.76,
+            "rawScore": 44234.57
           }
         },
         {
@@ -593,6 +686,52 @@
             "coinTerm": 1080,
             "favoriteTerm": 79.7,
             "rawScore": 41759.28
+          }
+        },
+        {
+          "rank": 0,
+          "score": 41453,
+          "bvid": "BV1Hx411w7xa",
+          "aid": 213318,
+          "title": "EVE 奴隶们，在女王脚下颤抖吧！！~",
+          "short_title": "EVE 奴隶们，在女王脚下颤抖吧！！~",
+          "author": "6300",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "A族穿梭机魔改。",
+          "tags": [
+            "6300",
+            "远古视频"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Hx411w7xa/",
+          "published_at": "2012-02-09T14:20:17.000+08:00",
+          "published_date": "2012-02-09",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 779,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/f3715d036dc1a472cc68f0eb52299fd1b6e51515.jpg",
+          "metrics": {
+            "view": 63784,
+            "reply": 19,
+            "danmaku": 1282,
+            "favorite": 267,
+            "coin": 17,
+            "like": 32,
+            "share": 80
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.02,
+            "D": 0.649,
+            "viewTerm": 63784,
+            "replyTerm": 76,
+            "coinTerm": 6.8,
+            "favoriteTerm": 5.34,
+            "rawScore": 41453.02
           }
         },
         {
@@ -966,6 +1105,52 @@
             "coinTerm": 4168.4,
             "favoriteTerm": 242.76,
             "rawScore": 33015.8
+          }
+        },
+        {
+          "rank": 0,
+          "score": 31926,
+          "bvid": "BV1KJ411g7Ep",
+          "aid": 68568345,
+          "title": "EVE-统合部执法遭大鲸鱼硬刚",
+          "short_title": "EVE-统合部执法遭大鲸鱼硬刚",
+          "author": "战神喵呜",
+          "platform": "端游",
+          "server": "",
+          "category": "会战史话",
+          "summary": "测试服用大鲸鱼碰瓷统合部，然后...",
+          "tags": [
+            "端游",
+            "舰队实战"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1KJ411g7Ep/",
+          "published_at": "2019-09-22T05:19:14.000+08:00",
+          "published_date": "2019-09-22",
+          "observed_at": "2026-12-12T18:12:51.727+08:00",
+          "duration": 444,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/f0d344508b388491a65d90e5f16b28a4a10b2a59.jpg",
+          "metrics": {
+            "view": 58286,
+            "reply": 84,
+            "danmaku": 303,
+            "favorite": 155,
+            "coin": 44,
+            "like": 477,
+            "share": 402
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.04,
+            "D": 0.545,
+            "viewTerm": 58286,
+            "replyTerm": 252,
+            "coinTerm": 35.2,
+            "favoriteTerm": 6.2,
+            "rawScore": 31925.77
           }
         },
         {
@@ -1752,6 +1937,53 @@
             "coinTerm": 80.4,
             "favoriteTerm": 11.7,
             "rawScore": 21963.47
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21829,
+          "bvid": "BV1x54y1z7z5",
+          "aid": 841187717,
+          "title": "EVE Online PvP - 看我大舰巨炮是如何当狙击的",
+          "short_title": "EVE Online PvP - 看我大舰巨炮是如何当…",
+          "author": "一一i",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "会战史话",
+          "summary": "对狙吗？我3500mm会战火炮。",
+          "tags": [
+            "3500mm会战火炮",
+            "狙击",
+            "PvP"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1x54y1z7z5/",
+          "published_at": "2020-06-25T21:30:40.000+08:00",
+          "published_date": "2020-06-25",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 70,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/9672db9e867e041fcc5e378554b33e350237b816.jpg",
+          "metrics": {
+            "view": 53281,
+            "reply": 42,
+            "danmaku": 34,
+            "favorite": 118,
+            "coin": 8,
+            "like": 285,
+            "share": 105
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.04,
+            "C": 0.02,
+            "D": 0.409,
+            "viewTerm": 53281,
+            "replyTerm": 84,
+            "coinTerm": 3.2,
+            "favoriteTerm": 2.36,
+            "rawScore": 21828.56
           }
         },
         {
@@ -3561,6 +3793,147 @@
             "favoriteTerm": 5.17,
             "rawScore": 7599.06
           }
+        },
+        {
+          "rank": 0,
+          "score": 2378,
+          "bvid": "BV15s411d7Lr",
+          "aid": 3186349,
+          "title": "[EVE]I6系列战役之沉痛悼念地窖最速",
+          "short_title": "[EVE]I6系列战役之沉痛悼念地窖最速",
+          "author": "2012了终于能注册了",
+          "platform": "端游",
+          "server": "国服",
+          "category": "会战史话",
+          "summary": "逍遥排骨“地窖最速”名场面。",
+          "tags": [
+            "国服",
+            "地窖最速",
+            "I6战役"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV15s411d7Lr/",
+          "published_at": "2015-11-07T23:44:34.000+08:00",
+          "published_date": "2015-11-07",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 580,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/3c7d687fe289632c5042bcbbcde2c6dc559fa9f6.jpg",
+          "metrics": {
+            "view": 4365,
+            "reply": 18,
+            "danmaku": 52,
+            "favorite": 43,
+            "coin": 12,
+            "like": 13,
+            "share": 45
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.18,
+            "C": 0.1,
+            "D": 0.522,
+            "viewTerm": 4365,
+            "replyTerm": 162,
+            "coinTerm": 24,
+            "favoriteTerm": 4.3,
+            "rawScore": 2377.87
+          }
+        },
+        {
+          "rank": 0,
+          "score": 662,
+          "bvid": "BV1AiQWBqEQQ",
+          "aid": 116394100262649,
+          "title": "三钛都新八来运",
+          "short_title": "三钛都新八来运",
+          "author": "生半夏-",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "三钛都新八来运，神空耳，作者本人补档，原视频发布于2011年(月份不详)。",
+          "tags": [
+            "国服",
+            "远古经典",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1AiQWBqEQQ/",
+          "published_at": "2011-01-01T00:00:00.000+08:00",
+          "published_date": "2011-01-01",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 214,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/ff0a809c17a8f6ce8c49bb95a9deab5dc0050942.jpg",
+          "metrics": {
+            "view": 407,
+            "reply": 23,
+            "danmaku": 0,
+            "favorite": 15,
+            "coin": 25,
+            "like": 42,
+            "share": 12
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.3,
+            "C": 0.79,
+            "D": 0.571,
+            "viewTerm": 407,
+            "replyTerm": 345,
+            "coinTerm": 395,
+            "favoriteTerm": 11.85,
+            "rawScore": 661.7
+          }
+        },
+        {
+          "rank": 0,
+          "score": 344,
+          "bvid": "BV1Hb41147fS",
+          "aid": 47235845,
+          "title": "[EVE]2013年11月16日南共4泰坦陨落（受害者视角）",
+          "short_title": "[EVE]2013年11月16日南共4泰坦陨落（受害者视角）",
+          "author": "琴师零落成灰",
+          "platform": "端游",
+          "server": "国服",
+          "category": "会战史话",
+          "summary": "2013年11月16日南共4泰坦陨落的受害者视角。",
+          "tags": [
+            "国服",
+            "南共4TT陨落",
+            "受害者视角"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Hb41147fS/",
+          "published_at": "2013-11-16T20:54:00.000+08:00",
+          "published_date": "2013-11-16",
+          "observed_at": "2026-12-19T11:07:00.000+08:00",
+          "duration": 1569,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/746367a20aca4af02d6da74b01a3dd5625a0b603.jpg",
+          "metrics": {
+            "view": 660,
+            "reply": 9,
+            "danmaku": 2,
+            "favorite": 8,
+            "coin": 1,
+            "like": 6,
+            "share": 3
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.15,
+            "C": 0.32,
+            "D": 0.467,
+            "viewTerm": 660,
+            "replyTerm": 67.5,
+            "coinTerm": 6.4,
+            "favoriteTerm": 2.56,
+            "rawScore": 343.93
+          }
         }
       ],
       "works": [
@@ -4231,19 +4604,19 @@
           "score": 480925,
           "bvid": "BV1Vx411N7xi",
           "aid": 1826338,
-          "title": "夭寿啦！央视直播EVE啦！",
-          "short_title": "央视《防务新观察》里的 EVE 画面",
+          "title": "夭寿啦！C站直播EVE啦！",
+          "short_title": "夭寿啦！C站直播EVE啦！",
           "author": "Republic氵",
           "platform": "端游",
           "server": "通用",
           "category": "整活名场面",
-          "summary": "央视《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个圈内梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。",
+          "summary": "C站《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个圈内梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。",
           "tags": [
-            "央视",
+            "C站",
             "防务新观察",
             "星舰计划"
           ],
-          "meme_ref": "央视《防务新观察》采用 EVE 画面",
+          "meme_ref": "C站《防务新观察》采用 EVE 画面",
           "source_url": "https://www.bilibili.com/video/BV1Vx411N7xi/",
           "published_at": "2014-12-24T10:35:55.000Z",
           "published_date": "2014-12-24",
@@ -4510,6 +4883,53 @@
         },
         {
           "rank": 21,
+          "score": 390055,
+          "bvid": "BV1Yg41177rY",
+          "aid": 504523043,
+          "title": "【卢克文工作室】太空资源争夺与星际时代，EVE手游跨圈航天专题",
+          "short_title": "【卢克文工作室】太空资源争夺与星际时代，EVE手游跨圈…",
+          "author": "卢克文工作室",
+          "platform": "手游",
+          "server": "通用",
+          "category": "官方宣传",
+          "summary": "这是卢克文工作室围绕现实太空竞赛制作的视频，内含《星战前夜：无烬星河》的公测推广。想了解手游当年怎样借航天话题做跨圈传播，可以去原片看节目如何从现实议题转入游戏介绍。",
+          "tags": [
+            "无烬星河",
+            "合作推广",
+            "太空议题"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Yg41177rY/",
+          "published_at": "2021-07-31T20:19:27.000+08:00",
+          "published_date": "2021-07-31",
+          "observed_at": "2026-12-10T20:28:29.668+08:00",
+          "duration": 667,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/b12dc91e5b1a35ab3e208c223fef2d6f0f661a0a.jpg",
+          "metrics": {
+            "view": 604755,
+            "reply": 880,
+            "danmaku": 4157,
+            "favorite": 1393,
+            "coin": 1962,
+            "like": 16357,
+            "share": 521
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.04,
+            "D": 0.64,
+            "viewTerm": 604755,
+            "replyTerm": 3080,
+            "coinTerm": 1569.6,
+            "favoriteTerm": 55.72,
+            "rawScore": 390054.6
+          }
+        },
+        {
+          "rank": 22,
           "score": 384289,
           "bvid": "BV1tw4m1v7iV",
           "aid": 1105579692,
@@ -4556,7 +4976,7 @@
           }
         },
         {
-          "rank": 22,
+          "rank": 23,
           "score": 368857,
           "bvid": "BV1TQJuzMEpr",
           "aid": 114527081338171,
@@ -4603,7 +5023,7 @@
           }
         },
         {
-          "rank": 23,
+          "rank": 24,
           "score": 356527,
           "bvid": "BV1GsJ96sEeP",
           "aid": 117449152337397,
@@ -4650,7 +5070,7 @@
           }
         },
         {
-          "rank": 24,
+          "rank": 25,
           "score": 351449,
           "bvid": "BV1Cw4m1m7Mm",
           "aid": 1103214509,
@@ -4697,7 +5117,7 @@
           }
         },
         {
-          "rank": 25,
+          "rank": 26,
           "score": 335322,
           "bvid": "BV1Ji4y1X7TR",
           "aid": 550244644,
@@ -4745,7 +5165,7 @@
           }
         },
         {
-          "rank": 26,
+          "rank": 27,
           "score": 319190,
           "bvid": "BV1nY411z75h",
           "aid": 268348369,
@@ -4792,7 +5212,7 @@
           }
         },
         {
-          "rank": 27,
+          "rank": 28,
           "score": 318794,
           "bvid": "BV1aM411S7BS",
           "aid": 535643189,
@@ -4839,7 +5259,7 @@
           }
         },
         {
-          "rank": 28,
+          "rank": 29,
           "score": 316404,
           "bvid": "BV1XS4y1E7Mq",
           "aid": 728285579,
@@ -4886,7 +5306,7 @@
           }
         },
         {
-          "rank": 29,
+          "rank": 30,
           "score": 305370,
           "bvid": "BV1GD421n7ws",
           "aid": 1503646935,
@@ -4933,7 +5353,7 @@
           }
         },
         {
-          "rank": 30,
+          "rank": 31,
           "score": 298581,
           "bvid": "BV15Q4y1m7wd",
           "aid": 717426825,
@@ -4980,7 +5400,7 @@
           }
         },
         {
-          "rank": 31,
+          "rank": 32,
           "score": 291974,
           "bvid": "BV18L411L7iD",
           "aid": 465249952,
@@ -5027,7 +5447,7 @@
           }
         },
         {
-          "rank": 32,
+          "rank": 33,
           "score": 283665,
           "bvid": "BV1ES4y1b7sm",
           "aid": 726460477,
@@ -5075,7 +5495,7 @@
           }
         },
         {
-          "rank": 33,
+          "rank": 34,
           "score": 280312,
           "bvid": "BV1gW4y167WV",
           "aid": 940070984,
@@ -5122,7 +5542,7 @@
           }
         },
         {
-          "rank": 34,
+          "rank": 35,
           "score": 276919,
           "bvid": "BV1Xx411q77K",
           "aid": 12157927,
@@ -5169,7 +5589,7 @@
           }
         },
         {
-          "rank": 35,
+          "rank": 36,
           "score": 274077,
           "bvid": "BV18m42137gp",
           "aid": 1606412925,
@@ -5216,7 +5636,7 @@
           }
         },
         {
-          "rank": 36,
+          "rank": 37,
           "score": 267988,
           "bvid": "BV1Rr421L7RY",
           "aid": 1404603093,
@@ -5263,7 +5683,7 @@
           }
         },
         {
-          "rank": 37,
+          "rank": 38,
           "score": 261268,
           "bvid": "BV1dm411z7Js",
           "aid": 1902792981,
@@ -5310,7 +5730,7 @@
           }
         },
         {
-          "rank": 38,
+          "rank": 39,
           "score": 248614,
           "bvid": "BV1Jx411x7Jn",
           "aid": 14624605,
@@ -5357,7 +5777,7 @@
           }
         },
         {
-          "rank": 39,
+          "rank": 40,
           "score": 240008,
           "bvid": "BV1aBxseLEtu",
           "aid": 113225337345072,
@@ -5404,7 +5824,7 @@
           }
         },
         {
-          "rank": 40,
+          "rank": 41,
           "score": 236866,
           "bvid": "BV1NDt5e5E56",
           "aid": 113158043933596,
@@ -5451,7 +5871,7 @@
           }
         },
         {
-          "rank": 41,
+          "rank": 42,
           "score": 235955,
           "bvid": "BV1hs411K7ND",
           "aid": 27457056,
@@ -5498,7 +5918,7 @@
           }
         },
         {
-          "rank": 42,
+          "rank": 43,
           "score": 234298,
           "bvid": "BV1gR4y147uz",
           "aid": 336980355,
@@ -5545,7 +5965,7 @@
           }
         },
         {
-          "rank": 43,
+          "rank": 44,
           "score": 230186,
           "bvid": "BV1FT411V7JM",
           "aid": 470204437,
@@ -5592,7 +6012,7 @@
           }
         },
         {
-          "rank": 44,
+          "rank": 45,
           "score": 229433,
           "bvid": "BV1Wx41137eF",
           "aid": 15054885,
@@ -5639,7 +6059,7 @@
           }
         },
         {
-          "rank": 45,
+          "rank": 46,
           "score": 227455,
           "bvid": "BV1Gx411z7Pj",
           "aid": 11898099,
@@ -5686,7 +6106,7 @@
           }
         },
         {
-          "rank": 46,
+          "rank": 47,
           "score": 225144,
           "bvid": "BV1cAKc6QEp1",
           "aid": 116938369931063,
@@ -5733,7 +6153,7 @@
           }
         },
         {
-          "rank": 47,
+          "rank": 48,
           "score": 220125,
           "bvid": "BV18s411Z7MW",
           "aid": 1033952,
@@ -5780,7 +6200,7 @@
           }
         },
         {
-          "rank": 48,
+          "rank": 49,
           "score": 215453,
           "bvid": "BV1zb4y1k7y4",
           "aid": 631673443,
@@ -5827,7 +6247,7 @@
           }
         },
         {
-          "rank": 49,
+          "rank": 50,
           "score": 213097,
           "bvid": "BV1ox41187ZX",
           "aid": 11368812,
@@ -5874,7 +6294,7 @@
           }
         },
         {
-          "rank": 50,
+          "rank": 51,
           "score": 212037,
           "bvid": "BV1nZ421m7QU",
           "aid": 1150706552,
@@ -5921,7 +6341,7 @@
           }
         },
         {
-          "rank": 51,
+          "rank": 52,
           "score": 210907,
           "bvid": "BV1Ft411q7KP",
           "aid": 37799019,
@@ -5968,7 +6388,7 @@
           }
         },
         {
-          "rank": 52,
+          "rank": 53,
           "score": 203876,
           "bvid": "BV1W54y1o7tS",
           "aid": 854458809,
@@ -6015,7 +6435,7 @@
           }
         },
         {
-          "rank": 53,
+          "rank": 54,
           "score": 203652,
           "bvid": "BV1ET4y1J7AR",
           "aid": 926044648,
@@ -6062,7 +6482,7 @@
           }
         },
         {
-          "rank": 54,
+          "rank": 55,
           "score": 195243,
           "bvid": "BV1U64bepEgL",
           "aid": 113129052772756,
@@ -6109,7 +6529,7 @@
           }
         },
         {
-          "rank": 55,
+          "rank": 56,
           "score": 193693,
           "bvid": "BV1kx411C7ee",
           "aid": 9134244,
@@ -6156,7 +6576,7 @@
           }
         },
         {
-          "rank": 56,
+          "rank": 57,
           "score": 190111,
           "bvid": "BV1MB4y1G7nS",
           "aid": 602489523,
@@ -6199,7 +6619,7 @@
           }
         },
         {
-          "rank": 57,
+          "rank": 58,
           "score": 187042,
           "bvid": "BV15F411o7YT",
           "aid": 272882188,
@@ -6246,7 +6666,7 @@
           }
         },
         {
-          "rank": 58,
+          "rank": 59,
           "score": 185217,
           "bvid": "BV1Yi421i7tQ",
           "aid": 1455659715,
@@ -6293,7 +6713,7 @@
           }
         },
         {
-          "rank": 59,
+          "rank": 60,
           "score": 183234,
           "bvid": "BV1Ay4y1q7ZP",
           "aid": 800332299,
@@ -6340,7 +6760,7 @@
           }
         },
         {
-          "rank": 60,
+          "rank": 61,
           "score": 180265,
           "bvid": "BV1Za4y1W7vv",
           "aid": 670070085,
@@ -6387,7 +6807,7 @@
           }
         },
         {
-          "rank": 61,
+          "rank": 62,
           "score": 179603,
           "bvid": "BV1RW411h789",
           "aid": 17234305,
@@ -6434,7 +6854,7 @@
           }
         },
         {
-          "rank": 62,
+          "rank": 63,
           "score": 178985,
           "bvid": "BV13b4y1b7K6",
           "aid": 634319700,
@@ -6481,7 +6901,7 @@
           }
         },
         {
-          "rank": 63,
+          "rank": 64,
           "score": 174388,
           "bvid": "BV14W411V77x",
           "aid": 22740936,
@@ -6528,7 +6948,7 @@
           }
         },
         {
-          "rank": 64,
+          "rank": 65,
           "score": 173538,
           "bvid": "BV1dDWme2EUC",
           "aid": 113010135794779,
@@ -6575,7 +6995,7 @@
           }
         },
         {
-          "rank": 65,
+          "rank": 66,
           "score": 171008,
           "bvid": "BV1JU4y1z7sx",
           "aid": 687703726,
@@ -6622,7 +7042,7 @@
           }
         },
         {
-          "rank": 66,
+          "rank": 67,
           "score": 170967,
           "bvid": "BV1VYHhzmE6P",
           "aid": 115184412727557,
@@ -6669,7 +7089,7 @@
           }
         },
         {
-          "rank": 67,
+          "rank": 68,
           "score": 170240,
           "bvid": "BV1jK2GYnEC2",
           "aid": 113282228689130,
@@ -6716,7 +7136,7 @@
           }
         },
         {
-          "rank": 68,
+          "rank": 69,
           "score": 167443,
           "bvid": "BV1Ht421g7px",
           "aid": 1754472754,
@@ -6759,7 +7179,7 @@
           }
         },
         {
-          "rank": 69,
+          "rank": 70,
           "score": 165084,
           "bvid": "BV1QZ421T7vx",
           "aid": 1156306646,
@@ -6806,7 +7226,7 @@
           }
         },
         {
-          "rank": 70,
+          "rank": 71,
           "score": 164058,
           "bvid": "BV1vX6EYDEpw",
           "aid": 113746638804549,
@@ -6852,7 +7272,54 @@
           }
         },
         {
-          "rank": 71,
+          "rank": 72,
+          "score": 159602,
+          "bvid": "BV1px411W7UE",
+          "aid": 12707875,
+          "title": "EVE - 星域领地寸土不让！欧服华人舰队全力反击强敌！",
+          "short_title": "星域领地寸土不让！欧服华人舰队全力反击强敌",
+          "author": "hitncl",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "会战史话",
+          "summary": "前半是舰队交火，后段把镜头交给一位回顾欧服华人经历的演讲者。喜欢战斗实况或圈内往事，都可以在原片找到不同的切入点。建议先听战场频道，再听演讲里的回忆。",
+          "tags": [
+            "欧服华人史",
+            "主权死战",
+            "hitncl"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1px411W7UE/",
+          "published_at": "2017-07-29T12:23:25.000+08:00",
+          "published_date": "2017-07-29",
+          "observed_at": "2026-12-07T07:40:00.000+08:00",
+          "duration": 1757,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/134b35d5e3593d584661cbb0625fa8aba141fa5c.jpg",
+          "metrics": {
+            "view": 187576,
+            "reply": 1889,
+            "danmaku": 2949,
+            "favorite": 2411,
+            "coin": 3856,
+            "like": 1302,
+            "share": 1647
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.27,
+            "C": 0.2,
+            "D": 0.697,
+            "viewTerm": 187576,
+            "replyTerm": 25501.5,
+            "coinTerm": 15424,
+            "favoriteTerm": 482.2,
+            "rawScore": 159601.64
+          }
+        },
+        {
+          "rank": 73,
           "score": 156070,
           "bvid": "BV1ojqPYMEep",
           "aid": 113621665323735,
@@ -6899,7 +7366,7 @@
           }
         },
         {
-          "rank": 72,
+          "rank": 74,
           "score": 154619,
           "bvid": "BV1pd4y1m7fa",
           "aid": 386845386,
@@ -6942,7 +7409,7 @@
           }
         },
         {
-          "rank": 73,
+          "rank": 75,
           "score": 152680,
           "bvid": "BV1ts411S7ZR",
           "aid": 2614634,
@@ -6989,7 +7456,7 @@
           }
         },
         {
-          "rank": 74,
+          "rank": 76,
           "score": 150337,
           "bvid": "BV1Jy4y1k7f6",
           "aid": 797196526,
@@ -7035,7 +7502,7 @@
           }
         },
         {
-          "rank": 75,
+          "rank": 77,
           "score": 148104,
           "bvid": "BV1r4421Z73U",
           "aid": 1756424086,
@@ -7078,7 +7545,7 @@
           }
         },
         {
-          "rank": 76,
+          "rank": 78,
           "score": 146594,
           "bvid": "BV1kF411h7SS",
           "aid": 294306655,
@@ -7121,7 +7588,54 @@
           }
         },
         {
-          "rank": 77,
+          "rank": 79,
+          "score": 144722,
+          "bvid": "BV1th41167Lr",
+          "aid": 206614409,
+          "title": "【X博士奇谈】这款游戏，冰岛官方亲自推荐，口碑爆表！却为何在停服边缘反复横跳?",
+          "short_title": "X 博士奇谈：口碑高，缘何接近停服",
+          "author": "游戏X博士",
+          "platform": "端游",
+          "server": "国服",
+          "category": "科普攻略",
+          "summary": "这期用合同、战损和空间运输介绍 EVE 沙盒，又回头看国服运营遇到的难题。第一次接触这款游戏，可以先从原片了解玩家怎样用游戏内规则做生意，再听作者对运营困境的解释。",
+          "tags": [
+            "游戏杂谈",
+            "玩家经济",
+            "国服运营"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1th41167Lr/",
+          "published_at": "2021-07-07T12:21:17.000Z",
+          "published_date": "2021-07-07",
+          "observed_at": "2026-12-08T20:30:09.271+08:00",
+          "duration": 814,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/bea150a72e45ef4655d8dc005f5df16ee7bf843d.jpg",
+          "metrics": {
+            "view": 214070,
+            "reply": 1005,
+            "danmaku": 1368,
+            "favorite": 1381,
+            "coin": 2437,
+            "like": 11531,
+            "share": 343
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.18,
+            "C": 0.11,
+            "D": 0.633,
+            "viewTerm": 214070,
+            "replyTerm": 9045,
+            "coinTerm": 5361.4,
+            "favoriteTerm": 151.91,
+            "rawScore": 144721.72
+          }
+        },
+        {
+          "rank": 80,
           "score": 144004,
           "bvid": "BV1tJ4m1T78k",
           "aid": 1255985620,
@@ -7168,7 +7682,7 @@
           }
         },
         {
-          "rank": 78,
+          "rank": 81,
           "score": 143517,
           "bvid": "BV1sm411B72H",
           "aid": 1903022996,
@@ -7215,7 +7729,55 @@
           }
         },
         {
-          "rank": 79,
+          "rank": 82,
+          "score": 142031,
+          "bvid": "BV1Yx411P783",
+          "aid": 1695638,
+          "title": "【PIBC】馒头/黑三rap - 以爹之名（一个悲伤的故事）",
+          "short_title": "以爹之名（一个悲伤的故事）",
+          "author": "低安作死小能手",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "这条 2014 年的《以爹之名》原版，是 B 站早期累计播放超过 10 万的 EVE 视频之一。它把 PIBC 的国服舰队语音剪成鬼畜说唱。想了解当年的玩家梗，可以点开原片听听这些声音怎样被剪成一首歌。",
+          "tags": [
+            "国服",
+            "PIBC",
+            "鬼畜说唱",
+            "早期视频"
+          ],
+          "meme_ref": "以爹之名",
+          "source_url": "https://www.bilibili.com/video/BV1Yx411P783/",
+          "published_at": "2014-11-09T01:37:30.000+08:00",
+          "published_date": "2014-11-09",
+          "observed_at": "2026-12-10T21:20:46.701+08:00",
+          "duration": 172,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/93d9e41f3c92b104666ef17cfad638fb140d1e3e.jpg",
+          "metrics": {
+            "view": 184228,
+            "reply": 1027,
+            "danmaku": 2669,
+            "favorite": 3086,
+            "coin": 3139,
+            "like": 1964,
+            "share": 1815
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.35,
+            "C": 0.12,
+            "D": 0.676,
+            "viewTerm": 184228,
+            "replyTerm": 17972.5,
+            "coinTerm": 7533.6,
+            "favoriteTerm": 370.32,
+            "rawScore": 142030.59
+          }
+        },
+        {
+          "rank": 83,
           "score": 141812,
           "bvid": "BV1QE41187xh",
           "aid": 73694627,
@@ -7258,7 +7820,7 @@
           }
         },
         {
-          "rank": 80,
+          "rank": 84,
           "score": 137525,
           "bvid": "BV1YHpFeMEHU",
           "aid": 113078452621274,
@@ -7301,7 +7863,7 @@
           }
         },
         {
-          "rank": 81,
+          "rank": 85,
           "score": 137339,
           "bvid": "BV15pCyBtEB4",
           "aid": 115553679182903,
@@ -7348,7 +7910,54 @@
           }
         },
         {
-          "rank": 82,
+          "rank": 86,
+          "score": 135591,
+          "bvid": "BV1244y1C7sQ",
+          "aid": 974690909,
+          "title": "这群玩家得有多秀？能让战术专家都直呼内行！【侦探P】",
+          "short_title": "这群玩家得有多秀？能让战术专家都直呼内行！",
+          "author": "侦探P",
+          "platform": "端游",
+          "server": "",
+          "category": "整活名场面",
+          "summary": "如果只熟悉飞船交火，这期可以换一个角度看 EVE。侦探 P 从间谍、情报和奇袭切入，适合对玩家之间的筹划更感兴趣的人。去原片听他选了哪些案例，以及各方当时知道些什么。",
+          "tags": [
+            "谍战整活",
+            "玩家操作",
+            "侦探P"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1244y1C7sQ/",
+          "published_at": "2021-08-08T20:08:35.000+08:00",
+          "published_date": "2021-08-08",
+          "observed_at": "2026-11-25T21:30:35.092+08:00",
+          "duration": 529,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/d41102a3185eb2f6b7870f4c49c3c2713c423d33.jpg",
+          "metrics": {
+            "view": 241402,
+            "reply": 383,
+            "danmaku": 577,
+            "favorite": 1525,
+            "coin": 444,
+            "like": 12271,
+            "share": 402
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.13,
+            "C": 0.04,
+            "D": 0.555,
+            "viewTerm": 241402,
+            "replyTerm": 2489.5,
+            "coinTerm": 355.2,
+            "favoriteTerm": 61,
+            "rawScore": 135590.77
+          }
+        },
+        {
+          "rank": 87,
           "score": 131801,
           "bvid": "BV1cG4y167et",
           "aid": 815037482,
@@ -7395,7 +8004,7 @@
           }
         },
         {
-          "rank": 83,
+          "rank": 88,
           "score": 128552,
           "bvid": "BV1hs411Z7hc",
           "aid": 1036446,
@@ -7441,7 +8050,7 @@
           }
         },
         {
-          "rank": 84,
+          "rank": 89,
           "score": 127561,
           "bvid": "BV1qQ4y1A7DT",
           "aid": 710725618,
@@ -7484,7 +8093,7 @@
           }
         },
         {
-          "rank": 85,
+          "rank": 90,
           "score": 127231,
           "bvid": "BV1HiKpeuE6q",
           "aid": 113995344253853,
@@ -7531,7 +8140,7 @@
           }
         },
         {
-          "rank": 86,
+          "rank": 91,
           "score": 126580,
           "bvid": "BV1Zd4y1K75A",
           "aid": 344025188,
@@ -7574,7 +8183,7 @@
           }
         },
         {
-          "rank": 87,
+          "rank": 92,
           "score": 125824,
           "bvid": "BV1o14y1v7tK",
           "aid": 787347595,
@@ -7621,7 +8230,7 @@
           }
         },
         {
-          "rank": 88,
+          "rank": 93,
           "score": 124878,
           "bvid": "BV12unBzpEGU",
           "aid": 115287072442752,
@@ -7664,7 +8273,7 @@
           }
         },
         {
-          "rank": 89,
+          "rank": 94,
           "score": 124296,
           "bvid": "BV19s411D75w",
           "aid": 2338429,
@@ -7711,7 +8320,7 @@
           }
         },
         {
-          "rank": 90,
+          "rank": 95,
           "score": 124219,
           "bvid": "BV1UH4y1G7zv",
           "aid": 1053822257,
@@ -7754,7 +8363,7 @@
           }
         },
         {
-          "rank": 91,
+          "rank": 96,
           "score": 123171,
           "bvid": "BV1Ah4y1f7MY",
           "aid": 658393951,
@@ -7801,7 +8410,7 @@
           }
         },
         {
-          "rank": 92,
+          "rank": 97,
           "score": 122062,
           "bvid": "BV1HP411F7f4",
           "aid": 307405539,
@@ -7848,7 +8457,7 @@
           }
         },
         {
-          "rank": 93,
+          "rank": 98,
           "score": 121646,
           "bvid": "BV1xx411M7va",
           "aid": 15560188,
@@ -7891,7 +8500,7 @@
           }
         },
         {
-          "rank": 94,
+          "rank": 99,
           "score": 119202,
           "bvid": "BV1c64y1R73m",
           "aid": 758404659,
@@ -7934,7 +8543,7 @@
           }
         },
         {
-          "rank": 95,
+          "rank": 100,
           "score": 115585,
           "bvid": "BV1ux411t7iH",
           "aid": 13937876,
@@ -7981,7 +8590,7 @@
           }
         },
         {
-          "rank": 96,
+          "rank": 101,
           "score": 113500,
           "bvid": "BV1Gs411w7r3",
           "aid": 28156224,
@@ -8029,7 +8638,7 @@
           }
         },
         {
-          "rank": 97,
+          "rank": 102,
           "score": 113323,
           "bvid": "BV12x411P7T7",
           "aid": 1734128,
@@ -8076,7 +8685,7 @@
           }
         },
         {
-          "rank": 98,
+          "rank": 103,
           "score": 112532,
           "bvid": "BV1V34y1372p",
           "aid": 831818559,
@@ -8122,7 +8731,7 @@
           }
         },
         {
-          "rank": 99,
+          "rank": 104,
           "score": 111667,
           "bvid": "BV1rP411L7X2",
           "aid": 302039592,
@@ -8165,7 +8774,7 @@
           }
         },
         {
-          "rank": 100,
+          "rank": 105,
           "score": 110968,
           "bvid": "BV1pPjc67ELe",
           "aid": 116770279069308,
@@ -8212,7 +8821,7 @@
           }
         },
         {
-          "rank": 101,
+          "rank": 106,
           "score": 110949,
           "bvid": "BV1KX4y1P7zv",
           "aid": 716362013,
@@ -8259,7 +8868,7 @@
           }
         },
         {
-          "rank": 102,
+          "rank": 107,
           "score": 110918,
           "bvid": "BV1Zp411R7CK",
           "aid": 24043721,
@@ -8306,7 +8915,7 @@
           }
         },
         {
-          "rank": 103,
+          "rank": 108,
           "score": 110089,
           "bvid": "BV1kV411Y79k",
           "aid": 417137246,
@@ -8353,7 +8962,7 @@
           }
         },
         {
-          "rank": 104,
+          "rank": 109,
           "score": 108402,
           "bvid": "BV1Xp4y1S72Q",
           "aid": 968367627,
@@ -8400,7 +9009,7 @@
           }
         },
         {
-          "rank": 105,
+          "rank": 110,
           "score": 105612,
           "bvid": "BV13x411n7HK",
           "aid": 13135071,
@@ -8447,7 +9056,7 @@
           }
         },
         {
-          "rank": 106,
+          "rank": 111,
           "score": 104063,
           "bvid": "BV1t44y157ae",
           "aid": 978109432,
@@ -8495,7 +9104,7 @@
           }
         },
         {
-          "rank": 107,
+          "rank": 112,
           "score": 101685,
           "bvid": "BV1pq4y1W7dm",
           "aid": 546679905,
@@ -8538,7 +9147,7 @@
           }
         },
         {
-          "rank": 108,
+          "rank": 113,
           "score": 100010,
           "bvid": "BV1Dx411z7ZR",
           "aid": 12058258,
@@ -8585,7 +9194,7 @@
           }
         },
         {
-          "rank": 109,
+          "rank": 114,
           "score": 99597,
           "bvid": "BV1rb411S7uz",
           "aid": 43168459,
@@ -8631,7 +9240,7 @@
           }
         },
         {
-          "rank": 110,
+          "rank": 115,
           "score": 98227,
           "bvid": "BV1T24y1q7sa",
           "aid": 693998208,
@@ -8678,7 +9287,7 @@
           }
         },
         {
-          "rank": 111,
+          "rank": 116,
           "score": 97896,
           "bvid": "BV1Zt411d7yo",
           "aid": 34163502,
@@ -8721,7 +9330,7 @@
           }
         },
         {
-          "rank": 112,
+          "rank": 117,
           "score": 96571,
           "bvid": "BV1yx411u7Pq",
           "aid": 15289803,
@@ -8768,7 +9377,7 @@
           }
         },
         {
-          "rank": 113,
+          "rank": 118,
           "score": 95991,
           "bvid": "BV1hFxvzhEFk",
           "aid": 115337236454218,
@@ -8815,7 +9424,7 @@
           }
         },
         {
-          "rank": 114,
+          "rank": 119,
           "score": 95492,
           "bvid": "BV1KF411P7CB",
           "aid": 301668090,
@@ -8858,7 +9467,7 @@
           }
         },
         {
-          "rank": 115,
+          "rank": 120,
           "score": 92960,
           "bvid": "BV1CG411P7d9",
           "aid": 433921635,
@@ -8905,7 +9514,7 @@
           }
         },
         {
-          "rank": 116,
+          "rank": 121,
           "score": 92260,
           "bvid": "BV1SE411R73i",
           "aid": 69454610,
@@ -8951,7 +9560,7 @@
           }
         },
         {
-          "rank": 117,
+          "rank": 122,
           "score": 91723,
           "bvid": "BV1uY4y1N7iT",
           "aid": 645704378,
@@ -8997,7 +9606,7 @@
           }
         },
         {
-          "rank": 118,
+          "rank": 123,
           "score": 91228,
           "bvid": "BV11D4y1c7UC",
           "aid": 722601539,
@@ -9044,7 +9653,7 @@
           }
         },
         {
-          "rank": 119,
+          "rank": 124,
           "score": 90812,
           "bvid": "BV1qK411P7No",
           "aid": 499689138,
@@ -9091,7 +9700,7 @@
           }
         },
         {
-          "rank": 120,
+          "rank": 125,
           "score": 89917,
           "bvid": "BV1dn4y1d7bZ",
           "aid": 1054914019,
@@ -9138,7 +9747,7 @@
           }
         },
         {
-          "rank": 121,
+          "rank": 126,
           "score": 87192,
           "bvid": "BV1jd4y1X7zu",
           "aid": 387799366,
@@ -9185,7 +9794,7 @@
           }
         },
         {
-          "rank": 122,
+          "rank": 127,
           "score": 86890,
           "bvid": "BV1WA411M7DW",
           "aid": 331769350,
@@ -9232,7 +9841,7 @@
           }
         },
         {
-          "rank": 123,
+          "rank": 128,
           "score": 86848,
           "bvid": "BV1Nr4y1b7cA",
           "aid": 769048810,
@@ -9275,7 +9884,7 @@
           }
         },
         {
-          "rank": 124,
+          "rank": 129,
           "score": 80933,
           "bvid": "BV1JMQLY5Ekj",
           "aid": 114144577590349,
@@ -9322,7 +9931,7 @@
           }
         },
         {
-          "rank": 125,
+          "rank": 130,
           "score": 80816,
           "bvid": "BV1ni4y1g7vg",
           "aid": 541731957,
@@ -9369,7 +9978,7 @@
           }
         },
         {
-          "rank": 126,
+          "rank": 131,
           "score": 80553,
           "bvid": "BV1Y8zQBwEFD",
           "aid": 115954755378634,
@@ -9416,7 +10025,7 @@
           }
         },
         {
-          "rank": 127,
+          "rank": 132,
           "score": 80510,
           "bvid": "BV1VW411S7zt",
           "aid": 32640160,
@@ -9459,7 +10068,7 @@
           }
         },
         {
-          "rank": 128,
+          "rank": 133,
           "score": 79790,
           "bvid": "BV1Ny4y1J7yi",
           "aid": 801742150,
@@ -9506,7 +10115,7 @@
           }
         },
         {
-          "rank": 129,
+          "rank": 134,
           "score": 78601,
           "bvid": "BV1mx41127zW",
           "aid": 10227992,
@@ -9553,7 +10162,7 @@
           }
         },
         {
-          "rank": 130,
+          "rank": 135,
           "score": 77985,
           "bvid": "BV1GT421r7m5",
           "aid": 1706460321,
@@ -9600,7 +10209,7 @@
           }
         },
         {
-          "rank": 131,
+          "rank": 136,
           "score": 77397,
           "bvid": "BV1Lt411K7ho",
           "aid": 62410340,
@@ -9646,7 +10255,7 @@
           }
         },
         {
-          "rank": 132,
+          "rank": 137,
           "score": 76437,
           "bvid": "BV1Ft4y1V7eJ",
           "aid": 983864190,
@@ -9692,7 +10301,7 @@
           }
         },
         {
-          "rank": 133,
+          "rank": 138,
           "score": 76247,
           "bvid": "BV1bm411R7gf",
           "aid": 1901929038,
@@ -9739,7 +10348,7 @@
           }
         },
         {
-          "rank": 134,
+          "rank": 139,
           "score": 76044,
           "bvid": "BV1MH4y1K7S9",
           "aid": 1053043215,
@@ -9786,7 +10395,7 @@
           }
         },
         {
-          "rank": 135,
+          "rank": 140,
           "score": 76020,
           "bvid": "BV1zs411S7bk",
           "aid": 2129666,
@@ -9832,7 +10441,7 @@
           }
         },
         {
-          "rank": 136,
+          "rank": 141,
           "score": 75952,
           "bvid": "BV19DqXYuEJ8",
           "aid": 113635271639496,
@@ -9878,7 +10487,7 @@
           }
         },
         {
-          "rank": 137,
+          "rank": 142,
           "score": 74116,
           "bvid": "BV1gHWVezEK8",
           "aid": 113004263768666,
@@ -9925,7 +10534,7 @@
           }
         },
         {
-          "rank": 138,
+          "rank": 143,
           "score": 73819,
           "bvid": "BV1Fs411Z7Eo",
           "aid": 934736,
@@ -9971,7 +10580,7 @@
           }
         },
         {
-          "rank": 139,
+          "rank": 144,
           "score": 72195,
           "bvid": "BV18CDSYsEWQ",
           "aid": 113440924438983,
@@ -10018,7 +10627,7 @@
           }
         },
         {
-          "rank": 140,
+          "rank": 145,
           "score": 70285,
           "bvid": "BV1xf4y1u7mV",
           "aid": 378979982,
@@ -10061,7 +10670,7 @@
           }
         },
         {
-          "rank": 141,
+          "rank": 146,
           "score": 69403,
           "bvid": "BV16b4y1m7Bh",
           "aid": 632652183,
@@ -10107,7 +10716,7 @@
           }
         },
         {
-          "rank": 142,
+          "rank": 147,
           "score": 69064,
           "bvid": "BV14Q4y1Z7KD",
           "aid": 715230382,
@@ -10150,7 +10759,7 @@
           }
         },
         {
-          "rank": 143,
+          "rank": 148,
           "score": 68779,
           "bvid": "BV1LM4y1M7Cf",
           "aid": 931505954,
@@ -10193,7 +10802,7 @@
           }
         },
         {
-          "rank": 144,
+          "rank": 149,
           "score": 67232,
           "bvid": "BV1UikqYwE1z",
           "aid": 113695384408353,
@@ -10240,7 +10849,7 @@
           }
         },
         {
-          "rank": 145,
+          "rank": 150,
           "score": 66599,
           "bvid": "BV16F411S7sA",
           "aid": 275794612,
@@ -10288,7 +10897,7 @@
           }
         },
         {
-          "rank": 146,
+          "rank": 151,
           "score": 66445,
           "bvid": "BV1cJ411678v",
           "aid": 79457787,
@@ -10335,7 +10944,7 @@
           }
         },
         {
-          "rank": 147,
+          "rank": 152,
           "score": 66367,
           "bvid": "BV1ox411P7jY",
           "aid": 1766007,
@@ -10381,7 +10990,53 @@
           }
         },
         {
-          "rank": 148,
+          "rank": 153,
+          "score": 66278,
+          "bvid": "BV1eK4y1E7Dm",
+          "aid": 885197223,
+          "title": "EVE【谐星堂】之馒头《走不了的就撸》全程高能！",
+          "short_title": "EVE【谐星堂】之馒头《走不了的就撸》全程高能！",
+          "author": "EVE雷霆救兵",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "玩家把联盟指挥的临场喊话剪成节奏鲜明的歌，连口头禅都成了副歌。《以爹之名》听完还想再来一首，可以接谐星堂这版馒头语音鬼畜。",
+          "tags": [
+            "国服",
+            "联盟二创"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1eK4y1E7Dm/",
+          "published_at": "2020-11-02T14:40:40.000+08:00",
+          "published_date": "2020-11-02",
+          "observed_at": "2026-12-12T18:12:24.918+08:00",
+          "duration": 155,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/a1689bb36c85441c07779c8198f73859bc69189b.jpg",
+          "metrics": {
+            "view": 131360,
+            "reply": 231,
+            "danmaku": 69,
+            "favorite": 1653,
+            "coin": 1711,
+            "like": 3095,
+            "share": 2478
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.31,
+            "C": 0.04,
+            "D": 0.486,
+            "viewTerm": 131360,
+            "replyTerm": 3580.5,
+            "coinTerm": 1368.8,
+            "favoriteTerm": 66.12,
+            "rawScore": 66278.45
+          }
+        },
+        {
+          "rank": 154,
           "score": 65255,
           "bvid": "BV1WP4y1x7ik",
           "aid": 889616128,
@@ -10424,7 +11079,7 @@
           }
         },
         {
-          "rank": 149,
+          "rank": 155,
           "score": 64865,
           "bvid": "BV1J14y1J7xs",
           "aid": 775913053,
@@ -10471,7 +11126,7 @@
           }
         },
         {
-          "rank": 150,
+          "rank": 156,
           "score": 63510,
           "bvid": "BV1cw4m1U7qg",
           "aid": 1103277525,
@@ -10518,7 +11173,7 @@
           }
         },
         {
-          "rank": 151,
+          "rank": 157,
           "score": 63243,
           "bvid": "BV1HfjCzSEyT",
           "aid": 114589408695250,
@@ -10565,7 +11220,7 @@
           }
         },
         {
-          "rank": 152,
+          "rank": 158,
           "score": 62986,
           "bvid": "BV1j4411s7wG",
           "aid": 53526523,
@@ -10608,7 +11263,7 @@
           }
         },
         {
-          "rank": 153,
+          "rank": 159,
           "score": 62610,
           "bvid": "BV1y3411A7XZ",
           "aid": 426638113,
@@ -10655,7 +11310,7 @@
           }
         },
         {
-          "rank": 154,
+          "rank": 160,
           "score": 61831,
           "bvid": "BV16r4y1p7ep",
           "aid": 767965575,
@@ -10702,7 +11357,7 @@
           }
         },
         {
-          "rank": 155,
+          "rank": 161,
           "score": 61181,
           "bvid": "BV1p9BxYjEac",
           "aid": 113537124932452,
@@ -10749,7 +11404,7 @@
           }
         },
         {
-          "rank": 156,
+          "rank": 162,
           "score": 59390,
           "bvid": "BV1Ju41117PJ",
           "aid": 508388556,
@@ -10792,7 +11447,7 @@
           }
         },
         {
-          "rank": 157,
+          "rank": 163,
           "score": 58154,
           "bvid": "BV1REdJYoEk8",
           "aid": 114300672808232,
@@ -10839,7 +11494,7 @@
           }
         },
         {
-          "rank": 158,
+          "rank": 164,
           "score": 57482,
           "bvid": "BV1nt411X7vr",
           "aid": 37122703,
@@ -10886,7 +11541,7 @@
           }
         },
         {
-          "rank": 159,
+          "rank": 165,
           "score": 57185,
           "bvid": "BV1ys4y1a79K",
           "aid": 949412937,
@@ -10929,7 +11584,7 @@
           }
         },
         {
-          "rank": 160,
+          "rank": 166,
           "score": 56970,
           "bvid": "BV1hz4y1o7jp",
           "aid": 585018525,
@@ -10972,7 +11627,7 @@
           }
         },
         {
-          "rank": 161,
+          "rank": 167,
           "score": 56102,
           "bvid": "BV1geHSzfELZ",
           "aid": 115178960066533,
@@ -11019,7 +11674,7 @@
           }
         },
         {
-          "rank": 162,
+          "rank": 168,
           "score": 54483,
           "bvid": "BV1Hj411Q7k8",
           "aid": 445100016,
@@ -11062,7 +11717,7 @@
           }
         },
         {
-          "rank": 163,
+          "rank": 169,
           "score": 53636,
           "bvid": "BV1QJ4m1A7ck",
           "aid": 1254723720,
@@ -11109,7 +11764,7 @@
           }
         },
         {
-          "rank": 164,
+          "rank": 170,
           "score": 51508,
           "bvid": "BV1q1421k7qi",
           "aid": 1556067320,
@@ -11156,7 +11811,7 @@
           }
         },
         {
-          "rank": 165,
+          "rank": 171,
           "score": 50382,
           "bvid": "BV1jA411n7Pt",
           "aid": 329331272,
@@ -11203,7 +11858,7 @@
           }
         },
         {
-          "rank": 166,
+          "rank": 172,
           "score": 50105,
           "bvid": "BV1s64y1675E",
           "aid": 759420765,
@@ -11246,7 +11901,7 @@
           }
         },
         {
-          "rank": 167,
+          "rank": 173,
           "score": 49432,
           "bvid": "BV12t4y1S7if",
           "aid": 626995152,
@@ -11293,7 +11948,54 @@
           }
         },
         {
-          "rank": 168,
+          "rank": 174,
+          "score": 48147,
+          "bvid": "BV14s411L7g2",
+          "aid": 25501226,
+          "title": "EVE - 欧服华人发展史！大型网络科幻番剧第一季总集篇！",
+          "short_title": "欧服华人发展史！大型网络科幻番剧第一季总集篇",
+          "author": "hitncl",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "会战史话",
+          "summary": "想补欧服华人联盟的早期故事，可以从这个第一季总集入手。原片按分 P 收录各集，建议从开头认清人物与阵营，再挑想追的战役继续看，适合留出几次观看时间慢慢补。",
+          "tags": [
+            "欧服华人史",
+            "14P全集",
+            "大型科幻番剧"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV14s411L7g2/",
+          "published_at": "2018-06-24T14:58:34.000+08:00",
+          "published_date": "2018-06-24",
+          "observed_at": "2026-12-07T07:40:00.000+08:00",
+          "duration": 25549,
+          "part_count": 14,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/4323b1d5112cbab5ab06f26fe23bc7f171793896.jpg",
+          "metrics": {
+            "view": 164000,
+            "reply": 717,
+            "danmaku": 5055,
+            "favorite": 4244,
+            "coin": 4876,
+            "like": 4243,
+            "share": 1723
+          },
+          "breakdown": {
+            "P": 0.235,
+            "A": 1,
+            "B": 0.54,
+            "C": 0.09,
+            "D": 0.718,
+            "viewTerm": 38540,
+            "replyTerm": 19359,
+            "coinTerm": 8776.8,
+            "favoriteTerm": 381.96,
+            "rawScore": 48147.47
+          }
+        },
+        {
+          "rank": 175,
           "score": 41589,
           "bvid": "BV12n4y1d7Xe",
           "aid": 1054917832,
@@ -11340,7 +12042,7 @@
           }
         },
         {
-          "rank": 169,
+          "rank": 176,
           "score": 34564,
           "bvid": "BV1EY411d77m",
           "aid": 263077083,
@@ -11387,7 +12089,7 @@
           }
         },
         {
-          "rank": 170,
+          "rank": 177,
           "score": 23685,
           "bvid": "BV1DW411H7Pf",
           "aid": 19129190,

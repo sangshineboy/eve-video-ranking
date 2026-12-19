@@ -1,62 +1,116 @@
 import type { RankedWork } from '../types/ranking'
 
 export const VIDEO_TYPE_OPTIONS = [
-  '会战名场面',
-  '语音名场面',
-  '玩家名场面',
-  '官方名场面',
-  '名曲名场面',
-  '整活名场面',
-  '散打名场面',
-  'H叔名场面',
-  '其他名场面',
+  '会战精选',
+  '语音精选',
+  '深度解析',
+  '新伊甸名曲',
+  '玩家整活',
+  '泰坦把自己投出去了',
+  'N老板名场面',
+  '游戏运营',
+  '其他',
 ] as const
 
-const MUSIC_RE = /名曲|主题曲|音乐|歌曲|BGM|GMV|MV/i
+const MUSIC_RE = /名曲|主题曲|音乐|歌曲|翻唱|BGM|GMV|MV/i
 
-const VIDEO_TYPE_OVERRIDES: Record<string, string> = {
-  BV1A54y1z7f9: '玩家名场面',
-  BV1eW41137i1: '玩家名场面',
-  BV1Zs411w7Xx: '其他名场面',
-  BV1nt411X7vr: '其他名场面',
-  BV1PK411j76n: '其他名场面',
-  BV1aT4y1u7rK: '其他名场面',
-  BV1ke4y1W7y7: '其他名场面',
-  BV1PK411H71Q: '其他名场面',
-  BV11S4y1f7yt: '名曲名场面',
-  BV1ca411m7Pt: '名曲名场面',
-  BV1uY4y1N7iT: '名曲名场面',
-  BV1gF411x7LG: '名曲名场面',
-  BV18C41157kw: '名曲名场面',
-  BV1S5411j7GK: '官方名场面',
-  BV1hpbp6oEkf: '整活名场面',
-  BV1Gs411w7r3: '其他名场面',
-  BV1xs411w7Bo: '其他名场面',
-  BV1wb411P76h: '其他名场面',
-  BV1rb411S7uz: '其他名场面',
-  BV1w5411T7KW: '其他名场面',
-  BV1nM4y1N7WU: '其他名场面',
-  BV1MZ4y1S74K: '其他名场面',
-  BV1r44y1M7Yp: '其他名场面',
-  BV1n94y1f7BU: '其他名场面',
-  BV1m8411V7MD: '其他名场面',
-  BV1KJ411g7Ep: '整活名场面',
-  BV1Yt4y1r7GM: '玩家名场面',
+const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
+  // 泰坦把自己投出去了
+  BV1nZ421m7QU: '泰坦把自己投出去了',
+  BV1Na411u7a2: '泰坦把自己投出去了',
+  BV1Je4y1d7WV: '泰坦把自己投出去了',
+  BV1Qy411a7yP: '泰坦把自己投出去了',
+
+  // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」）
+  BV1SE411R73i: 'N老板名场面',
+  BV1A54y1z7f9: 'N老板名场面',
+  BV1Yt4y1r7GM: 'N老板名场面',
+  BV1eW41137i1: ['N老板名场面', '泰坦把自己投出去了'],
+
+  // 新伊甸名曲
+  BV1Yx411P783: '新伊甸名曲',
+  BV1eK4y1E7Dm: '新伊甸名曲',
+  BV1uY4y1N7iT: '新伊甸名曲',
+  BV11S4y1f7yt: '新伊甸名曲',
+  BV1ca411m7Pt: '新伊甸名曲',
+  BV1gF411x7LG: '新伊甸名曲',
+  BV18C41157kw: '新伊甸名曲',
+  BV1gR4y147uz: '新伊甸名曲',
+  BV1VW411S7zt: '新伊甸名曲',
+
+  // 游戏运营
+  BV1Gs411w7r3: '游戏运营',
+  BV1xs411w7Bo: '游戏运营',
+  BV1HP411F7f4: '游戏运营',
+  BV1th41167Lr: '游戏运营',
+  BV1MB4y1G7nS: '游戏运营',
+  BV1EY411d77m: '游戏运营',
+  BV1ni4y1g7vg: '游戏运营',
+  BV1cJ411678v: '游戏运营',
+
+  // 深度解析
+  BV12z4y1s759: '深度解析',
+  BV1Ft4y1V7eJ: '深度解析',
+  BV1jY4y1P7vX: '深度解析',
+  BV1nY411z75h: '深度解析',
+  BV1o14y1v7tK: '深度解析',
+  BV1ys4y1a79K: '深度解析',
+  BV1r44y1M7Yp: '深度解析',
+  BV1ke4y1W7y7: '深度解析',
+  BV1PK411j76n: '深度解析',
+  BV1aT4y1u7rK: '深度解析',
+  BV1PK411H71Q: '深度解析',
+  BV1nM4y1N7WU: '深度解析',
+  BV1NLDXBDEf2: '深度解析',
+  BV1nt411X7vr: '深度解析',
+  BV1Zs411w7Xx: '深度解析',
+  BV1pW411n7Fd: '深度解析',
+  BV1cw4m1U7qg: '深度解析',
+  BV1UikqYwE1z: '深度解析',
+  BV1dj411q75v: '深度解析',
+
+  // 会战精选
+  BV1bs411o7Wo: '会战精选',
+  BV1px411P72F: '会战精选',
+
+  // 语音精选
+  BV19x411P7hh: '语音精选',
+  BV1kx411A7Qr: '语音精选',
+  BV1nC4y1S7v5: '语音精选',
+  BV1sm411B72H: '语音精选',
+
+  // 玩家整活
+  BV1hpbp6oEkf: '玩家整活',
+  BV1KJ411g7Ep: '玩家整活',
+  BV1wb411P76h: '玩家整活',
+  BV1rb411S7uz: '玩家整活',
+  BV1kL411T7BU: '玩家整活',
+  BV1jt9yBHEMR: '玩家整活',
+
+  // 其他
+  BV1yK4y1o726: '其他',
+  BV1S5411j7GK: '其他',
+  BV1Vx411N7xi: '其他',
+  BV1tZHW6TEbS: '其他',
+  BV1KA411r7Ka: '其他',
+}
+
+export function getVideoTypes(work: Pick<RankedWork, 'bvid' | 'author' | 'category' | 'title' | 'tags'>): string[] {
+  const override = VIDEO_TYPE_OVERRIDES[work.bvid]
+  if (override) return typeof override === 'string' ? [override] : [...override]
+
+  if (work.category === '高燃语音' || (work.tags || []).includes('语音名场面')) return ['语音精选']
+
+  const text = `${work.title} ${(work.tags || []).join(' ')}`
+  if (MUSIC_RE.test(text)) return ['新伊甸名曲']
+
+  if (work.category === '会战史话') return ['会战精选']
+  if (work.category === '官方宣传') return ['游戏运营']
+  if (work.category === '整活名场面') return ['玩家整活']
+  if (work.category === '科普攻略') return ['深度解析']
+  return ['其他']
 }
 
 export function getVideoType(work: Pick<RankedWork, 'bvid' | 'author' | 'category' | 'title' | 'tags'>): string {
-  const override = VIDEO_TYPE_OVERRIDES[work.bvid]
-  if (override) return override
-
-  if (work.author === 'hitncl') return 'H叔名场面'
-  if (work.category === '高燃语音' || (work.tags || []).includes('语音名场面')) return '语音名场面'
-
-  const text = `${work.title} ${(work.tags || []).join(' ')}`
-  if (MUSIC_RE.test(text)) return '名曲名场面'
-
-  if (work.category === '会战史话') return '会战名场面'
-  if (work.category === '官方宣传') return '官方名场面'
-  if (work.category === '整活名场面') return '整活名场面'
-  if (work.category === '科普攻略') return '玩家名场面'
-  return '其他名场面'
+  return getVideoTypes(work)[0]
 }

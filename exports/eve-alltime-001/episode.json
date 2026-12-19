@@ -461,8 +461,8 @@
       "bvid": "BV1Vx411N7xi",
       "rank": 15,
       "score": 480925,
-      "title": "夭寿啦！央视直播EVE啦！",
-      "short_title": "央视《防务新观察》里的 EVE 画面",
+      "title": "夭寿啦！C站直播EVE啦！",
+      "short_title": "夭寿啦！C站直播EVE啦！",
       "author": "Republic氵",
       "source_url": "https://www.bilibili.com/video/BV1Vx411N7xi/",
       "published_at": "2014-12-24T10:35:55.000Z",
@@ -485,7 +485,7 @@
       "provenance": {
         "website": {
           "category": "整活名场面",
-          "summary": "央视《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个圈内梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。"
+          "summary": "C站《防务新观察》曾在讨论星舰计划时使用 EVE 游戏画面。这条转载分两段，想知道这个圈内梗的来历，可以到原片找节目画面里的游戏署名，再听节目在用这些画面解释什么。"
         }
       }
     },
@@ -650,8 +650,40 @@
       }
     },
     {
-      "bvid": "BV1tw4m1v7iV",
+      "bvid": "BV1Yg41177rY",
       "rank": 21,
+      "score": 390055,
+      "title": "【卢克文工作室】太空资源争夺与星际时代，EVE手游跨圈航天专题",
+      "short_title": "【卢克文工作室】太空资源争夺与星际时代，EVE手游跨圈…",
+      "author": "卢克文工作室",
+      "source_url": "https://www.bilibili.com/video/BV1Yg41177rY/",
+      "published_at": "2021-07-31T20:19:27.000+08:00",
+      "observed_at": "2026-12-10T20:28:29.668+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 604755,
+        "reply": 880,
+        "danmaku": 4157,
+        "favorite": 1393,
+        "coin": 1962,
+        "like": 16357,
+        "share": 521
+      },
+      "video": "videos/BV1Yg41177rY.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "官方宣传",
+          "summary": "这是卢克文工作室围绕现实太空竞赛制作的视频，内含《星战前夜：无烬星河》的公测推广。想了解手游当年怎样借航天话题做跨圈传播，可以去原片看节目如何从现实议题转入游戏介绍。"
+        }
+      }
+    },
+    {
+      "bvid": "BV1tw4m1v7iV",
+      "rank": 22,
       "score": 384289,
       "title": "EVE国际服 200人VS30人？？？ 你这一句话听错差点把老外们给吓死！",
       "short_title": "200人VS30人？听错一句话差点把老外吓死！",
@@ -683,7 +715,7 @@
     },
     {
       "bvid": "BV1TQJuzMEpr",
-      "rank": 22,
+      "rank": 23,
       "score": 368857,
       "title": "EVE国际服 后半夜极限集结1600人，只为向全宇宙证明自己的决心",
       "short_title": "后半夜极限集结1600人，向全宇宙证明决心",
@@ -715,7 +747,7 @@
     },
     {
       "bvid": "BV1GsJ96sEeP",
-      "rank": 23,
+      "rank": 24,
       "score": 356527,
       "title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
       "short_title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
@@ -747,7 +779,7 @@
     },
     {
       "bvid": "BV1Cw4m1m7Mm",
-      "rank": 24,
+      "rank": 25,
       "score": 351449,
       "title": "EVE欧服 用几个谐音字和形近字如何戏耍老外？",
       "short_title": "用几个谐音字和形近字如何戏耍老外？",
@@ -776,42 +808,10 @@
           "summary": "谐音字和形近字在聊天里很常见，放进欧服情报战会怎样？这则短片适合想看中文语言梗和间谍玩法如何碰到一起的观众。点开原片，留意玩家和机器各自读出了什么。"
         }
       }
-    },
-    {
-      "bvid": "BV1Ji4y1X7TR",
-      "rank": 25,
-      "score": 335322,
-      "title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
-      "short_title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
-      "author": "CCheny6",
-      "source_url": "https://www.bilibili.com/video/BV1Ji4y1X7TR/",
-      "published_at": "2021-12-30T20:00:11.000+08:00",
-      "observed_at": "2026-12-07T07:40:00.000+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 593668,
-        "reply": 930,
-        "danmaku": 804,
-        "favorite": 1800,
-        "coin": 908,
-        "like": 22865,
-        "share": 439
-      },
-      "video": "videos/BV1Ji4y1X7TR.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "会战史话",
-          "summary": "想了解「不许录音」背后的国服语境，可以从这期长解说入手。作者先把 EVE 当作玩家的「第二人生」来聊，再把录音放进 PIBC 的联盟史。建议看原片的上下文，理解各方说法。"
-        }
-      }
     }
   ],
   "copy": {
-    "opening_subtitle": "汇聚 B 站新伊甸高热历史视频，按周刊哔哩哔哩排行榜 #852 综合公式透明排榜，支持端游与手游多维筛选检索。",
+    "opening_subtitle": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与公开公式总榜，支持按分类、服区与年份多维检索。",
     "outro_text": "数据快照归档于星海漫游笔记 · 视频榜，点击标题前往 B 站支持原作者。"
   },
   "music": {

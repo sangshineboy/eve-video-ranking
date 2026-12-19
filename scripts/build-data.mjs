@@ -206,8 +206,9 @@ function processIssue(issueDef, editorial, siteConfig) {
     const platform = note.platform || raw.platform || classifyPlatform(candidate)
     const category = note.category || classifyCategory(candidate)
     const summary = note.summary?.trim() || MISSING_GUIDE
+    const title = note.title?.trim() || candidate.title
     const shortTitle =
-      note.short_title || (candidate.title.length > 28 ? `${candidate.title.slice(0, 27)}…` : candidate.title)
+      note.short_title || (title.length > 28 ? `${title.slice(0, 27)}…` : title)
 
     try {
       rankWorks([candidate])
@@ -220,6 +221,7 @@ function processIssue(issueDef, editorial, siteConfig) {
       const target = below ? extras : valid
       target.push({
         ...candidate,
+        title,
         platform,
         category,
         summary,

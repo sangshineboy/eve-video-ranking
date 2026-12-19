@@ -4,7 +4,7 @@ import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
-import { getVideoType, VIDEO_TYPE_OPTIONS } from '../utils/videoTypes'
+import { getVideoTypes, VIDEO_TYPE_OPTIONS } from '../utils/videoTypes'
 
 import picks from '../../data/picks.json'
 
@@ -274,11 +274,11 @@ export function RankingView({
     let list = visible.filter((w) => {
       if (platform !== '全部' && w.platform !== platform) return false
       if (server && w.server !== server) return false
-      if (category !== '全部' && getVideoType(w) !== category) return false
+      if (category !== '全部' && !getVideoTypes(w).includes(category)) return false
       if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
       if (q) {
         const serverText = w.server && w.server !== '未标注' ? w.server : ''
-        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${getVideoType(w)} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
+        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${getVideoTypes(w).join(' ')} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
@@ -315,7 +315,7 @@ export function RankingView({
         aria-label="排序方式"
         value={sortBy}
         onChange={(e) => setSortBy(e.target.value as SortKey)}
-        className={`${docked ? 'py-[11px]' : 'py-[5px]'} shrink-0 border border-slate-300 bg-white px-1.5 text-xs leading-4 text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500`}
+        className={`${docked ? 'h-8 sm:h-9 min-w-0 max-w-[84px] sm:max-w-none px-1 sm:px-2 text-[11px] sm:text-xs' : 'py-[5px] px-1.5 sm:px-2 text-xs'} shrink-0 border border-slate-300 bg-white leading-4 text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500`}
       >
         <option value="score">综合得分</option>
         <option value="view">按播放量</option>
@@ -326,7 +326,7 @@ export function RankingView({
         <option value="published_oldest">按最早投稿</option>
       </select>
       <div
-        className={`inline-flex ${docked ? 'h-10' : 'h-7'} items-stretch bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0`}
+        className={`inline-flex ${docked ? 'h-8 sm:h-9' : 'h-7'} items-stretch bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 shrink-0`}
         role="group"
         aria-label="排布模式"
       >
@@ -334,29 +334,31 @@ export function RankingView({
           type="button"
           onClick={() => handleChangeViewMode('list')}
           aria-pressed={viewMode === 'list'}
+          aria-label="单排列表视图"
           title="单排列表视图"
-          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1 ${docked ? 'px-1.5 sm:px-2' : 'px-1.5 sm:px-2'} text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'list'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <List className="w-3.5 h-3.5 shrink-0" />
-          <span>单排</span>
+          <span className={docked ? 'hidden sm:inline' : ''}>单排</span>
         </button>
         <button
           type="button"
           onClick={() => handleChangeViewMode('grid')}
           aria-pressed={viewMode === 'grid'}
+          aria-label="双排卡片视图"
           title="双排卡片视图"
-          className={`inline-flex items-center gap-1 px-1.5 sm:px-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1 ${docked ? 'px-1.5 sm:px-2' : 'px-1.5 sm:px-2'} text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
             viewMode === 'grid'
               ? 'bg-sky-600 text-white'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-          <span>双排</span>
+          <span className={docked ? 'hidden sm:inline' : ''}>双排</span>
         </button>
         <button
           type="button"
@@ -387,14 +389,14 @@ export function RankingView({
           <span>四排</span>
         </button>
       </div>
-      <label className={`inline-flex ${docked ? 'h-10' : 'h-7'} shrink-0 items-center gap-1.5 border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200`}>
+      <label className={`inline-flex ${docked ? 'h-8 sm:h-9 px-1.5 sm:px-2 text-[11px] sm:text-xs' : 'h-7 px-2 text-xs'} shrink-0 items-center gap-1 sm:gap-1.5 border border-slate-300 bg-white font-medium text-slate-700 whitespace-nowrap cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200`}>
         <input
           type="checkbox"
           checked={showScore}
           onChange={(event) => handleChangeShowScore(event.target.checked)}
           className="size-3.5 shrink-0 accent-sky-600 cursor-pointer"
         />
-        显示得分
+        <span>{docked ? <><span className="hidden sm:inline">显示</span>得分</> : '显示得分'}</span>
       </label>
     </>
   )
@@ -484,7 +486,7 @@ export function RankingView({
                 </p>
               )}
               <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                {all ? '总榜收录播放量达到 10 万的作品，也包括入坑科普和官方宣传。' : '从最早的投稿开始，回看两服会战、舰队语音和玩家整活。入榜作品保留总榜名次，其余标为「精选」。'}
+                {all ? '总榜收录 B 站累计播放 10 万以上的 EVE 端游与手游视频，按 #852 综合公式透明计分排序。' : '按时间线回看新伊甸会战精选、语音精选、名曲与玩家整活；入榜作品保留总榜名次，其余标为「精选」。'}
               </p>
             </div>
             {/* Tactical Filter Toolbar */}
@@ -599,13 +601,13 @@ export function RankingView({
                 role="group"
                 aria-label="悬浮榜单显示选项"
                 style={{ top: dockedControlsTop }}
-                className="fixed right-3 z-35 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 border border-slate-300 bg-white p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950"
+                className="fixed left-2 right-2 sm:left-auto sm:right-3 z-35 flex flex-nowrap items-center justify-between sm:justify-start gap-1 sm:gap-1.5 overflow-x-auto border border-slate-300 bg-white/95 backdrop-blur-sm p-1 sm:p-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-950/95"
               >
                 <select
                   aria-label="视频类型筛选"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="h-10 shrink-0 border border-slate-300 bg-white px-1.5 text-xs text-slate-800 sm:px-2 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500"
+                  className="h-8 sm:h-9 min-w-0 flex-1 sm:flex-none sm:max-w-[160px] border border-slate-300 bg-white px-1 sm:px-2 text-[11px] sm:text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 focus:outline-none focus:border-sky-500"
                 >
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>{cat === '全部' ? '全部类型' : cat}</option>
