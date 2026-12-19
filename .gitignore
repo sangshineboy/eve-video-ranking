@@ -8,3 +8,5 @@ data/snapshots/fetch-log.json
 /video-scripts/
 /public/assets/covers/*
 !/public/assets/covers/README.md
+deploy_key
+deploy_key.pub
