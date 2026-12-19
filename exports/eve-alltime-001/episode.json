@@ -650,40 +650,8 @@
       }
     },
     {
-      "bvid": "BV1Yg41177rY",
-      "rank": 21,
-      "score": 390055,
-      "title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈厮杀，中国入局大势所趋",
-      "short_title": "【卢克文工作室】美日欧太空军已齐活？太空资源争夺将惨烈…",
-      "author": "卢克文工作室",
-      "source_url": "https://www.bilibili.com/video/BV1Yg41177rY/",
-      "published_at": "2021-07-31T20:19:27.000+08:00",
-      "observed_at": "2026-12-10T20:28:29.668+08:00",
-      "part_count": 1,
-      "metrics": {
-        "view": 604755,
-        "reply": 880,
-        "danmaku": 4157,
-        "favorite": 1393,
-        "coin": 1962,
-        "like": 16357,
-        "share": 521
-      },
-      "video": "videos/BV1Yg41177rY.mp4",
-      "clip": {
-        "start": 0,
-        "end": 30
-      },
-      "provenance": {
-        "website": {
-          "category": "官方宣传",
-          "summary": "这是卢克文工作室围绕现实太空竞赛制作的视频，内含《星战前夜：无烬星河》的公测推广。想了解手游当年怎样借航天话题做跨圈传播，可以去原片看节目如何从现实议题转入游戏介绍。"
-        }
-      }
-    },
-    {
       "bvid": "BV1tw4m1v7iV",
-      "rank": 22,
+      "rank": 21,
       "score": 384289,
       "title": "EVE国际服 200人VS30人？？？ 你这一句话听错差点把老外们给吓死！",
       "short_title": "200人VS30人？听错一句话差点把老外吓死！",
@@ -715,7 +683,7 @@
     },
     {
       "bvid": "BV1TQJuzMEpr",
-      "rank": 23,
+      "rank": 22,
       "score": 368857,
       "title": "EVE国际服 后半夜极限集结1600人，只为向全宇宙证明自己的决心",
       "short_title": "后半夜极限集结1600人，向全宇宙证明决心",
@@ -747,7 +715,7 @@
     },
     {
       "bvid": "BV1GsJ96sEeP",
-      "rank": 24,
+      "rank": 23,
       "score": 356527,
       "title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
       "short_title": "“最强”中国玩家和“最强”外国玩家差别有多大？",
@@ -779,7 +747,7 @@
     },
     {
       "bvid": "BV1Cw4m1m7Mm",
-      "rank": 25,
+      "rank": 24,
       "score": 351449,
       "title": "EVE欧服 用几个谐音字和形近字如何戏耍老外？",
       "short_title": "用几个谐音字和形近字如何戏耍老外？",
@@ -806,6 +774,38 @@
         "website": {
           "category": "整活名场面",
           "summary": "谐音字和形近字在聊天里很常见，放进欧服情报战会怎样？这则短片适合想看中文语言梗和间谍玩法如何碰到一起的观众。点开原片，留意玩家和机器各自读出了什么。"
+        }
+      }
+    },
+    {
+      "bvid": "BV1Ji4y1X7TR",
+      "rank": 25,
+      "score": 335322,
+      "title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
+      "short_title": "这个频道不许录音！最嚣张的网游“皇帝”终于垮台了！",
+      "author": "CCheny6",
+      "source_url": "https://www.bilibili.com/video/BV1Ji4y1X7TR/",
+      "published_at": "2021-12-30T20:00:11.000+08:00",
+      "observed_at": "2026-12-07T07:40:00.000+08:00",
+      "part_count": 1,
+      "metrics": {
+        "view": 593668,
+        "reply": 930,
+        "danmaku": 804,
+        "favorite": 1800,
+        "coin": 908,
+        "like": 22865,
+        "share": 439
+      },
+      "video": "videos/BV1Ji4y1X7TR.mp4",
+      "clip": {
+        "start": 0,
+        "end": 30
+      },
+      "provenance": {
+        "website": {
+          "category": "会战史话",
+          "summary": "想了解「不许录音」背后的国服语境，可以从这期长解说入手。作者先把 EVE 当作玩家的「第二人生」来聊，再把录音放进 PIBC 的联盟史。建议看原片的上下文，理解各方说法。"
         }
       }
     }

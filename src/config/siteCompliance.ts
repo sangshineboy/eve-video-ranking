@@ -5,7 +5,7 @@ export const CONTACT_EMAIL = 'sangshineboy@qq.com'
 export const QQ_GROUP_NUMBER = '684345223'
 export const QQ_GROUP_JOIN_URL = 'https://qm.qq.com/q/EPRc1bJbCU'
 
-export const ICP_NUMBER = '待补全：X ICP备XXXXXXXX号-1'
+export const ICP_NUMBER = '苏ICP备2026104062号-1'
 export const ICP_URL = 'https://beian.miit.gov.cn/'
 
 // 预留公安备案号，非空时页脚自动渲染
