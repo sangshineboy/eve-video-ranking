@@ -272,6 +272,12 @@ function processIssue(issueDef, editorial, siteConfig) {
   }
   const observedTimes = ranked.map((w) => w.observed_at).filter(Boolean).sort()
   const observedAt = currSnap.observed_at || observedTimes[observedTimes.length - 1] || beijingIso()
+  const pickTimes = [...ranked, ...extras]
+    .filter((w) => Boolean(picks[w.bvid]))
+    .map((w) => w.observed_at)
+    .filter(Boolean)
+    .sort()
+  const picksUpdatedAt = pickTimes[pickTimes.length - 1] || observedAt
 
   const toCard = (w) => ({
     rank: w.rank,
@@ -347,6 +353,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     published_at: issueDef.published_at || observedAt,
     date: (issueDef.published_at || observedAt).slice(0, 10).replace(/-/g, '.'),
     observed_at: observedAt,
+    picks_updated_at: picksUpdatedAt,
     deck: issueDef.deck,
     intro: issueDef.intro,
     stats: {

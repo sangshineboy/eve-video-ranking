@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github } from 'lucide-react'
+import { Github, Info } from 'lucide-react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { BackToRanking } from './components/BackToRanking'
@@ -10,9 +10,11 @@ import { InsightsView } from './components/InsightsView'
 import { FriendLinksView } from './components/FriendLinksView'
 import { FriendLinksDialog } from './components/FriendLinksDialog'
 import { SiteNotices } from './components/SiteNotices'
+import { SiteDialog } from './components/SiteDialog'
 import { WelcomeNoticeModal } from './components/WelcomeNoticeModal'
 import { RandomVideoModal, type RankingScope } from './components/RandomVideoModal'
 import { RulesDialog } from './components/RulesDialog'
+import { BilibiliFallbackDialog } from './components/BilibiliFallbackDialog'
 import {
   BRAND_NAME,
   ICP_NUMBER,
@@ -76,6 +78,8 @@ export default function App({ page = 'ranking' }: AppProps) {
   const openFriendLinks = () => friendLinksDialog.current?.showModal()
   const rulesDialog = useRef<HTMLDialogElement>(null)
   const openRules = () => rulesDialog.current?.showModal()
+  const statsDialog = useRef<HTMLDialogElement>(null)
+  const openStats = () => statsDialog.current?.showModal()
 
   const acceptWelcomeNotice = () => {
     try {
@@ -201,6 +205,17 @@ export default function App({ page = 'ranking' }: AppProps) {
                 </a>
               </>
             )}
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+            <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-normal text-slate-500 dark:text-slate-400 tabular-nums" />
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={openStats}
+              className="cursor-pointer whitespace-nowrap font-normal text-slate-500 underline-offset-4 transition-colors hover:text-sky-500 hover:underline dark:text-slate-400"
+            >
+              统计说明
+            </button>
           </nav>
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-slate-500 dark:text-slate-400">
             <span className="whitespace-nowrap">© 2026 {BRAND_NAME}</span>
@@ -226,8 +241,6 @@ export default function App({ page = 'ranking' }: AppProps) {
                 </a>
               </>
             )}
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-            <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 tabular-nums" />
           </div>
         </div>
       </footer>
@@ -248,6 +261,27 @@ export default function App({ page = 'ranking' }: AppProps) {
         rankingHref={pageHrefs.ranking}
       />
       <FriendLinksDialog ref={friendLinksDialog} links={friendLinks} />
+      <BilibiliFallbackDialog />
+      <SiteDialog
+        ref={statsDialog}
+        id="visitor-stats-dialog"
+        title="访问统计说明"
+        icon={<Info aria-hidden="true" className="size-5 shrink-0 text-sky-600 dark:text-sky-400" />}
+      >
+        <div className="space-y-3.5 px-4 py-5 text-sm leading-relaxed text-slate-700 sm:px-5 dark:text-slate-300">
+          <p>页脚展示今日访问量、总访问量和总访问人数，今日数据按北京时间（UTC+8）划分。</p>
+          <p>本站使用第三方统计服务展示访问数据，浏览器本地存储用于访问去重。仅在正式站点前台可见，且满足首次访问、跨北京时间零点或距上次成功上报满 30 分钟冷却期时，随页面打开或切回前台触发一次计数上报（持续停留不会定时自动上报），冷却期内仅做只读查询。</p>
+          <p>统计请求不携带 Cookie 或 Referer，本站不会主动提交用户账号、姓名等身份信息。</p>
+          <form method="dialog" className="flex justify-end pt-1">
+            <button
+              type="submit"
+              className="min-h-10 cursor-pointer border border-sky-500/50 bg-sky-500/10 px-4 text-xs font-semibold text-sky-700 hover:bg-sky-500/20 sm:text-sm dark:text-sky-300"
+            >
+              知道了
+            </button>
+          </form>
+        </div>
+      </SiteDialog>
       <WelcomeNoticeModal open={showWelcomeNotice} onAccept={acceptWelcomeNotice} />
     </div>
   )

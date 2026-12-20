@@ -65,7 +65,7 @@ export function Header({
                   {SITE_NAME.slice(BRAND_NAME.length)}
                 </span>
               </span>
-              <p className="font-mono-num text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.18em] text-slate-500 dark:text-slate-400 uppercase truncate">
+              <p className="text-[10px] sm:text-[11px] tracking-wide text-slate-500 dark:text-slate-400 truncate">
                 {site.site_en}
               </p>
             </div>

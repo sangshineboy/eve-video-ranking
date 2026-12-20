@@ -1,7 +1,25 @@
 import type { MouseEvent } from 'react'
 
-const WEB_FALLBACK_DELAY_MS = 2000
+const WEB_FALLBACK_DELAY_MS = 1200
 let cancelPendingFallback: (() => void) | undefined
+
+export interface BilibiliFallbackPayload {
+  url: string
+}
+
+type FallbackListener = (payload: BilibiliFallbackPayload) => void
+let fallbackListener: FallbackListener | undefined
+
+export function subscribeBilibiliFallback(listener: FallbackListener) {
+  fallbackListener = listener
+  return () => {
+    if (fallbackListener === listener) fallbackListener = undefined
+  }
+}
+
+export function cancelBilibiliFallback() {
+  cancelPendingFallback?.()
+}
 
 export function openBilibiliVideo(event: MouseEvent<HTMLAnchorElement>, aid: number) {
   const webUrl = new URL(event.currentTarget.href)
@@ -40,11 +58,11 @@ function openBilibiliApp(event: MouseEvent<Element>, appPath: string, webUrl: st
   event.preventDefault()
   cancelPendingFallback?.()
 
-  if (android && /Chrome\//i.test(userAgent) && !/\bwv\b/i.test(userAgent)) {
-    const fallback = encodeURIComponent(webUrl)
-    window.location.assign(`intent://${appPath}#Intent;scheme=bilibili;package=tv.danmaku.bili;S.browser_fallback_url=${fallback};end`)
-    return
-  }
+  const useAndroidIntent = android && /Chrome\//i.test(userAgent) && !/\bwv\b/i.test(userAgent)
+  const fallback = encodeURIComponent(webUrl)
+  const launchUrl = useAndroidIntent
+    ? `intent://${appPath}#Intent;scheme=bilibili;package=tv.danmaku.bili;S.browser_fallback_url=${fallback};end`
+    : `bilibili://${appPath}`
 
   const cancel = () => {
     window.clearTimeout(timer)
@@ -57,11 +75,17 @@ function openBilibiliApp(event: MouseEvent<Element>, appPath: string, webUrl: st
   }
   const timer = window.setTimeout(() => {
     cancel()
-    if (!document.hidden) window.location.assign(webUrl)
+    if (!document.hidden) {
+      if (fallbackListener) {
+        fallbackListener({ url: webUrl })
+      } else {
+        window.location.assign(webUrl)
+      }
+    }
   }, WEB_FALLBACK_DELAY_MS)
 
   cancelPendingFallback = cancel
   document.addEventListener('visibilitychange', onVisibilityChange)
   window.addEventListener('pagehide', cancel)
-  window.location.assign(`bilibili://${appPath}`)
+  window.location.assign(launchUrl)
 }

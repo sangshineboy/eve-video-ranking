@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { TouchEvent, WheelEvent } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent, TouchEvent, WheelEvent } from 'react'
 import {
   ChevronDown,
   ChevronUp,
@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react'
 import type { RankedWork, RankingIssue } from '../types/ranking'
-import { openBilibiliVideo } from '../utils/bilibiliLink'
+import { cancelBilibiliFallback, openBilibiliVideo } from '../utils/bilibiliLink'
 import { formatCompact, formatDuration } from '../utils/format'
 import { getVideoTypes } from '../utils/videoTypes'
 import { VideoThumbnail } from './VideoThumbnail'
@@ -20,6 +20,7 @@ export type RankingScope = 'picks' | 'all'
 
 const reviews = new Map(Object.entries(picks))
 const HIDDEN_AUTHORS_KEY = 'eve-ranking-hidden-authors'
+const DRAG_DEADZONE = 12
 const SWIPE_THRESHOLD = 55
 const WHEEL_COOLDOWN_MS = 320
 
@@ -89,7 +90,8 @@ export function RandomVideoModal({
 
   const dialogRef = useRef<HTMLDialogElement>(null)
   const infoScrollRef = useRef<HTMLDivElement>(null)
-  const touchStartRef = useRef<{ x: number; y: number; inScrollableInfo: boolean } | null>(null)
+  const touchStartRef = useRef<{ x: number; y: number; inScrollableInfo: boolean; dragging: boolean } | null>(null)
+  const dragYRef = useRef(0)
   const lastWheelAtRef = useRef(0)
   const edgeTimerRef = useRef<number | null>(null)
 
@@ -115,9 +117,11 @@ export function RandomVideoModal({
     setEdgeNotice('')
   }, [open, pool])
 
-  // Reset info scroll position on card change
+  // Reset info scroll position and cancel any stale app-launch fallback when card/scope/open changes
   useEffect(() => {
     if (infoScrollRef.current) infoScrollRef.current.scrollTop = 0
+    cancelBilibiliFallback()
+    return () => cancelBilibiliFallback()
   }, [index, scope, open])
 
   // Lock background page scroll while modal is open
@@ -144,6 +148,7 @@ export function RandomVideoModal({
 
   const goNext = useCallback(() => {
     if (pool.length === 0) return
+    cancelBilibiliFallback()
     setTransitionDir('up')
     setIndex((prev) => {
       const next = prev + 1
@@ -157,6 +162,7 @@ export function RandomVideoModal({
 
   const goPrev = useCallback(() => {
     if (pool.length === 0) return
+    cancelBilibiliFallback()
     setIndex((prev) => {
       if (prev <= 0) {
         showEdgeHint('已经是第一条了，上滑看下一条')
@@ -169,6 +175,7 @@ export function RandomVideoModal({
 
   const handleReshuffle = useCallback(() => {
     if (pool.length === 0) return
+    cancelBilibiliFallback()
     const currentBvid = deck[index]?.bvid
     setTransitionDir('up')
     setDeck(shuffleWorks(pool, currentBvid))
@@ -176,21 +183,16 @@ export function RandomVideoModal({
     showEdgeHint('已重新随机洗牌')
   }, [deck, index, pool, showEdgeHint])
 
-  // Keyboard navigation inside modal
-  useEffect(() => {
-    if (!open) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'j') {
-        e.preventDefault()
-        goNext()
-      } else if (e.key === 'ArrowUp' || e.key === 'k') {
-        e.preventDefault()
-        goPrev()
-      }
+  // Scoped keyboard navigation on this <dialog> so top-layer dialogs (e.g. fallback modal) block background switches
+  const handleKeyDown = (e: ReactKeyboardEvent<HTMLDialogElement>) => {
+    if (e.key === 'ArrowDown' || e.key === 'j') {
+      e.preventDefault()
+      goNext()
+    } else if (e.key === 'ArrowUp' || e.key === 'k') {
+      e.preventDefault()
+      goPrev()
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, goNext, goPrev])
+  }
 
   const currentWork = deck[index]
   const videoTypes = currentWork ? getVideoTypes(currentWork) : []
@@ -206,43 +208,64 @@ export function RandomVideoModal({
         infoEl.contains(e.target) &&
         infoEl.scrollHeight > infoEl.clientHeight + 2,
     )
-    touchStartRef.current = { x: t.clientX, y: t.clientY, inScrollableInfo }
-    setIsDragging(true)
+    touchStartRef.current = { x: t.clientX, y: t.clientY, inScrollableInfo, dragging: false }
+    dragYRef.current = 0
   }
 
   const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
-    if (!touchStartRef.current || e.touches.length !== 1) return
+    const start = touchStartRef.current
+    if (!start || e.touches.length !== 1) return
     const t = e.touches[0]
-    const dx = t.clientX - touchStartRef.current.x
-    const dy = t.clientY - touchStartRef.current.y
-    if (Math.abs(dy) < Math.abs(dx)) return
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
 
-    // Let scrollable summary scroll natively until it reaches its top/bottom edge
-    if (touchStartRef.current.inScrollableInfo) {
+    if (!start.dragging) {
+      if (Math.abs(dy) < DRAG_DEADZONE || Math.abs(dy) <= Math.abs(dx)) return
+      if (start.inScrollableInfo) {
+        const scrollDir = dy < 0 ? 'down' : 'up'
+        if (canScrollInDirection(infoScrollRef.current, scrollDir)) return
+      }
+      start.dragging = true
+      setIsDragging(true)
+    }
+
+    if (start.inScrollableInfo) {
       const scrollDir = dy < 0 ? 'down' : 'up'
       if (canScrollInDirection(infoScrollRef.current, scrollDir)) {
+        dragYRef.current = 0
         setDragY(0)
         return
       }
     }
 
     const resisted = dy > 0 && index === 0 ? dy * 0.28 : dy
-    setDragY(Math.max(-180, Math.min(180, resisted)))
+    const clamped = Math.max(-180, Math.min(180, resisted))
+    dragYRef.current = clamped
+    setDragY(clamped)
   }
 
   const handleTouchEnd = () => {
-    if (!touchStartRef.current) return
+    const start = touchStartRef.current
+    if (!start) return
     touchStartRef.current = null
+    if (!start.dragging) return
+
+    const finalDragY = dragYRef.current
+    dragYRef.current = 0
     setIsDragging(false)
-    if (dragY <= -SWIPE_THRESHOLD) {
-      setDragY(0)
+    setDragY(0)
+    if (finalDragY <= -SWIPE_THRESHOLD) {
       goNext()
-    } else if (dragY >= SWIPE_THRESHOLD) {
-      setDragY(0)
+    } else if (finalDragY >= SWIPE_THRESHOLD) {
       goPrev()
-    } else {
-      setDragY(0)
     }
+  }
+
+  const handleTouchCancel = () => {
+    touchStartRef.current = null
+    dragYRef.current = 0
+    setIsDragging(false)
+    setDragY(0)
   }
 
   const handleWheel = (e: WheelEvent<HTMLDialogElement>) => {
@@ -275,6 +298,7 @@ export function RandomVideoModal({
       onClose={() => {
         if (open) onClose()
       }}
+      onKeyDown={handleKeyDown}
       onWheel={handleWheel}
       className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none border-0 bg-slate-950/95 p-0 text-slate-100 backdrop:bg-slate-950/80 backdrop:backdrop-blur-md open:flex open:flex-col select-none"
     >
@@ -340,6 +364,7 @@ export function RandomVideoModal({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
         style={{ touchAction: 'none' }}
         className="relative flex flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5"
       >
@@ -402,8 +427,10 @@ export function RandomVideoModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(event) => openBilibiliVideo(event, currentWork.aid)}
+                  onDragStart={(event) => event.preventDefault()}
+                  style={{ touchAction: 'manipulation' }}
                   aria-label={`前往 B 站观看：${currentWork.title}`}
-                  className="block"
+                  className="block cursor-pointer"
                 >
                   <VideoThumbnail work={currentWork} sizes="(min-width: 640px) 576px, 100vw" />
                 </a>
@@ -473,7 +500,8 @@ export function RandomVideoModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(event) => openBilibiliVideo(event, currentWork.aid)}
-                  className="mt-1 inline-flex min-h-10 w-full items-center justify-center gap-2 border border-sky-400/60 bg-sky-500/20 px-4 py-2 text-sm font-bold text-sky-200 hover:bg-sky-500/30 hover:text-white transition-colors"
+                  style={{ touchAction: 'manipulation' }}
+                  className="mt-1 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 border border-sky-400/60 bg-sky-500/20 px-4 py-2 text-sm font-bold text-sky-200 hover:bg-sky-500/30 hover:text-white transition-colors"
                 >
                   <Play className="size-4 fill-current shrink-0" />
                   <span>前往 B 站观看原片</span>

@@ -83,6 +83,7 @@ export interface RankingIssue {
   published_at: string
   date: string
   observed_at: string
+  picks_updated_at?: string
   deck: string
   intro: string
   stats: IssueStats

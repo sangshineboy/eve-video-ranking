@@ -3156,6 +3156,56 @@
       "force_include": true,
       "pick_exception": true,
       "server": "国服"
+    },
+    "BV1aD421H7Ac": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "手滑",
+        "Goons"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1rK4y1H7iN": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "N老板",
+        "新伊甸名曲",
+        "骑蜂了"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1SwdLBaEtA": {
+      "platform": "端游",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "N老板",
+        "语音名场面"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1vBBFYhE41": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "N老板",
+        "泰坦原图"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
     }
   }
 }

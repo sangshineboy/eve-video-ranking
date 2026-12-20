@@ -20,12 +20,16 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1Na411u7a2: '泰坦把自己投出去了',
   BV1Je4y1d7WV: '泰坦把自己投出去了',
   BV1Qy411a7yP: '泰坦把自己投出去了',
+  BV1aD421H7Ac: '泰坦把自己投出去了',
 
-  // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」）
+  // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」，BV1rK4y1H7iN 同时归入「新伊甸名曲」）
   BV1SE411R73i: 'N老板名场面',
   BV1A54y1z7f9: 'N老板名场面',
   BV1Yt4y1r7GM: 'N老板名场面',
   BV1eW41137i1: ['N老板名场面', '泰坦把自己投出去了'],
+  BV1rK4y1H7iN: ['新伊甸名曲', 'N老板名场面'],
+  BV1SwdLBaEtA: 'N老板名场面',
+  BV1vBBFYhE41: 'N老板名场面',
 
   // 新伊甸名曲
   BV1Yx411P783: '新伊甸名曲',

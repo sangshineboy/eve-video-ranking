@@ -47,6 +47,7 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false, siz
           alt={work.title}
           loading="lazy"
           decoding="async"
+          draggable={false}
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(imageSrc)}
           className={`h-full w-full object-cover transition-transform duration-300 ${cropClass}`}

@@ -1,9 +1,9 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-20T18:41:23.125+08:00",
+  "built_at": "2026-12-20T19:31:14.682+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
-    "site_en": "EVE Video Ranking",
+    "site_en": "新伊甸历史视频精选与导览",
     "tagline": "星海留影，传奇上榜。",
     "sub_tagline": "收录 B 站 EVE Online 端游与手游《无烬星河》历史高热视频，按公开公式透明计分归档。",
     "site_url": "",
@@ -75,6 +75,7 @@
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
       "observed_at": "2026-12-13T10:51:04.369+08:00",
+      "picks_updated_at": "2026-12-20T19:22:32.000+08:00",
       "deck": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与 10 万+ 播放热门榜，支持按分类、服区与年份多维检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl 欧服华人系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
@@ -85,7 +86,7 @@
         "authors": 85,
         "total_views": 66660658,
         "excluded_noise": 10,
-        "excluded_low_views": 122,
+        "excluded_low_views": 126,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -3090,7 +3091,7 @@
           "platform": "端游",
           "server": "国服",
           "category": "会战史话",
-          "summary": "EVE开启网易时代。",
+          "summary": "EVE国服开启网易时代。",
           "tags": [
             "国服",
             "晨曦",
@@ -3733,6 +3734,54 @@
         },
         {
           "rank": 0,
+          "score": 7812,
+          "bvid": "BV1rK4y1H7iN",
+          "aid": 886358080,
+          "title": "【EVE欧服】N老板的指挥艺术——第一季主题曲《骑蜂了》",
+          "short_title": "【EVE欧服】N老板的指挥艺术——第一季主题曲《骑蜂了》",
+          "author": "狮子头喵",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "开口脆",
+          "tags": [
+            "欧服",
+            "N老板",
+            "新伊甸名曲",
+            "骑蜂了"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1rK4y1H7iN/",
+          "published_at": "2021-01-21T17:25:41.000+08:00",
+          "published_date": "2021-01-21",
+          "observed_at": "2026-12-20T19:22:32.000+08:00",
+          "duration": 320,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/2aed8433d7ee267cbc01bcd3d8556f574a304220.jpg",
+          "metrics": {
+            "view": 11929,
+            "reply": 80,
+            "danmaku": 85,
+            "favorite": 164,
+            "coin": 348,
+            "like": 390,
+            "share": 138
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.35,
+            "C": 0.13,
+            "D": 0.548,
+            "viewTerm": 11929,
+            "replyTerm": 1400,
+            "coinTerm": 904.8,
+            "favoriteTerm": 21.32,
+            "rawScore": 7811.81
+          }
+        },
+        {
+          "rank": 0,
           "score": 7599,
           "bvid": "BV1Qy411a7yP",
           "aid": 1955028105,
@@ -3782,6 +3831,101 @@
         },
         {
           "rank": 0,
+          "score": 6216,
+          "bvid": "BV1SwdLBaEtA",
+          "aid": 116421396792034,
+          "title": "N老板：快点！给我传口电！【EVE欧服】",
+          "short_title": "N老板：快点！给我传口电！【EVE欧服】",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "高燃语音",
+          "summary": "N老板：快点！给我传口电！",
+          "tags": [
+            "欧服",
+            "N老板",
+            "语音名场面"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1SwdLBaEtA/",
+          "published_at": "2026-04-18T02:42:17.000+08:00",
+          "published_date": "2026-04-18",
+          "observed_at": "2026-12-20T19:22:32.000+08:00",
+          "duration": 318,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/745535213299658364082f9094d2835b011b5b47.jpg",
+          "metrics": {
+            "view": 9340,
+            "reply": 99,
+            "danmaku": 137,
+            "favorite": 60,
+            "coin": 69,
+            "like": 174,
+            "share": 113
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.13,
+            "C": 0.25,
+            "D": 0.601,
+            "viewTerm": 9340,
+            "replyTerm": 643.5,
+            "coinTerm": 345,
+            "favoriteTerm": 15,
+            "rawScore": 6216.44
+          }
+        },
+        {
+          "rank": 0,
+          "score": 3843,
+          "bvid": "BV1aD421H7Ac",
+          "aid": 1503379672,
+          "title": "泰坦手滑桥接变跳跃 Goons奋力救援未成功",
+          "short_title": "泰坦手滑桥接变跳跃 Goons奋力救援未成功",
+          "author": "RaysGames",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "又一个泰坦手滑把桥接点成跳跃的名场面。",
+          "tags": [
+            "欧服",
+            "泰坦",
+            "手滑",
+            "Goons"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1aD421H7Ac/",
+          "published_at": "2024-04-20T20:55:04.000+08:00",
+          "published_date": "2024-04-20",
+          "observed_at": "2026-12-20T19:11:19.000+08:00",
+          "duration": 465,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/e408b42da05d4f12a4fe84943d976c54e2f0c4b6.jpg",
+          "metrics": {
+            "view": 8800,
+            "reply": 30,
+            "danmaku": 10,
+            "favorite": 29,
+            "coin": 19,
+            "like": 94,
+            "share": 29
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.07,
+            "C": 0.08,
+            "D": 0.43,
+            "viewTerm": 8800,
+            "replyTerm": 105,
+            "coinTerm": 30.4,
+            "favoriteTerm": 2.32,
+            "rawScore": 3843.22
+          }
+        },
+        {
+          "rank": 0,
           "score": 2378,
           "bvid": "BV15s411d7Lr",
           "aid": 3186349,
@@ -3825,6 +3969,53 @@
             "coinTerm": 24,
             "favoriteTerm": 4.3,
             "rawScore": 2377.87
+          }
+        },
+        {
+          "rank": 0,
+          "score": 2254,
+          "bvid": "BV1vBBFYhE41",
+          "aid": 113656780033731,
+          "title": "N老板开伐木运泰坦原图被害【故事】【EVE欧服】",
+          "short_title": "N老板开伐木运泰坦原图被害【故事】【EVE欧服】",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "N老板的泰坦原图伐木",
+          "tags": [
+            "欧服",
+            "N老板",
+            "泰坦原图"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1vBBFYhE41/",
+          "published_at": "2024-12-15T20:17:24.000+08:00",
+          "published_date": "2024-12-15",
+          "observed_at": "2026-12-20T19:22:32.000+08:00",
+          "duration": 61,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/27bef077f3190c1271fccc9a3a196e4ac8fd5335.jpg",
+          "metrics": {
+            "view": 5509,
+            "reply": 19,
+            "danmaku": 3,
+            "favorite": 25,
+            "coin": 6,
+            "like": 34,
+            "share": 72
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.09,
+            "C": 0.08,
+            "D": 0.402,
+            "viewTerm": 5509,
+            "replyTerm": 85.5,
+            "coinTerm": 9.6,
+            "favoriteTerm": 2,
+            "rawScore": 2253.65
           }
         },
         {
