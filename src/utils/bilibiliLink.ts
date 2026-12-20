@@ -6,7 +6,19 @@ let cancelPendingFallback: (() => void) | undefined
 export function openBilibiliVideo(event: MouseEvent<HTMLAnchorElement>, aid: number) {
   const webUrl = new URL(event.currentTarget.href)
   if (webUrl.origin !== 'https://www.bilibili.com' || !webUrl.pathname.startsWith('/video/') || !Number.isSafeInteger(aid) || aid <= 0) return
-  openBilibiliApp(event, `video/${aid}`, webUrl.href)
+  const params = new URLSearchParams()
+  const t = webUrl.searchParams.get('t')
+  const sec = t ? Number(t) : NaN
+  if (Number.isFinite(sec) && sec > 0) {
+    params.set('start_progress', String(Math.floor(sec) * 1000))
+    params.set('t', String(Math.floor(sec)))
+  }
+  const p = webUrl.searchParams.get('p')
+  if (p && /^\d+$/.test(p) && Number(p) > 1) {
+    params.set('p', p)
+  }
+  const query = params.toString()
+  openBilibiliApp(event, query ? `video/${aid}?${query}` : `video/${aid}`, webUrl.href)
 }
 
 export function bilibiliSpaceUrl(mid: number) {

@@ -156,6 +156,32 @@ export function buildWeeklyProductionEpisode(issue, siteConfig, limit = 25) {
   }
 }
 
+export function parseStartTimeSeconds(value) {
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+    return Math.floor(value)
+  }
+  if (typeof value !== 'string') return null
+  const text = value.trim().replaceAll('：', ':')
+  if (!/^\d+(?::[0-5]?\d){0,2}$/.test(text)) return null
+  const sec = text.split(':').reduce((total, part) => total * 60 + Number(part), 0)
+  return Number.isSafeInteger(sec) && sec > 0 ? sec : null
+}
+
+export function buildSourceUrl(rawUrl, bvid, note) {
+  const base = note?.source_url?.trim() || rawUrl || `https://www.bilibili.com/video/${bvid}/`
+  const startSec = parseStartTimeSeconds(note?.start_time)
+  if (!startSec) return base
+  try {
+    const url = new URL(base)
+    if (!url.searchParams.has('t')) {
+      url.searchParams.set('t', String(startSec))
+    }
+    return url.href
+  } catch {
+    return base
+  }
+}
+
 function processIssue(issueDef, editorial, siteConfig) {
   const currPath = path.resolve(ROOT, issueDef.snapshot)
   const currSnap = readJson(currPath)
@@ -222,6 +248,7 @@ function processIssue(issueDef, editorial, siteConfig) {
       target.push({
         ...candidate,
         title,
+        source_url: buildSourceUrl(candidate.source_url, candidate.bvid, note),
         platform,
         category,
         summary,

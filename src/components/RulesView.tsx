@@ -8,9 +8,10 @@ interface RulesViewProps {
   rule: RuleInfo
   minimumViews?: number
   rankingHref: string
+  inModal?: boolean
 }
 
-export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProps) {
+export function RulesView({ rule, minimumViews = 0, rankingHref, inModal = false }: RulesViewProps) {
   const [calcInput, setCalcInput] = useState({
     view: 1024434,
     reply: 2648,
@@ -28,19 +29,21 @@ export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProp
   }
 
   return (
-    <div className="space-y-8">
+    <div className={inModal ? 'space-y-5' : 'space-y-8'}>
       {/* Heading */}
-      <section className="space-y-2">
-        <p className="font-mono-num text-xs tracking-[0.22em] text-sky-600 dark:text-sky-400 uppercase">
-          HOW THE RANKING WORKS · {rule.id}
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          收录与计分
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-          沿用 <code className="font-mono-num">weekly-production</code> 独立实现的周刊哔哩哔哩排行榜 #852 主榜综合公式，公开全部五个修正系数、舍入细节、同分规则与去噪口径。
-        </p>
-      </section>
+      {!inModal && (
+        <section className="space-y-2">
+          <p className="font-mono-num text-xs tracking-[0.22em] text-sky-600 dark:text-sky-400 uppercase">
+            HOW THE RANKING WORKS · {rule.id}
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            收录与计分
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+            沿用 <code className="font-mono-num">weekly-production</code> 独立实现的周刊哔哩哔哩排行榜 #852 主榜综合公式，公开全部五个修正系数、舍入细节、同分规则与去噪口径。
+          </p>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
         {/* Left: Official Rules Documentation */}
@@ -199,12 +202,14 @@ export function RulesView({ rule, minimumViews = 0, rankingHref }: RulesViewProp
               ))}
             </div>
 
-            <a
-              href={rankingHref}
-              className="block w-full py-2 text-center text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors"
-            >
-              返回历史视频榜
-            </a>
+            {!inModal && (
+              <a
+                href={rankingHref}
+                className="block w-full py-2 text-center text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors"
+              >
+                返回历史视频榜
+              </a>
+            )}
           </div>
         </aside>
       </div>

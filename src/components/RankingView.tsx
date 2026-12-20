@@ -4,6 +4,7 @@ import type { RankingIssue } from '../types/ranking'
 import { HeroStage } from './HeroStage'
 import { WorkCard } from './WorkCard'
 import { RankingSidebar } from './RankingSidebar'
+import type { RankingScope } from './RandomVideoModal'
 import { getVideoTypes, VIDEO_TYPE_OPTIONS } from '../utils/videoTypes'
 
 import picks from '../../data/picks.json'
@@ -101,16 +102,21 @@ function readInitialFilters(validCategories: Set<string>) {
 
 interface RankingViewProps {
   issue: RankingIssue
-  rulesHref: string
+  scope: RankingScope
+  onScopeChange: (next: RankingScope) => void
+  onOpenRules: () => void
   onOpenFriendLinks: () => void
 }
 
 export function RankingView({
   issue,
-  rulesHref,
+  scope,
+  onScopeChange,
+  onOpenRules,
   onOpenFriendLinks,
 }: RankingViewProps) {
-  const [all, setAll] = useState(() => new URLSearchParams(location.search).get('scope') === 'all')
+  const all = scope === 'all'
+  const setAll = (nextAll: boolean) => onScopeChange(nextAll ? 'all' : 'picks')
   const [hidden, setHidden] = useState(readHidden)
   const [saved, setSaved] = useState(true)
   function updateHidden(names: string[]) {
@@ -163,6 +169,24 @@ export function RankingView({
   const [query, setQuery] = useState(initialFilters.query)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const layoutControlsRef = useRef<HTMLDivElement>(null)
+  const prevAllRef = useRef(all)
+
+  // 统一处理榜单切换（含随机视频弹窗内切换）后的筛选条件兼容
+  useEffect(() => {
+    if (prevAllRef.current === all) return
+    prevAllRef.current = all
+    setSortBy(null)
+    if (all && viewRange.max <= 100_000) {
+      setViewRange(VIEW_RANGES[0])
+    }
+    if (server) {
+      const nextScope = all ? issue.works : pickScoped
+      const hasMatch = nextScope.some(
+        (w) => !hidden.includes(w.author) && (platform === '全部' || w.platform === platform) && w.server === server,
+      )
+      if (!hasMatch) setServer('')
+    }
+  }, [all, hidden, issue.works, pickScoped, platform, server, viewRange.max])
 
   useEffect(() => {
     const updateGridLimit = () => setGridLimit(getGridLimit())
@@ -423,13 +447,15 @@ export function RankingView({
               最近快照 {snapshotDateFormat.format(new Date(issue.observed_at))}（北京时间）
             </p>
           </div>
-          <a
-            href={rulesHref}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
+          <button
+            type="button"
+            onClick={onOpenRules}
+            aria-haspopup="dialog"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
           >
             <span>综合得分怎么算？查看公式与试算器</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
 
         <div className="space-y-4">
@@ -438,22 +464,9 @@ export function RankingView({
                 <div className="flex border border-sky-500/50">
                   {[false, true].map(mode => (
                     <button key={String(mode)} type="button" aria-pressed={all === mode}
-                      onClick={() => {
-                        if (mode && viewRange.max <= 100_000) setViewRange(VIEW_RANGES[0])
-                        if (mode !== all) {
-                          setSortBy(null)
-                          if (server) {
-                            const nextScope = mode ? issue.works : pickScoped
-                            const hasMatch = nextScope.some(
-                              (w) => !hidden.includes(w.author) && (platform === '全部' || w.platform === platform) && w.server === server,
-                            )
-                            if (!hasMatch) setServer('')
-                          }
-                        }
-                        setAll(mode)
-                      }}
+                      onClick={() => setAll(mode)}
                       className={`cursor-pointer px-4 py-2 text-sm font-bold ${all === mode ? 'bg-sky-700 text-white dark:bg-sky-400 dark:text-slate-950' : 'hover:bg-sky-500/10'}`}>
-                      {mode ? '热门总榜' : '编辑精选'}
+                      {mode ? '10万+热门榜' : '编辑精选'}
                     </button>
                   ))}
                 </div>
@@ -482,11 +495,11 @@ export function RankingView({
                     <PenLine aria-hidden="true" className="size-3.5" />
                     站长手选
                   </span>
-                  这里的简介都是站长自己写的。想知道啥叫一股 AI 味儿？去隔壁「热门总榜」瞅瞅。
+                  这里的简介都是站长自己写的。想知道啥叫一股 AI 味儿？去隔壁「10万+热门榜」瞅瞅。
                 </p>
               )}
               <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                {all ? '总榜收录 B 站累计播放 10 万以上的 EVE 端游与手游视频，按 #852 综合公式透明计分排序。' : '按时间线回看新伊甸会战精选、语音精选、名曲与玩家整活；入榜作品保留总榜名次，其余标为「精选」。'}
+                {all ? '热门榜收录 B 站累计播放 10 万以上的 EVE 端游与手游视频，按 #852 综合公式透明计分排序。' : '按时间线回看新伊甸会战精选、语音精选、名曲与玩家整活；入榜作品保留热门榜名次，其余标为「精选」。'}
               </p>
             </div>
             {/* Tactical Filter Toolbar */}

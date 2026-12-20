@@ -5,6 +5,7 @@ import {
   Moon,
   PlayCircle,
   Scale,
+  Shuffle,
   Sun,
 } from 'lucide-react'
 import type { NavTab, SiteConfig, ThemeMode } from '../types/ranking'
@@ -16,12 +17,13 @@ interface HeaderProps {
   pageHrefs: Record<NavTab, string>
   theme: ThemeMode
   onToggleTheme: () => void
+  onOpenRules: () => void
+  onOpenRandomVideo: () => void
   onOpenFriendLinks: () => void
 }
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: typeof Home }> = [
   { id: 'ranking', label: '首页', icon: Home },
-  { id: 'rules', label: '计分规则', icon: Scale },
 ]
 
 export function Header({
@@ -30,6 +32,8 @@ export function Header({
   pageHrefs,
   theme,
   onToggleTheme,
+  onOpenRules,
+  onOpenRandomVideo,
   onOpenFriendLinks,
 }: HeaderProps) {
   const handleSamePageClick = (isActive: boolean) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -95,6 +99,28 @@ export function Header({
                   </a>
                 )
               })}
+              <button
+                type="button"
+                onClick={onOpenRules}
+                aria-haspopup="dialog"
+                aria-label="计分规则"
+                title="计分规则"
+                className="grid size-8 cursor-pointer place-items-center text-slate-600 transition-colors hover:bg-slate-100/80 hover:text-slate-900 sm:flex sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm sm:font-medium dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
+              >
+                <Scale aria-hidden="true" className="size-4 shrink-0" />
+                <span className="hidden sm:inline">计分规则</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenRandomVideo}
+                aria-haspopup="dialog"
+                aria-label="随机视频"
+                title="随机视频"
+                className="grid size-8 cursor-pointer place-items-center text-slate-600 transition-colors hover:bg-slate-100/80 hover:text-slate-900 sm:flex sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm sm:font-medium dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
+              >
+                <Shuffle aria-hidden="true" className="size-4 shrink-0" />
+                <span className="hidden sm:inline">随机视频</span>
+              </button>
               <button
                 type="button"
                 onClick={onOpenFriendLinks}

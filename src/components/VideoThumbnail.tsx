@@ -20,11 +20,17 @@ const CATEGORY_ACCENT: Record<string, { primary: string; secondary: string; badg
   视觉摄影: { primary: '#22d3ee', secondary: '#fde047', badge: 'DEEP SPACE' },
 }
 
+const COVER_CROP_CLASS: Record<string, string> = {
+  // 放大并顶对齐裁剪底部字幕区
+  BV1S5411j7GK: 'origin-top scale-[1.35] group-hover:scale-[1.4]',
+}
+
 export function VideoThumbnail({ work, compact = false, hideTopMeta = false, sizes = '100vw' }: VideoThumbnailProps) {
   const [failedUrl, setFailedUrl] = useState<string>()
   const imageSrc = work.web_cover_url !== failedUrl ? work.web_cover_url : ''
   const coverSrc = imageSrc ? resizeBilibiliCover(imageSrc, 672, 378) : ''
   const coverSrcSet = imageSrc ? bilibiliCoverSrcSet(imageSrc, [240, 360, 480, 672, 960, 1280]) : undefined
+  const cropClass = COVER_CROP_CLASS[work.bvid] || 'group-hover:scale-105'
   const palette = CATEGORY_ACCENT[work.category] || CATEGORY_ACCENT['科普攻略']
   const seed = hashString(work.bvid)
   const sector = sectorCodeFromBvid(work.bvid)
@@ -43,7 +49,7 @@ export function VideoThumbnail({ work, compact = false, hideTopMeta = false, siz
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(imageSrc)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className={`h-full w-full object-cover transition-transform duration-300 ${cropClass}`}
         />
         <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-xs font-medium text-sky-200">
           <Play className="w-4 h-4 fill-current" />

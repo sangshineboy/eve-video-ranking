@@ -11,6 +11,8 @@ import { FriendLinksView } from './components/FriendLinksView'
 import { FriendLinksDialog } from './components/FriendLinksDialog'
 import { SiteNotices } from './components/SiteNotices'
 import { WelcomeNoticeModal } from './components/WelcomeNoticeModal'
+import { RandomVideoModal, type RankingScope } from './components/RandomVideoModal'
+import { RulesDialog } from './components/RulesDialog'
 import {
   BRAND_NAME,
   ICP_NUMBER,
@@ -30,6 +32,21 @@ import {
 import { useScrollRestoration } from './utils/scrollRestore'
 
 const dataset = rawDataset as RankingDataset
+const RANKING_SCOPE_STORAGE_KEY = 'eve-ranking-scope-v1'
+
+function readInitialScope(page: NavTab): RankingScope {
+  if (page === 'ranking') {
+    const sp = new URLSearchParams(window.location.search).get('scope')
+    if (sp === 'all') return 'all'
+    if (sp === 'picks') return 'picks'
+    return 'picks'
+  }
+  try {
+    return window.localStorage.getItem(RANKING_SCOPE_STORAGE_KEY) === 'all' ? 'all' : 'picks'
+  } catch {
+    return 'picks'
+  }
+}
 
 interface AppProps {
   page?: NavTab
@@ -38,6 +55,16 @@ interface AppProps {
 export default function App({ page = 'ranking' }: AppProps) {
   useScrollRestoration()
   const [theme, setTheme] = useState<ThemeMode>(readSyncedTheme)
+  const [rankingScope, setRankingScope] = useState<RankingScope>(() => readInitialScope(page))
+  const [randomOpen, setRandomOpen] = useState(false)
+  const handleScopeChange = (next: RankingScope) => {
+    setRankingScope(next)
+    try {
+      window.localStorage.setItem(RANKING_SCOPE_STORAGE_KEY, next)
+    } catch {
+      // Ignore storage errors
+    }
+  }
   const [showWelcomeNotice, setShowWelcomeNotice] = useState(() => {
     try {
       return window.localStorage.getItem(STORAGE_KEY) !== NOTICE_VERSION
@@ -47,6 +74,8 @@ export default function App({ page = 'ranking' }: AppProps) {
   })
   const friendLinksDialog = useRef<HTMLDialogElement>(null)
   const openFriendLinks = () => friendLinksDialog.current?.showModal()
+  const rulesDialog = useRef<HTMLDialogElement>(null)
+  const openRules = () => rulesDialog.current?.showModal()
 
   const acceptWelcomeNotice = () => {
     try {
@@ -116,6 +145,8 @@ export default function App({ page = 'ranking' }: AppProps) {
         pageHrefs={pageHrefs}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onOpenRules={openRules}
+        onOpenRandomVideo={() => setRandomOpen(true)}
         onOpenFriendLinks={openFriendLinks}
       />
 
@@ -123,7 +154,9 @@ export default function App({ page = 'ranking' }: AppProps) {
         {page === 'ranking' && currentIssue && (
           <RankingView
             issue={currentIssue}
-            rulesHref={pageHrefs.rules}
+            scope={rankingScope}
+            onScopeChange={handleScopeChange}
+            onOpenRules={openRules}
             onOpenFriendLinks={openFriendLinks}
           />
         )}
@@ -199,6 +232,21 @@ export default function App({ page = 'ranking' }: AppProps) {
         </div>
       </footer>
       {page === 'ranking' && currentIssue && <BackToRanking />}
+      {currentIssue && (
+        <RandomVideoModal
+          open={randomOpen}
+          issue={currentIssue}
+          scope={rankingScope}
+          onChangeScope={handleScopeChange}
+          onClose={() => setRandomOpen(false)}
+        />
+      )}
+      <RulesDialog
+        ref={rulesDialog}
+        rule={dataset.rule}
+        minimumViews={currentIssue?.minimum_views}
+        rankingHref={pageHrefs.ranking}
+      />
       <FriendLinksDialog ref={friendLinksDialog} links={friendLinks} />
       <WelcomeNoticeModal open={showWelcomeNotice} onAccept={acceptWelcomeNotice} />
     </div>

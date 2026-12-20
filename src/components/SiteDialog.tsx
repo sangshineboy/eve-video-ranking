@@ -7,11 +7,21 @@ interface SiteDialogProps {
   title: string
   subtitle?: string
   icon?: ReactNode
+  maxWidthClass?: string
   children: ReactNode
   onClose?: () => void
 }
 
-export function SiteDialog({ ref, id, title, subtitle, icon, children, onClose }: SiteDialogProps) {
+export function SiteDialog({
+  ref,
+  id,
+  title,
+  subtitle,
+  icon,
+  maxWidthClass = 'max-w-lg',
+  children,
+  onClose,
+}: SiteDialogProps) {
   const titleId = useId()
 
   return (
@@ -24,7 +34,7 @@ export function SiteDialog({ ref, id, title, subtitle, icon, children, onClose }
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain border border-slate-300 bg-white p-0 text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100"
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${maxWidthClass} overflow-y-auto overscroll-contain border border-slate-300 bg-white p-0 text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100`}
     >
       <div>
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white py-2 pl-4 pr-2 sm:pl-5 dark:border-slate-800 dark:bg-[#0d1526]">

@@ -13,6 +13,7 @@ import {
   classifyCategory,
 } from './score.mjs'
 import { writeXlsx } from './xlsx-writer.mjs'
+import { buildSourceUrl, parseStartTimeSeconds } from './build-data.mjs'
 
 test('roundHalfUp 遵守十进制四舍五入', () => {
   assert.equal(roundHalfUp(1.005, 2), 1.01)
@@ -170,6 +171,23 @@ test('相关性去噪、平台识别与内容分类准确', () => {
   assert.equal(classifyCategory({ title: '16万人参战！WWB2-游戏史上最大的战争', author: '舰长白杉' }), '会战史话')
   assert.equal(classifyCategory({ title: '你见过这样的宇宙级摄影吗？【EVE游戏摄影】', author: '可达Hutch' }), '视觉摄影')
   assert.equal(classifyCategory({ title: '【EVE手游】公测定档8月5日！', author: 'EVE无烬星河' }), '官方宣传')
+})
+
+test('parseStartTimeSeconds 与 buildSourceUrl 正确生成带时间戳的视频链接', () => {
+  assert.equal(parseStartTimeSeconds('02:15'), 135)
+  assert.equal(parseStartTimeSeconds('1：02：03'), 3723)
+  assert.equal(parseStartTimeSeconds(23), 23)
+  assert.equal(parseStartTimeSeconds('0'), null)
+  assert.equal(parseStartTimeSeconds('bad'), null)
+
+  assert.equal(
+    buildSourceUrl('', 'BV1Je4y1d7WV', { start_time: '00:23' }),
+    'https://www.bilibili.com/video/BV1Je4y1d7WV/?t=23',
+  )
+  assert.equal(
+    buildSourceUrl('', 'BV1Vx411N7xi', { source_url: 'https://www.bilibili.com/video/BV1Vx411N7xi/?p=2&t=135', start_time: '00:10' }),
+    'https://www.bilibili.com/video/BV1Vx411N7xi/?p=2&t=135',
+  )
 })
 
 test('writeXlsx 写出有效 ZIP/OOXML 文件', () => {

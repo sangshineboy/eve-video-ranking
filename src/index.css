@@ -142,3 +142,25 @@
     transparent 4px
   );
 }
+
+@keyframes randomSlideUp {
+  from {
+    opacity: 0.45;
+    transform: translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes randomSlideDown {
+  from {
+    opacity: 0.45;
+    transform: translateY(-42px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
