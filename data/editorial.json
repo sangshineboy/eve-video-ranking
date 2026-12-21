@@ -2661,6 +2661,7 @@
     "BV1rb411S7uz": {
       "platform": "端游",
       "category": "会战史话",
+      "start_time": "06:32",
       "summary": "玩家把出门找落单目标叫做“吃鱼”，但猎物也可能叫来援军。出门吃鱼遇上超旗反抓，跟过收割队的人很容易听懂为什么前后语气差这么多。",
       "tags": [
         "端游",
@@ -3202,6 +3203,258 @@
         "欧服",
         "N老板",
         "泰坦原图"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1pe411V79z": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "伊什塔",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1NtMa6XEkB": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "start_time": "08:13",
+      "tags": [
+        "泰坦",
+        "玻色",
+        "友军伤害"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV14k4y177eZ": {
+      "platform": "端游",
+      "category": "视觉摄影",
+      "tags": [
+        "怀旧",
+        "舰船展示"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1agN5ecEnE": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "旗舰",
+        "反收割",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1cE411e7Js": {
+      "platform": "端游",
+      "category": "科普攻略",
+      "tags": [
+        "FC",
+        "指挥分享",
+        "欧服"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1gW41137bP": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "00:50",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "玻色"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1m5k4YiE63": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "故事",
+        "校园网"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1iW411T7RD": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "00:41",
+      "tags": [
+        "星门",
+        "泰坦",
+        "玻色"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1At411b76V": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "02:06",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "玻色"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1sw41177aj": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "start_time": "00:22",
+      "tags": [
+        "欧服",
+        "FAX",
+        "泰坦"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV14tTD6rEw5": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "04:25",
+      "tags": [
+        "国服",
+        "泰坦",
+        "玻色",
+        "无畏"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "国服"
+    },
+    "BV1hVT26vEzD": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "05:16",
+      "tags": [
+        "国服",
+        "玻色",
+        "无畏"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "国服"
+    },
+    "BV1L7411e7te": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "09:00",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "长枪"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1Qp51zNEgw": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "08:52",
+      "tags": [
+        "欧服",
+        "长枪高手",
+        "受害者视角"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1f7CfYmEDp": {
+      "platform": "手游",
+      "category": "会战史话",
+      "tags": [
+        "手游",
+        "长枪高手",
+        "零帧起手"
+      ],
+      "force_include": true,
+      "server": "国服"
+    },
+    "BV1kC4y1372o": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "04:05",
+      "tags": [
+        "欧服",
+        "长枪高手",
+        "无畏"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1RcU7zLEHL": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "长枪高手",
+        "龙根"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1P541117yS": {
+      "platform": "手游",
+      "category": "整活名场面",
+      "tags": [
+        "手游",
+        "塔玛",
+        "低安仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "国服"
+    },
+    "BV1VN411t74H": {
+      "platform": "手游",
+      "category": "整活名场面",
+      "tags": [
+        "手游",
+        "泥头车",
+        "PVP"
+      ],
+      "force_include": true,
+      "server": "国服"
+    },
+    "BV1hQ4y1H7Zz": {
+      "platform": "手游",
+      "category": "整活名场面",
+      "tags": [
+        "手游",
+        "泥头车",
+        "PVP"
+      ],
+      "force_include": true,
+      "server": "国服"
+    },
+    "BV1pp411o7bN": {
+      "platform": "端游",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "C-LTXS",
+        "超旗战",
+        "电影级剪辑"
       ],
       "force_include": true,
       "pick_exception": true,

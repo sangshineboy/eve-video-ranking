@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github, Info } from 'lucide-react'
+import { CircleHelp, Github, Info } from 'lucide-react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { BackToRanking } from './components/BackToRanking'
@@ -207,14 +207,14 @@ export default function App({ page = 'ranking' }: AppProps) {
             )}
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
             <span data-eve-visitor-counts role="status" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-normal text-slate-500 dark:text-slate-400 tabular-nums" />
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
             <button
               type="button"
               aria-haspopup="dialog"
               onClick={openStats}
-              className="cursor-pointer whitespace-nowrap font-normal text-slate-500 underline-offset-4 transition-colors hover:text-sky-500 hover:underline dark:text-slate-400"
+              className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-slate-300/90 bg-white/80 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-sky-500/70 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-sky-400/70 dark:hover:text-sky-300"
             >
-              统计说明
+              <CircleHelp aria-hidden="true" className="size-3 shrink-0" />
+              <span>统计说明</span>
             </button>
           </nav>
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-slate-500 dark:text-slate-400">

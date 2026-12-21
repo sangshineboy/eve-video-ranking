@@ -59,6 +59,47 @@ function getInitialShowScore(): boolean {
 const SERVERS = ['国服', '欧服', '跨服', '国际服', '通用']
 const VALID_PLATFORMS = new Set<PlatformFilter>(['全部', '端游', '手游'])
 const VALID_SORTS = new Set<SortKey>(['score', 'view', 'coin', 'favorite', 'like', 'published_date', 'published_oldest'])
+const SEARCH_ALIAS_GROUPS: ReadonlyArray<readonly string[]> = [
+  ['玻色', 'boson'],
+  ['fax', '后勤旗舰', '后勤航母'],
+  ['fc', '指挥', '指挥官', '舰队指挥'],
+  ['泰坦', 'tt', 'titan'],
+  ['超旗', '超级旗舰', '大航', '母舰'],
+  ['无畏', '无畏舰', 'dread'],
+  ['长枪', '枪无畏', 'lance'],
+  ['伊什塔', 'yst'],
+  ['h叔', 'hitncl'],
+  ['n老板', 'noraus'],
+]
+
+function normalizeSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .replaceAll('波色', '玻色')
+    .replaceAll('三太', '三钛')
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function matchesTerm(haystack: string, term: string): boolean {
+  if (/^[a-z]+$/.test(term)) {
+    return new RegExp(`(?<![a-z])${escapeRegExp(term)}(?![a-z])`).test(haystack)
+  }
+  return haystack.includes(term)
+}
+
+function matchesSearchQuery(contentHay: string, bvidLower: string, rawQuery: string): boolean {
+  const tokens = normalizeSearchText(rawQuery).trim().split(/\s+/).filter(Boolean)
+  return tokens.every((token) => {
+    if (bvidLower.includes(token)) return true
+    if (matchesTerm(contentHay, token)) return true
+    const matchedGroups = SEARCH_ALIAS_GROUPS.filter((group) => group.includes(token))
+    if (matchedGroups.length === 0) return false
+    return matchedGroups.some((group) => group.some((alias) => matchesTerm(contentHay, alias)))
+  })
+}
 const VIEW_RANGES = [
   { value: 'all', label: '全部播放量', min: 0, max: Infinity },
   { value: '1m-up', label: '100万+', min: 1_000_000, max: Infinity },
@@ -137,13 +178,9 @@ export function RankingView({
     .sort((a, b) => a.localeCompare(b, 'zh-CN')), [scoped])
   const visible = useMemo(() => scoped.filter(w => !hidden.includes(w.author)), [scoped, hidden])
   const pc = visible.filter(w => w.platform === '端游').length
-  const categories = useMemo(
-    () => ['全部', ...VIDEO_TYPE_OPTIONS],
-    [],
-  )
   const initialFilters = useMemo(
-    () => readInitialFilters(new Set(categories)),
-    [categories],
+    () => readInitialFilters(new Set<string>(['全部', ...VIDEO_TYPE_OPTIONS])),
+    [],
   )
 
   const [platform, setPlatform] = useState<PlatformFilter>(initialFilters.platform)
@@ -154,6 +191,15 @@ export function RankingView({
     )
     return hasMatch ? initialFilters.server : ''
   })
+  const categories = useMemo(() => {
+    const present = new Set<string>()
+    for (const w of visible) {
+      if (platform !== '全部' && w.platform !== platform) continue
+      if (server && w.server !== server) continue
+      for (const type of getVideoTypes(w)) present.add(type)
+    }
+    return ['全部', ...VIDEO_TYPE_OPTIONS.filter((type) => present.has(type))]
+  }, [visible, platform, server])
   const [category, setCategory] = useState<string>(initialFilters.category)
   const defaultSort = all ? 'score' : 'published_oldest'
   const [sortOverride, setSortBy] = useState<SortKey | null>(initialFilters.sortBy)
@@ -170,6 +216,13 @@ export function RankingView({
   const searchInputRef = useRef<HTMLInputElement>(null)
   const layoutControlsRef = useRef<HTMLDivElement>(null)
   const prevAllRef = useRef(all)
+
+  // 当可用分类随榜单或隐藏作者变化时，自动清除失效的分类条件
+  useEffect(() => {
+    if (category !== '全部' && !categories.includes(category)) {
+      setCategory('全部')
+    }
+  }, [categories, category])
 
   // 统一处理榜单切换（含随机视频弹窗内切换）后的筛选条件兼容
   useEffect(() => {
@@ -302,8 +355,10 @@ export function RankingView({
       if (w.metrics.view < viewRange.min || w.metrics.view >= viewRange.max) return false
       if (q) {
         const serverText = w.server && w.server !== '未标注' ? w.server : ''
-        const hay = `${w.title} ${w.author} ${w.bvid} ${serverText} ${w.category} ${getVideoTypes(w).join(' ')} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`.toLowerCase()
-        if (!hay.includes(q)) return false
+        const contentHay = normalizeSearchText(
+          `${w.title} ${w.author} ${serverText} ${w.category} ${getVideoTypes(w).join(' ')} ${w.summary} ${w.tags.join(' ')} ${w.meme_ref || ''}`,
+        )
+        if (!matchesSearchQuery(contentHay, w.bvid.toLowerCase(), q)) return false
       }
       return true
     })

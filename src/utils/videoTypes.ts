@@ -7,6 +7,8 @@ export const VIDEO_TYPE_OPTIONS = [
   '新伊甸名曲',
   '玩家整活',
   '泰坦把自己投出去了',
+  '长枪高手',
+  '玻色高手',
   'N老板名场面',
   '游戏运营',
   '其他',
@@ -21,6 +23,23 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1Je4y1d7WV: '泰坦把自己投出去了',
   BV1Qy411a7yP: '泰坦把自己投出去了',
   BV1aD421H7Ac: '泰坦把自己投出去了',
+
+  // 长枪高手
+  BV1EZ421t7Lb: '长枪高手',
+  BV1L7411e7te: '长枪高手',
+  BV1f7CfYmEDp: '长枪高手',
+  BV1kC4y1372o: '长枪高手',
+  BV1Qp51zNEgw: '长枪高手',
+  BV1RcU7zLEHL: '长枪高手',
+
+  // 玻色高手
+  BV1rb411S7uz: ['玻色高手', '玩家整活'],
+  BV1At411b76V: '玻色高手',
+  BV1iW411T7RD: '玻色高手',
+  BV14tTD6rEw5: '玻色高手',
+  BV1hVT26vEzD: '玻色高手',
+  BV1gW41137bP: '玻色高手',
+  BV1NtMa6XEkB: ['玻色高手', '玩家整活'],
 
   // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」，BV1rK4y1H7iN 同时归入「新伊甸名曲」）
   BV1SE411R73i: 'N老板名场面',
@@ -87,7 +106,6 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1hpbp6oEkf: '玩家整活',
   BV1KJ411g7Ep: '玩家整活',
   BV1wb411P76h: '玩家整活',
-  BV1rb411S7uz: '玩家整活',
   BV1kL411T7BU: '玩家整活',
   BV1jt9yBHEMR: '玩家整活',
 

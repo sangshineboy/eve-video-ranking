@@ -9,7 +9,7 @@ import {
 import type { RankedWork } from '../types/ranking'
 import { openBilibiliVideo } from '../utils/bilibiliLink'
 import { formatCompact, formatDuration, formatNumber } from '../utils/format'
-import { getVideoType } from '../utils/videoTypes'
+import { getVideoTypes } from '../utils/videoTypes'
 import { VideoThumbnail } from './VideoThumbnail'
 
 interface GridSummaryProps {
@@ -108,7 +108,7 @@ export function WorkCard({
 }: WorkCardProps) {
   const [openPanel, setOpenPanel] = useState<'score' | 'summary' | null>(null)
   const serverLabel = work.server && work.server !== '未标注' ? work.server : ''
-  const videoType = getVideoType(work)
+  const videoTypes = getVideoTypes(work)
   const expanded = openPanel === 'score'
   const summaryExpanded = openPanel === 'summary'
   const togglePanel = (panel: 'score' | 'summary') => {
@@ -259,13 +259,28 @@ export function WorkCard({
             >
               <span className="font-medium text-slate-700 dark:text-slate-200">{work.author}</span>
             </button>
-            <span
-              className={`shrink-0 px-1.5 py-0.5 text-[10px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 ${
-                isDenseGrid ? 'hidden lg:inline-block' : 'hidden sm:inline-block'
+            <div
+              className={`shrink-0 items-center gap-1 ${
+                isDenseGrid ? 'hidden lg:inline-flex' : 'hidden sm:inline-flex'
               }`}
             >
-              {videoType}
-            </span>
+              {videoTypes.slice(0, isDenseGrid ? 1 : 2).map((type) => (
+                <span
+                  key={type}
+                  className="px-1.5 py-0.5 text-[10px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 whitespace-nowrap"
+                >
+                  {type}
+                </span>
+              ))}
+              {isDenseGrid && videoTypes.length > 1 && (
+                <span
+                  title={videoTypes.join(' / ')}
+                  className="px-1 py-0.5 text-[10px] font-mono-num border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400"
+                >
+                  +{videoTypes.length - 1}
+                </span>
+              )}
+            </div>
             {!showScore && summaryButton}
           </div>
           {!showScore && summaryPanel}
@@ -466,9 +481,14 @@ export function WorkCard({
               >
                 {serverLabel ? `${work.platform} · ${serverLabel}` : work.platform}
               </span>
-              <span className="px-2 py-0.5 text-[11px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
-                {videoType}
-              </span>
+              {videoTypes.map((type) => (
+                <span
+                  key={type}
+                  className="px-2 py-0.5 text-[11px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300"
+                >
+                  {type}
+                </span>
+              ))}
               {work.meme_ref && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                   <Tag className="w-3 h-3" />
