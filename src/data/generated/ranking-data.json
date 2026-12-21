@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-21T21:54:22.433+08:00",
+  "built_at": "2026-12-21T22:12:06.125+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -75,7 +75,7 @@
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
       "observed_at": "2026-12-13T10:51:04.369+08:00",
-      "picks_updated_at": "2026-12-21T20:06:47.000+08:00",
+      "picks_updated_at": "2026-12-21T22:11:33.000+08:00",
       "deck": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与 10 万+ 播放热门榜，支持按分类、服区与年份多维检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl 欧服华人系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
@@ -86,7 +86,7 @@
         "authors": 85,
         "total_views": 66660658,
         "excluded_noise": 10,
-        "excluded_low_views": 147,
+        "excluded_low_views": 148,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -4956,6 +4956,53 @@
             "coinTerm": 9.6,
             "favoriteTerm": 2,
             "rawScore": 2253.65
+          }
+        },
+        {
+          "rank": 0,
+          "score": 1164,
+          "bvid": "BV1KAse6iEcy",
+          "aid": 117645177330142,
+          "title": "Snf:我也想当长枪高手.jpg~",
+          "short_title": "Snf:我也想当长枪高手.jpg~",
+          "author": "dzkell",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "长枪糕手",
+          "tags": [
+            "欧服",
+            "长枪高手",
+            "玩家整活"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1KAse6iEcy/",
+          "published_at": "2026-11-20T12:00:00.000+08:00",
+          "published_date": "2026-11-20",
+          "observed_at": "2026-12-21T22:11:33.000+08:00",
+          "duration": 73,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/6c7ec4a05f02cdb0270157beafeb356bf773925a.jpg",
+          "metrics": {
+            "view": 2423,
+            "reply": 26,
+            "danmaku": 1,
+            "favorite": 10,
+            "coin": 2,
+            "like": 73,
+            "share": 65
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.06,
+            "C": 0.26,
+            "D": 0.463,
+            "viewTerm": 2423,
+            "replyTerm": 78,
+            "coinTerm": 10.4,
+            "favoriteTerm": 2.6,
+            "rawScore": 1163.98
           }
         },
         {

@@ -31,6 +31,7 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1kC4y1372o: '长枪高手',
   BV1Qp51zNEgw: '长枪高手',
   BV1RcU7zLEHL: '长枪高手',
+  BV1KAse6iEcy: ['长枪高手', '玩家整活'],
 
   // 玻色高手
   BV1rb411S7uz: ['玻色高手', '玩家整活'],

@@ -3459,6 +3459,18 @@
       "force_include": true,
       "pick_exception": true,
       "server": "欧服"
+    },
+    "BV1KAse6iEcy": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "长枪高手",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
     }
   }
 }
