@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-21T22:12:06.125+08:00",
+  "built_at": "2026-12-21T22:21:26.826+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -1249,7 +1249,7 @@
             "手游"
           ],
           "meme_ref": null,
-          "source_url": "https://www.bilibili.com/video/BV1EZ421t7Lb/",
+          "source_url": "https://www.bilibili.com/video/BV1EZ421t7Lb/?t=102",
           "published_at": "2024-03-21T02:54:53.000+08:00",
           "published_date": "2024-03-21",
           "observed_at": "2026-12-13T10:18:05.189+08:00",
