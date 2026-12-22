@@ -2379,9 +2379,12 @@
       "category": "会战史话",
       "tags": [
         "国服",
-        "会战实录"
+        "49会战",
+        "PIBC",
+        "超旗决战"
       ],
-      "force_include": true
+      "force_include": true,
+      "server": "国服"
     },
     "BV1Gs411R7Ee": {
       "platform": "端游",
@@ -3472,6 +3475,653 @@
       "force_include": true,
       "pick_exception": true,
       "server": "欧服"
+    },
+    "BV1wciKBCErv": {
+      "platform": "端游",
+      "category": "视觉摄影",
+      "tags": [
+        "泰坦",
+        "实体模型",
+        "神使级"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1W3ytzyE5s": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "ECM",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "通用"
+    },
+    "BV1F94y1571X": {
+      "platform": "端游",
+      "category": "视觉摄影",
+      "tags": [
+        "天使泰坦",
+        "新船模型",
+        "末日武器"
+      ],
+      "force_include": true,
+      "server": "通用"
+    },
+    "BV1jU421o71H": {
+      "platform": "端游",
+      "category": "科普攻略",
+      "tags": [
+        "EVE编年史",
+        "第一艘泰坦",
+        "欧服"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1wTZwYFE7c": {
+      "platform": "端游",
+      "category": "会战史话",
+      "tags": [
+        "国服",
+        "超旗决战",
+        "3V",
+        "PIBC"
+      ],
+      "force_include": true,
+      "server": "国服"
+    },
+    "BV1U24y1q7z2": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "结构抗",
+        "钓鱼"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV16G411j7gz": {
+      "platform": "端游",
+      "category": "会战史话",
+      "start_time": "00:48",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "长枪高手"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1FJ411J7jN": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "泰坦骑脸",
+        "拆海关"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1fs411o76E": {
+      "platform": "端游",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "B-R5RB",
+        "超旗战"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV1DkVjexErD": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "start_time": "00:07",
+      "tags": [
+        "泰坦",
+        "手滑",
+        "投送"
+      ],
+      "force_include": true,
+      "server": "国服"
+    },
+    "BV1dP411H7uW": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "泰坦",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV14kmxBiEnc": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "风云人物",
+        "玩家整活"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1rE411X7jV": {
+      "platform": "端游",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "老李",
+        "语音名场面"
+      ],
+      "force_include": true,
+      "server": "欧服"
+    },
+    "BV14E411P7cy": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "tags": [
+        "国服",
+        "馒头",
+        "语音二创"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "国服"
+    },
+    "BV1TW41197on": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "start_time": "02:37",
+      "tags": [
+        "欧服",
+        "南华上将",
+        "玻色"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "欧服"
+    },
+    "BV1zu6eYKEnY": {
+      "platform": "端游",
+      "category": "整活名场面",
+      "start_time": "02:20",
+      "tags": [
+        "泰坦",
+        "手滑",
+        "投送"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "server": "国服"
+    },
+    "BV19t411H7gK": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "force_include": true,
+      "summary": "从零视角聊清楚 EVE 为什么常被称作最硬核的太空沙盒。没玩过也能通过这期五分钟短片，快速看懂它的星系经济、舰船损耗机制和玩家主导的联盟对抗，适合当入坑前的第一支科普导览。",
+      "tags": [
+        "硬核科普",
+        "入坑导览",
+        "出圈视频"
+      ]
+    },
+    "BV1Xp4y1S7Gr": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "force_include": true,
+      "summary": "圈外大 UP 主以轻松吐槽的视角体验 EVE 新手起航，把初进新伊甸的迷茫、星际跃迁的震撼和老玩家热心带新的反差感拍得很有节目效果，很适合没接触过 EVE 的观众当成趣味初体验来看。",
+      "tags": [
+        "国服",
+        "新人体验",
+        "趣味安利"
+      ]
+    },
+    "BV1TZ4y1H7qh": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "force_include": true,
+      "summary": "把 EVE 里的护卫舰、战列舰一路放到泰坦级巨舰，与现实城市建筑和地标做一比一尺度对比。即使从未进过游戏，也能直观感受到十几公里长的超级旗舰带来的巨物压迫感与科幻魅力。",
+      "tags": [
+        "舰船尺度",
+        "巨物对比",
+        "科幻科普"
+      ]
+    },
+    "BV1bD4y1D761": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "force_include": true,
+      "summary": "系统梳理 EVE 门户崩塌、新伊甸纪元开启与四大帝国崛起的背景设定。片中交代了艾玛、盖伦特、加达里、米玛塔尔的恩怨脉络，适合想在看会战故事前先补齐世界观底色的观众。",
+      "tags": [
+        "世界观",
+        "四大帝国",
+        "背景科普"
+      ]
+    },
+    "BV1Vt411b72J": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "force_include": true,
+      "summary": "STN 工作室用标志性的幽默节奏带观众认识 EVE 这款传奇网游，从高自由度沙盒规则讲到玩家间的爱恨情仇与经典大事件。信息密度和娱乐性兼顾，适合圈外人轻松围观新伊甸生态。",
+      "tags": [
+        "STN",
+        "游戏评测",
+        "出圈安利"
+      ]
+    },
+    "BV1bK411N7N5": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "force_include": true,
+      "summary": "把 EVE 玩家最怕听到的护盾告急、装甲告警、结构受损和爆船警报剪成一分钟魔性起床铃。没玩过游戏可能只觉刺耳，老舰长一听就会条件反射惊醒，是社区流传度极高的整活梗作。",
+      "tags": [
+        "结构警报",
+        "起床铃",
+        "玩家PTSD"
+      ]
+    },
+    "BV1iz4y1o7RT": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "闪电链"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1PD4y1D7PH": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "战后复盘"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1ft411H7kt": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "摩洛克"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1XE411F7DH": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "智能语音"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV16x411Y7ba": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "大航"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV11W411v7NS": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "科普攻略",
+      "tags": [
+        "欧服",
+        "FRT",
+        "N老板",
+        "人物访谈"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV19s411e7yc": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "会战史话",
+      "tags": [
+        "国服",
+        "星城",
+        "历史纪念"
+      ],
+      "force_include": true
+    },
+    "BV1Mt411Z7w8": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "会战史话",
+      "tags": [
+        "泰坦",
+        "电磁长枪",
+        "末日武器"
+      ],
+      "force_include": true
+    },
+    "BV1Fp411o7Jv": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "C-L会战",
+        "超旗战",
+        "全程录播"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV12T4y1m7m8": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "AOM",
+        "联盟会议",
+        "历史录音"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1kq4y1y7Py": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "高燃语音",
+      "tags": [
+        "欧服",
+        "RR联盟",
+        "联盟会议",
+        "历史录音"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV19u411U7Km": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "AOM",
+        "RR",
+        "蜜蜂"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1Fw411f7nP": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "科莫多",
+        "势力泰坦",
+        "FRT"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1d44y1Y7Xe": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "科普攻略",
+      "tags": [
+        "欧服",
+        "间谍",
+        "偷星城",
+        "洗机库"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV16z4y1U7xg": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "结构警报",
+        "玩家整活",
+        "PTSD"
+      ],
+      "force_include": true
+    },
+    "BV1vy4y1q7fZ": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "夜神",
+        "超航",
+        "绝径"
+      ],
+      "force_include": true
+    },
+    "BV18r4y1w759": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "国服",
+        "谐星堂",
+        "填词翻唱",
+        "超旗"
+      ],
+      "force_include": true
+    },
+    "BV1Ps411Z7ZV": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "国服",
+        "PIBC",
+        "馒头",
+        "远古整活"
+      ],
+      "force_include": true
+    },
+    "BV1r7411d7Qu": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "货舰",
+        "投送",
+        "转场"
+      ],
+      "force_include": true
+    },
+    "BV15f4y1a7Vr": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "title": "[EVE]酒后断片把千星仇恨级停出去了，路人轮番围观",
+      "short_title": "酒后断片把千星仇恨级停出去了，路人轮番围观",
+      "tags": [
+        "欧服",
+        "仇恨级",
+        "酒后操作",
+        "玩家整活"
+      ],
+      "force_include": true
+    },
+    "BV1Ht411u72m": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "洛基",
+        "填词翻唱",
+        "新伊甸名曲"
+      ],
+      "force_include": true
+    },
+    "BV1b4411W7Wx": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "万王宝座级",
+        "425炮",
+        "整活"
+      ],
+      "force_include": true
+    },
+    "BV1j4411z75B": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "新伊甸名曲",
+        "爆船指南",
+        "双语歌词"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1Zs411f7sb": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "洛天依",
+        "新伊甸名曲",
+        "2013老物"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1cx411F7Xk": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "start_time": "01:28",
+      "tags": [
+        "泰坦手滑",
+        "2012老物",
+        "跳桥"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1vb411y77T": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "tags": [
+        "机核",
+        "电台",
+        "深度解析",
+        "高门槛"
+      ],
+      "force_include": true
+    },
+    "BV1qt4y1C7K7": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "其他",
+      "tags": [
+        "3D动画",
+        "粉丝自制",
+        "收割"
+      ],
+      "force_include": true
+    },
+    "BV1Kt41117fe": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "其他",
+      "tags": [
+        "超级航母",
+        "爆炸特效",
+        "视觉欣赏"
+      ],
+      "force_include": true
+    },
+    "BV1ix411E78o": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "其他",
+      "tags": [
+        "国服",
+        "玩家纪念",
+        "点亮诱导",
+        "人文"
+      ],
+      "force_include": true
+    },
+    "BV1Ks411q7D4": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "科普攻略",
+      "tags": [
+        "国服",
+        "吉他市场",
+        "制造商业",
+        "图灵矩阵"
+      ],
+      "force_include": true
+    },
+    "BV13C4y1a7xu": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "科普攻略",
+      "tags": [
+        "国服",
+        "星际景点",
+        "历史纪念碑"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1qW411G7b9": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "其他",
+      "tags": [
+        "交响音乐会",
+        "十周年",
+        "官方原声"
+      ],
+      "force_include": true,
+      "pick_exception": true
     }
   }
 }

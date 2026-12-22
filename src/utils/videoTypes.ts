@@ -23,6 +23,9 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1Je4y1d7WV: '泰坦把自己投出去了',
   BV1Qy411a7yP: '泰坦把自己投出去了',
   BV1aD421H7Ac: '泰坦把自己投出去了',
+  BV1DkVjexErD: '泰坦把自己投出去了',
+  BV1zu6eYKEnY: '泰坦把自己投出去了',
+  BV1cx411F7Xk: '泰坦把自己投出去了',
 
   // 长枪高手
   BV1EZ421t7Lb: '长枪高手',
@@ -32,6 +35,8 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1Qp51zNEgw: '长枪高手',
   BV1RcU7zLEHL: '长枪高手',
   BV1KAse6iEcy: ['长枪高手', '玩家整活'],
+  BV16G411j7gz: '长枪高手',
+  BV1Mt411Z7w8: '长枪高手',
 
   // 玻色高手
   BV1rb411S7uz: ['玻色高手', '玩家整活'],
@@ -41,6 +46,7 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1hVT26vEzD: '玻色高手',
   BV1gW41137bP: '玻色高手',
   BV1NtMa6XEkB: ['玻色高手', '玩家整活'],
+  BV1TW41197on: ['玻色高手', '玩家整活'],
 
   // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」，BV1rK4y1H7iN 同时归入「新伊甸名曲」）
   BV1SE411R73i: 'N老板名场面',
@@ -50,6 +56,12 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1rK4y1H7iN: ['新伊甸名曲', 'N老板名场面'],
   BV1SwdLBaEtA: 'N老板名场面',
   BV1vBBFYhE41: 'N老板名场面',
+  BV1iz4y1o7RT: 'N老板名场面',
+  BV1PD4y1D7PH: 'N老板名场面',
+  BV1ft411H7kt: 'N老板名场面',
+  BV1XE411F7DH: ['N老板名场面', '玩家整活'],
+  BV16x411Y7ba: ['N老板名场面', '玩家整活'],
+  BV11W411v7NS: ['N老板名场面', '深度解析'],
 
   // 新伊甸名曲
   BV1Yx411P783: '新伊甸名曲',
@@ -61,6 +73,11 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV18C41157kw: '新伊甸名曲',
   BV1gR4y147uz: '新伊甸名曲',
   BV1VW411S7zt: '新伊甸名曲',
+  BV18r4y1w759: '新伊甸名曲',
+  BV1Ht411u72m: '新伊甸名曲',
+  BV1j4411z75B: '新伊甸名曲',
+  BV1Zs411f7sb: '新伊甸名曲',
+  BV1qW411G7b9: '新伊甸名曲',
 
   // 游戏运营
   BV1Gs411w7r3: '游戏运营',
@@ -92,6 +109,10 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1cw4m1U7qg: '深度解析',
   BV1UikqYwE1z: '深度解析',
   BV1dj411q75v: '深度解析',
+  BV1d44y1Y7Xe: '深度解析',
+  BV1vb411y77T: '深度解析',
+  BV1Ks411q7D4: '深度解析',
+  BV13C4y1a7xu: '深度解析',
 
   // 会战精选
   BV1bs411o7Wo: '会战精选',
@@ -102,6 +123,8 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1kx411A7Qr: '语音精选',
   BV1nC4y1S7v5: '语音精选',
   BV1sm411B72H: '语音精选',
+  BV12T4y1m7m8: '语音精选',
+  BV1kq4y1y7Py: '语音精选',
 
   // 玩家整活
   BV1hpbp6oEkf: '玩家整活',
@@ -116,6 +139,9 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1Vx411N7xi: '其他',
   BV1tZHW6TEbS: '其他',
   BV1KA411r7Ka: '其他',
+  BV1qt4y1C7K7: '其他',
+  BV1Kt41117fe: '其他',
+  BV1ix411E78o: '其他',
 }
 
 export function getVideoTypes(work: Pick<RankedWork, 'bvid' | 'author' | 'category' | 'title' | 'tags'>): string[] {

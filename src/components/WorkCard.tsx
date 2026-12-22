@@ -12,6 +12,69 @@ import { formatCompact, formatDuration, formatNumber } from '../utils/format'
 import { getVideoTypes } from '../utils/videoTypes'
 import { VideoThumbnail } from './VideoThumbnail'
 
+interface GridTitleProps {
+  id: string
+  title: string
+  href: string
+  aid: number
+  isDenseGrid: boolean
+}
+
+function GridTitle({ id, title, href, aid, isDenseGrid }: GridTitleProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [overflowing, setOverflowing] = useState(false)
+
+  useEffect(() => {
+    const heading = headingRef.current
+    if (!heading || expanded) return
+
+    const measure = () => setOverflowing(heading.scrollHeight > heading.clientHeight + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(heading)
+    return () => observer.disconnect()
+  }, [expanded, title])
+
+  return (
+    <div>
+      <h3
+        ref={headingRef}
+        id={id}
+        className={`font-bold text-slate-900 dark:text-slate-100 leading-snug break-words ${
+          expanded ? '' : 'line-clamp-2'
+        } ${
+          isDenseGrid
+            ? 'text-xs sm:text-sm min-h-[2.15rem] sm:min-h-[2.45rem]'
+            : 'text-xs sm:text-[15px] min-h-[2.15rem] sm:min-h-[2.6rem]'
+        }`}
+      >
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => openBilibiliVideo(event, aid)}
+          className="hover:text-sky-600 dark:hover:text-sky-400 hover:underline underline-offset-4 transition-colors"
+        >
+          {title}
+        </a>
+      </h3>
+      {(overflowing || expanded) && (
+        <button
+          type="button"
+          aria-controls={id}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+          className="mt-0.5 inline-flex min-h-6 cursor-pointer items-center gap-0.5 text-[11px] font-medium text-sky-700 hover:underline dark:text-sky-300"
+        >
+          {expanded ? '收起标题' : '展开标题'}
+          {expanded ? <ChevronUp aria-hidden="true" className="size-3" /> : <ChevronDown aria-hidden="true" className="size-3" />}
+        </button>
+      )}
+    </div>
+  )
+}
+
 interface GridSummaryProps {
   id: string
   summary: string
@@ -231,23 +294,13 @@ export function WorkCard({
         {/* Card Body */}
         <div className={isDenseGrid ? 'p-2.5 sm:p-3 flex-1 flex flex-col min-w-0' : 'p-2.5 sm:p-3.5 flex-1 flex flex-col min-w-0'}>
           {/* Title */}
-          <h3
-            className={`font-bold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2 break-words ${
-              isDenseGrid
-                ? 'text-xs sm:text-sm min-h-[2.15rem] sm:min-h-[2.45rem]'
-                : 'text-xs sm:text-[15px] min-h-[2.15rem] sm:min-h-[2.6rem]'
-            }`}
-          >
-            <a
-              href={work.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => openBilibiliVideo(event, work.aid)}
-              className="hover:text-sky-600 dark:hover:text-sky-400 hover:underline underline-offset-4 transition-colors"
-            >
-              {work.title}
-            </a>
-          </h3>
+          <GridTitle
+            id={`work-title-${work.bvid}`}
+            title={work.title}
+            href={work.source_url}
+            aid={work.aid}
+            isDenseGrid={isDenseGrid}
+          />
 
           {/* Author & Category */}
           <div className="mt-1.5 flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 min-w-0">

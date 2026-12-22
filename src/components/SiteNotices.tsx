@@ -103,6 +103,7 @@ export function SiteNotices({ githubUrl }: SiteNoticesProps) {
       <SiteDialog
         ref={noticeDialog}
         title={NOTICE_TITLE}
+        maxWidthClass="max-w-lg lg:max-w-4xl"
         icon={<ScrollText aria-hidden="true" className="size-5 shrink-0 text-sky-600 dark:text-sky-400" />}
       >
         <div className="px-4 py-5 sm:px-5">

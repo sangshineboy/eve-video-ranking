@@ -46,6 +46,8 @@ export const WELCOME_NOTICE_POINTS: WelcomeNoticePoint[] = [
 
 export interface NoticeSectionItem {
   heading?: string
+  english?: string
+  termsUrl?: string
   text: string
 }
 
@@ -92,6 +94,12 @@ export const FULL_NOTICE_SECTIONS: NoticeSection[] = [
       {
         heading: '非官方声明',
         text: '本站为独立的个人非经营性学习记录网站，与任何游戏开发商、发行商、版权方或相关官方机构均无关联，亦未受其赞助或背书。本站提及的所有商标、标识、名称及素材，其合法权利均归各自所有者所有。',
+      },
+      {
+        heading: 'EVE Online 知识产权声明',
+        text: 'EVE Online 及相关商标归 Fenris Creations（原 CCP Games）所有。本站由玩家独立维护，与官方无隶属关系，亦未获得官方背书。以下声明适用于本站依据官方内容创作条款使用的 EVE Online 素材。',
+        english: 'This material is used with limited permission of CCP Games. No official affiliation or endorsement by CCP Games is stated or implied.',
+        termsUrl: 'https://support.eveonline.com/hc/en-us/articles/8563917741084-EVE-Online-Content-Creation-Terms-of-Use',
       },
       {
         heading: '外链与索引说明',

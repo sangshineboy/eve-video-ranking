@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react'
 
-const WEB_FALLBACK_DELAY_MS = 1200
+const WEB_FALLBACK_DELAY_MS = 2500
 let cancelPendingFallback: (() => void) | undefined
 
 export interface BilibiliFallbackPayload {
@@ -68,12 +68,18 @@ function openBilibiliApp(event: MouseEvent<Element>, appPath: string, webUrl: st
     window.clearTimeout(timer)
     document.removeEventListener('visibilitychange', onVisibilityChange)
     window.removeEventListener('pagehide', cancel)
+    window.removeEventListener('focus', checkFallback)
     cancelPendingFallback = undefined
   }
   const onVisibilityChange = () => {
     if (document.hidden) cancel()
   }
-  const timer = window.setTimeout(() => {
+  const checkFallback = () => {
+    // 系统确认框可能只让页面失焦，等用户返回后再判断是否需要提示。
+    if (!document.hidden && !document.hasFocus()) {
+      window.addEventListener('focus', checkFallback)
+      return
+    }
     cancel()
     if (!document.hidden) {
       if (fallbackListener) {
@@ -82,7 +88,8 @@ function openBilibiliApp(event: MouseEvent<Element>, appPath: string, webUrl: st
         window.location.assign(webUrl)
       }
     }
-  }, WEB_FALLBACK_DELAY_MS)
+  }
+  const timer = window.setTimeout(checkFallback, WEB_FALLBACK_DELAY_MS)
 
   cancelPendingFallback = cancel
   document.addEventListener('visibilitychange', onVisibilityChange)

@@ -53,6 +53,12 @@ export function FullNoticeSections() {
                 <strong className="font-semibold text-slate-900 dark:text-slate-100">{item.heading}：</strong>
               )}
               {item.text}
+              {item.termsUrl && (
+                <>
+                  <br /><span lang="en">{item.english}</span>
+                  <br /><a className="underline" href={item.termsUrl} target="_blank" rel="noopener noreferrer">EVE Online 内容创作条款 ↗</a>
+                </>
+              )}
             </li>
           ))}
         </ol>
@@ -90,7 +96,7 @@ export function WelcomeNoticeModal({ open, onAccept }: WelcomeNoticeModalProps) 
       data-site-dialog
       aria-labelledby={titleId}
       onCancel={(event) => event.preventDefault()}
-      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden border border-slate-300 bg-white p-0 text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100"
+      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-2xl lg:max-w-4xl overflow-hidden border border-slate-300 bg-white p-0 text-left text-slate-900 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-xs dark:border-sky-400/30 dark:bg-[#0d1526] dark:text-slate-100"
     >
       <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col">
         <header className="flex shrink-0 items-center gap-2.5 border-b border-slate-200 px-4 py-3 sm:px-5 dark:border-slate-800">

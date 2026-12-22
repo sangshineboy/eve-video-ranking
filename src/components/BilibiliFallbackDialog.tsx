@@ -39,12 +39,22 @@ export function BilibiliFallbackDialog() {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
-    return subscribeBilibiliFallback((payload) => {
+    const unsubscribe = subscribeBilibiliFallback((payload) => {
       setUrl(payload.url)
       setCopyStatus('idle')
       const dialog = dialogRef.current
       if (dialog && !dialog.open) dialog.showModal()
     })
+    const onVisibilityChange = () => {
+      if (document.hidden && dialogRef.current?.open) {
+        dialogRef.current.close()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      unsubscribe()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
   }, [])
 
   const handleCopy = async () => {

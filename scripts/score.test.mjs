@@ -13,7 +13,16 @@ import {
   classifyCategory,
 } from './score.mjs'
 import { writeXlsx } from './xlsx-writer.mjs'
-import { buildSourceUrl, parseStartTimeSeconds } from './build-data.mjs'
+import { buildSourceUrl, latestObservation, parseStartTimeSeconds } from './build-data.mjs'
+
+test('优先采用作品实际采集时间，按时区比较，缺失时回退到快照时间', () => {
+  const snapshot = '2026-12-13T00:00:00+08:00'
+  const latest = '2026-12-22T13:00:00Z'
+  assert.equal(latestObservation([
+    { observed_at: latest }, { observed_at: '2026-12-22T20:00:00+08:00' }, {},
+  ], snapshot), latest)
+  assert.equal(latestObservation([{ observed_at: 'invalid' }], snapshot), snapshot)
+})
 
 test('roundHalfUp 遵守十进制四舍五入', () => {
   assert.equal(roundHalfUp(1.005, 2), 1.01)

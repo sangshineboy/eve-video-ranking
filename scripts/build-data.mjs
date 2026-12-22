@@ -182,6 +182,16 @@ export function buildSourceUrl(rawUrl, bvid, note) {
   }
 }
 
+export function latestObservation(works, fallback) {
+  let latest
+  for (const { observed_at: time } of works) {
+    if (Number.isFinite(Date.parse(time)) && (!latest || Date.parse(time) > Date.parse(latest))) {
+      latest = time
+    }
+  }
+  return latest || fallback
+}
+
 function processIssue(issueDef, editorial, siteConfig) {
   const currPath = path.resolve(ROOT, issueDef.snapshot)
   const currSnap = readJson(currPath)
@@ -270,14 +280,12 @@ function processIssue(issueDef, editorial, siteConfig) {
       throw new Error(`视频 ${work.bvid} 的公开导览需为 50 至 150 字（当前 ${length} 字）`)
     }
   }
-  const observedTimes = ranked.map((w) => w.observed_at).filter(Boolean).sort()
-  const observedAt = currSnap.observed_at || observedTimes[observedTimes.length - 1] || beijingIso()
-  const pickTimes = [...ranked, ...extras]
-    .filter((w) => Boolean(picks[w.bvid]))
-    .map((w) => w.observed_at)
-    .filter(Boolean)
-    .sort()
-  const picksUpdatedAt = pickTimes[pickTimes.length - 1] || observedAt
+  const snapshotTime = currSnap.observed_at || beijingIso()
+  const observedAt = latestObservation(ranked, snapshotTime)
+  const picksUpdatedAt = latestObservation(
+    [...ranked, ...extras].filter((w) => Boolean(picks[w.bvid])),
+    snapshotTime,
+  )
 
   const toCard = (w) => ({
     rank: w.rank,
@@ -296,7 +304,7 @@ function processIssue(issueDef, editorial, siteConfig) {
     source_url: w.source_url || `https://www.bilibili.com/video/${w.bvid}/`,
     published_at: w.published_at || '',
     published_date: w.published_date || (w.published_at || '').slice(0, 10),
-    observed_at: w.observed_at || observedAt,
+    observed_at: w.observed_at || snapshotTime,
     duration: Number(w.duration || 0),
     part_count: Number(w.partCount ?? w.part_count ?? 1),
     web_cover_url: w.web_cover_url,
