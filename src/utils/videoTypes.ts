@@ -78,6 +78,7 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1j4411z75B: '新伊甸名曲',
   BV1Zs411f7sb: '新伊甸名曲',
   BV1qW411G7b9: '新伊甸名曲',
+  BV1pe411V79z: '新伊甸名曲',
 
   // 游戏运营
   BV1Gs411w7r3: '游戏运营',
