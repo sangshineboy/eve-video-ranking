@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-23T07:49:50.033+08:00",
+  "built_at": "2026-12-23T08:05:31.730+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -75,7 +75,7 @@
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
       "observed_at": "2026-12-22T20:06:23.000+08:00",
-      "picks_updated_at": "2026-12-22T20:06:23.000+08:00",
+      "picks_updated_at": "2026-12-23T08:05:05.225+08:00",
       "deck": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与 10 万+ 播放热门榜，支持按分类、服区与年份多维检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl 欧服华人系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
@@ -86,7 +86,7 @@
         "authors": 90,
         "total_views": 69943691,
         "excluded_noise": 10,
-        "excluded_low_views": 196,
+        "excluded_low_views": 201,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -1887,6 +1887,53 @@
             "coinTerm": 20.4,
             "favoriteTerm": 3.69,
             "rawScore": 28756.85
+          }
+        },
+        {
+          "rank": 0,
+          "score": 28225,
+          "bvid": "BV1t14y1M7qo",
+          "aid": 777949776,
+          "title": "【EVE】这大概是全网第一曲8Bit的月之暗面",
+          "short_title": "【EVE】这大概是全网第一曲8Bit的月之暗面",
+          "author": "翔鹤很凶很凶的",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "用 8Bit 风格改编 EVE 经典配乐《Below The Asteroids》。",
+          "tags": [
+            "8Bit",
+            "月之暗面",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1t14y1M7qo/",
+          "published_at": "2023-01-16T14:42:07.000+08:00",
+          "published_date": "2023-01-16",
+          "observed_at": "2026-12-23T08:05:05.225+08:00",
+          "duration": 250,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/a6cb9232255a713e3e7e48151dba13b82a6bcd4f.jpg",
+          "metrics": {
+            "view": 39540,
+            "reply": 235,
+            "danmaku": 245,
+            "favorite": 1136,
+            "coin": 1190,
+            "like": 2372,
+            "share": 263
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.55,
+            "C": 0.1,
+            "D": 0.582,
+            "viewTerm": 39540,
+            "replyTerm": 6462.5,
+            "coinTerm": 2380,
+            "favoriteTerm": 113.6,
+            "rawScore": 28224.73
           }
         },
         {
@@ -4076,6 +4123,54 @@
         },
         {
           "rank": 0,
+          "score": 15401,
+          "bvid": "BV17K421i7ZS",
+          "aid": 1702047847,
+          "title": "【EVE】岁 月 成 碑 //Cover——献给PIBC的挽歌&49十周年纪念",
+          "short_title": "【EVE】岁 月 成 碑 //Cover——献给PIB…",
+          "author": "xxy1333",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "《岁月成碑》翻唱，献给 PIBC 的挽歌与 49 会战十周年纪念。",
+          "tags": [
+            "PIBC",
+            "49会战",
+            "翻唱",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV17K421i7ZS/",
+          "published_at": "2024-03-26T01:06:56.000+08:00",
+          "published_date": "2024-03-26",
+          "observed_at": "2026-12-23T08:05:05.225+08:00",
+          "duration": 242,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/60b3518a2a048dc819b4a6779ae71118b390e967.jpg",
+          "metrics": {
+            "view": 20067,
+            "reply": 238,
+            "danmaku": 32,
+            "favorite": 469,
+            "coin": 544,
+            "like": 725,
+            "share": 249
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.4,
+            "C": 0.21,
+            "D": 0.566,
+            "viewTerm": 20067,
+            "replyTerm": 4760,
+            "coinTerm": 2284.8,
+            "favoriteTerm": 98.49,
+            "rawScore": 15401.02
+          }
+        },
+        {
+          "rank": 0,
           "score": 15222,
           "bvid": "BV15f4y1a7Vr",
           "aid": 290929921,
@@ -4448,6 +4543,53 @@
             "coinTerm": 363.6,
             "favoriteTerm": 37.8,
             "rawScore": 14079.87
+          }
+        },
+        {
+          "rank": 0,
+          "score": 13734,
+          "bvid": "BV13p4y1H7kW",
+          "aid": 971877678,
+          "title": "【EVE欧服】《骑蜂了》MV——女声版(歌手:冷冷)",
+          "short_title": "【EVE欧服】《骑蜂了》MV——女声版(歌手:冷冷)",
+          "author": "天天天一一YI",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "《骑蜂了》女声版 MV，冷冷演唱，N 老板指挥艺术主题曲的另一种演绎。",
+          "tags": [
+            "欧服",
+            "骑蜂了",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV13p4y1H7kW/",
+          "published_at": "2021-03-03T10:52:15.000+08:00",
+          "published_date": "2021-03-03",
+          "observed_at": "2026-12-23T08:05:05.225+08:00",
+          "duration": 320,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/9bfebd6c85d9399b13d56d4e75eeda483bcc9c53.jpg",
+          "metrics": {
+            "view": 19985,
+            "reply": 137,
+            "danmaku": 74,
+            "favorite": 520,
+            "coin": 721,
+            "like": 752,
+            "share": 410
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.52,
+            "C": 0.12,
+            "D": 0.542,
+            "viewTerm": 19985,
+            "replyTerm": 3562,
+            "coinTerm": 1730.4,
+            "favoriteTerm": 62.4,
+            "rawScore": 13734.17
           }
         },
         {
@@ -5861,6 +6003,53 @@
         },
         {
           "rank": 0,
+          "score": 7531,
+          "bvid": "BV1B44y1g7i9",
+          "aid": 981034557,
+          "title": "【EVE】杀死那个加达里人",
+          "short_title": "【EVE】杀死那个加达里人",
+          "author": "翔鹤很凶很凶的",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "改编自《杀死那个石家庄人》，唱的是加达里玩家的太空心路。",
+          "tags": [
+            "加达里",
+            "翻唱",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1B44y1g7i9/",
+          "published_at": "2022-04-29T20:19:25.000+08:00",
+          "published_date": "2022-04-29",
+          "observed_at": "2026-12-23T08:05:05.225+08:00",
+          "duration": 352,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/26c53287b05ec0eeef7d766a5dd3fcd1041f2f5e.jpg",
+          "metrics": {
+            "view": 10157,
+            "reply": 130,
+            "danmaku": 39,
+            "favorite": 151,
+            "coin": 272,
+            "like": 556,
+            "share": 64
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.3,
+            "C": 0.24,
+            "D": 0.56,
+            "viewTerm": 10157,
+            "replyTerm": 1950,
+            "coinTerm": 1305.6,
+            "favoriteTerm": 36.24,
+            "rawScore": 7531.35
+          }
+        },
+        {
+          "rank": 0,
           "score": 7297,
           "bvid": "BV1P541117yS",
           "aid": 454263269,
@@ -5952,6 +6141,53 @@
             "coinTerm": 124.8,
             "favoriteTerm": 5.04,
             "rawScore": 6748.88
+          }
+        },
+        {
+          "rank": 0,
+          "score": 6521,
+          "bvid": "BV1vK4y1c7YG",
+          "aid": 873528615,
+          "title": "【EVE】后勤很忙 - 华人联盟十周年应援曲",
+          "short_title": "【EVE】后勤很忙 - 华人联盟十周年应援曲",
+          "author": "翔鹤很凶很凶的",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "华人联盟十周年应援曲，把后勤玩家的忙碌日常唱成歌。",
+          "tags": [
+            "华人联盟",
+            "应援曲",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1vK4y1c7YG/",
+          "published_at": "2023-09-18T21:28:16.000+08:00",
+          "published_date": "2023-09-18",
+          "observed_at": "2026-12-23T08:05:05.225+08:00",
+          "duration": 164,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/1f4991088d213adeb9e79bed651aa879343d06ab.jpg",
+          "metrics": {
+            "view": 8926,
+            "reply": 101,
+            "danmaku": 5,
+            "favorite": 172,
+            "coin": 413,
+            "like": 628,
+            "share": 81
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.42,
+            "C": 0.18,
+            "D": 0.519,
+            "viewTerm": 8926,
+            "replyTerm": 2121,
+            "coinTerm": 1486.8,
+            "favoriteTerm": 30.96,
+            "rawScore": 6521.11
           }
         },
         {

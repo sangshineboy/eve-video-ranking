@@ -4122,6 +4122,65 @@
       ],
       "force_include": true,
       "pick_exception": true
+    },
+    "BV1vK4y1c7YG": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "华人联盟",
+        "应援曲",
+        "新伊甸名曲"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1B44y1g7i9": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "加达里",
+        "翻唱",
+        "新伊甸名曲"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV13p4y1H7kW": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "骑蜂了",
+        "新伊甸名曲"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV17K421i7ZS": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "PIBC",
+        "49会战",
+        "翻唱",
+        "新伊甸名曲"
+      ],
+      "force_include": true
+    },
+    "BV1t14y1M7qo": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "8Bit",
+        "月之暗面",
+        "新伊甸名曲"
+      ],
+      "force_include": true
     }
   }
 }

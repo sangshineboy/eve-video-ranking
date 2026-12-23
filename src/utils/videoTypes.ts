@@ -74,11 +74,15 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1gR4y147uz: '新伊甸名曲',
   BV1VW411S7zt: '新伊甸名曲',
   BV18r4y1w759: '新伊甸名曲',
-  BV1Ht411u72m: '新伊甸名曲',
   BV1j4411z75B: '新伊甸名曲',
   BV1Zs411f7sb: '新伊甸名曲',
   BV1qW411G7b9: '新伊甸名曲',
   BV1pe411V79z: '新伊甸名曲',
+  BV1vK4y1c7YG: '新伊甸名曲',
+  BV1B44y1g7i9: '新伊甸名曲',
+  BV13p4y1H7kW: '新伊甸名曲',
+  BV17K421i7ZS: '新伊甸名曲',
+  BV1t14y1M7qo: '新伊甸名曲',
 
   // 游戏运营
   BV1Gs411w7r3: '游戏运营',
@@ -133,6 +137,7 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1wb411P76h: '玩家整活',
   BV1kL411T7BU: '玩家整活',
   BV1jt9yBHEMR: '玩家整活',
+  BV1Ht411u72m: '玩家整活',
 
   // 其他
   BV1yK4y1o726: '其他',
