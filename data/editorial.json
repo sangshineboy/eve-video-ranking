@@ -4522,6 +4522,45 @@
         "深度解析"
       ],
       "force_include": true
+    },
+    "BV1YM411q7B4": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "炸弹仙人",
+        "收割"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1YhPXeTE8u": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "炸弹仙人",
+        "收割"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1TqjUzgEhb": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "start_time": "01:00",
+      "tags": [
+        "欧服",
+        "FRT",
+        "INIT",
+        "炸弹仙人",
+        "原声语音"
+      ],
+      "force_include": true,
+      "pick_exception": true
     }
   }
 }
