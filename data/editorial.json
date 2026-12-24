@@ -4032,7 +4032,7 @@
       "platform": "端游",
       "server": "通用",
       "category": "整活名场面",
-      "start_time": "01:28",
+      "start_time": "01:31",
       "tags": [
         "泰坦手滑",
         "2012老物",
@@ -4072,18 +4072,6 @@
         "超级航母",
         "爆炸特效",
         "视觉欣赏"
-      ],
-      "force_include": true
-    },
-    "BV1ix411E78o": {
-      "platform": "端游",
-      "server": "国服",
-      "category": "其他",
-      "tags": [
-        "国服",
-        "玩家纪念",
-        "点亮诱导",
-        "人文"
       ],
       "force_include": true
     },
@@ -4267,6 +4255,272 @@
       ],
       "force_include": true,
       "pick_exception": true
+    },
+    "BV1PW411n7AZ": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "隐轰投弹",
+        "炸弹仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:21"
+    },
+    "BV1w4411U7Rv": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "蜜蜂",
+        "立体炸弹",
+        "总览消失术"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:51"
+    },
+    "BV1b2UPB7EDF": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "炸弹仙人",
+        "收割"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1DW411y7Wy": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "炸弹小航",
+        "隐轰队",
+        "反杀"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:40"
+    },
+    "BV1RZtDzXEW6": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "管道炸弹",
+        "猛鲑队",
+        "炸弹仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:40"
+    },
+    "BV1Eg411h7MM": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "炸弹",
+        "唤风",
+        "舰队配合"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:56"
+    },
+    "BV1fa411c7bj": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "隐轰投弹",
+        "以少胜多",
+        "炸弹仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:18"
+    },
+    "BV1jm411o72n": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "炸弹仙人",
+        "整活"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:10"
+    },
+    "BV1f44y1M7JR": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "会战史话",
+      "tags": [
+        "欧服",
+        "隐轰投弹",
+        "唤风电弧",
+        "净化级"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:20"
+    },
+    "BV1BW41147KY": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "官员炸弹",
+        "立体炸弹",
+        "星门伏击"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1UJgv6kEQU": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "炸弹卡车",
+        "炸弹仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:50"
+    },
+    "BV1K1gw62EQJ": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "阿巴宗",
+        "炸弹堵门",
+        "低安"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1XoCozkEvr": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "蜜蜂",
+        "泰坦炸弹",
+        "炸鱼"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "00:35"
+    },
+    "BV1iA4y1Q7Zz": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "科普攻略",
+      "tags": [
+        "欧服",
+        "立体炸弹",
+        "跃迁机制",
+        "硬核科普"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV12Ugi6rEiu": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "炸弹仙人",
+        "官方直播",
+        "同步器"
+      ],
+      "force_include": true,
+      "pick_exception": true,
+      "start_time": "04:20",
+      "title": "FC官方直播见证“同步器”炸弹作案现场",
+      "short_title": "FC官方直播见证“同步器”炸弹作案现场"
+    },
+    "BV1nb4y1u76v": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "其他",
+      "tags": [
+        "欧服",
+        "蜜蜂",
+        "星城拔插",
+        "洗机库"
+      ],
+      "force_include": true
+    },
+    "BV1hzUpzREiL": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "tags": [
+        "深度解析",
+        "服务器tick",
+        "秒锁机制",
+        "穿梭机"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV167411b7vJ": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "科普攻略",
+      "tags": [
+        "立体炸弹",
+        "机制实测",
+        "深度解析"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1jJ411y7x9": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "欧服",
+        "无畏炸弹",
+        "千层套路",
+        "炸弹仙人"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1SE411t7BL": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "科普攻略",
+      "tags": [
+        "欧服",
+        "超级航母",
+        "刷流浪者",
+        "深度解析"
+      ],
+      "force_include": true
     }
   }
 }
