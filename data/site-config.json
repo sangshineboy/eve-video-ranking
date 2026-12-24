@@ -26,6 +26,13 @@
       "display_host": "tools.eve梗指南.top",
       "tag": "工具箱",
       "desc": "实用工具导航，汇总常用 EVE 工具与实用网站。"
+    },
+    {
+      "name": "星海漫游笔记 · 贴吧故事集",
+      "url": "https://tieba.xn--eve-0i3e503eduh.top/",
+      "display_host": "tieba.eve梗指南.top",
+      "tag": "贴吧故事集",
+      "desc": "收录 EVE 吧与 EVE 欧服吧经典名帖，按题材分类并提供导读与原帖直达。"
     }
   ],
   "qr": {

@@ -1,13 +1,14 @@
 import { useMemo } from 'react'
-import { Radio } from 'lucide-react'
+import { ExternalLink, PlayCircle, Radio } from 'lucide-react'
 import type { RankingIssue } from '../types/ranking'
 import { formatCompact } from '../utils/format'
 
 interface HeroStageProps {
   issue: RankingIssue
+  guideVideoUrl?: string
 }
 
-export function HeroStage({ issue }: HeroStageProps) {
+export function HeroStage({ issue, guideVideoUrl }: HeroStageProps) {
   const latest = Math.max(Date.parse(issue.observed_at), Date.parse(issue.picks_updated_at || issue.observed_at))
   const updatedDate = new Date(latest).toLocaleDateString('zh-CN', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -81,6 +82,21 @@ export function HeroStage({ issue }: HeroStageProps) {
           <p className="mt-1 text-xs sm:text-[13px] leading-snug text-slate-600 dark:text-slate-300 max-w-2xl">
             {issue.deck}
           </p>
+
+          {guideVideoUrl && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <a
+                href={guideVideoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-700 transition-colors hover:border-sky-500 hover:bg-sky-500/15 dark:border-sky-400/35 dark:bg-sky-400/10 dark:text-sky-300 dark:hover:border-sky-400 dark:hover:bg-sky-400/20"
+              >
+                <PlayCircle aria-hidden="true" className="size-3.5 shrink-0" />
+                <span>本站使用说明（B站视频）</span>
+                <ExternalLink aria-hidden="true" className="size-3 shrink-0 opacity-70" />
+              </a>
+            </div>
+          )}
         </div>
 
         {/* Right Telemetry Overview Grid */}

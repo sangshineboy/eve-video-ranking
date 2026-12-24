@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-24T22:33:33.597+08:00",
+  "built_at": "2026-12-24T22:40:32.562+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -29,6 +29,13 @@
         "display_host": "tools.eve梗指南.top",
         "tag": "工具箱",
         "desc": "实用工具导航，汇总常用 EVE 工具与实用网站。"
+      },
+      {
+        "name": "星海漫游笔记 · 贴吧故事集",
+        "url": "https://tieba.xn--eve-0i3e503eduh.top/",
+        "display_host": "tieba.eve梗指南.top",
+        "tag": "贴吧故事集",
+        "desc": "收录 EVE 吧与 EVE 欧服吧经典名帖，按题材分类并提供导读与原帖直达。"
       }
     ],
     "qr": {

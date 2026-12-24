@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, Github, Info } from 'lucide-react'
+import { CircleHelp, Github, Info, PlayCircle } from 'lucide-react'
 import rawDataset from './data/generated/ranking-data.json'
 import type { NavTab, RankingDataset, ThemeMode } from './types/ranking'
 import { BackToRanking } from './components/BackToRanking'
@@ -162,6 +162,7 @@ export default function App({ page = 'ranking' }: AppProps) {
             onScopeChange={handleScopeChange}
             onOpenRules={openRules}
             onOpenFriendLinks={openFriendLinks}
+            guideVideoUrl={dataset.site.feedback?.video_url?.trim() || undefined}
           />
         )}
 
@@ -202,6 +203,20 @@ export default function App({ page = 'ranking' }: AppProps) {
                 >
                   <Github aria-hidden="true" className="size-3.5 shrink-0" />
                   <span>GitHub 开源仓库</span>
+                </a>
+              </>
+            )}
+            {dataset.site.feedback?.video_url?.trim() && (
+              <>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                <a
+                  href={dataset.site.feedback.video_url.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-sky-500"
+                >
+                  <PlayCircle aria-hidden="true" className="size-3.5 shrink-0" />
+                  <span>使用说明</span>
                 </a>
               </>
             )}

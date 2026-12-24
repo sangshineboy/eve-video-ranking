@@ -147,6 +147,7 @@ interface RankingViewProps {
   onScopeChange: (next: RankingScope) => void
   onOpenRules: () => void
   onOpenFriendLinks: () => void
+  guideVideoUrl?: string
 }
 
 export function RankingView({
@@ -155,6 +156,7 @@ export function RankingView({
   onScopeChange,
   onOpenRules,
   onOpenFriendLinks,
+  guideVideoUrl,
 }: RankingViewProps) {
   const all = scope === 'all'
   const setAll = (nextAll: boolean) => onScopeChange(nextAll ? 'all' : 'picks')
@@ -482,7 +484,7 @@ export function RankingView({
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      <HeroStage issue={issue} />
+      <HeroStage issue={issue} guideVideoUrl={guideVideoUrl} />
 
       {/* Main Ranking + Sidebar */}
       <section id="ranking-main" className="scroll-mt-24">
