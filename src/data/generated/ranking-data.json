@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-24T22:40:32.562+08:00",
+  "built_at": "2026-12-25T06:36:23.995+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -4937,14 +4937,14 @@
           "platform": "端游",
           "server": "通用",
           "category": "整活名场面",
-          "summary": "节奏轻快的 EVE 原创填词曲，唱出隐轰与炸弹洛基的快乐日常。",
+          "summary": "空降18秒，配着轻快进行曲看炸弹洛基收割吃瓜，节奏感拉满。",
           "tags": [
-            "洛基",
-            "填词翻唱",
-            "新伊甸名曲"
+            "炸弹洛基",
+            "立体炸弹",
+            "炸弹仙人"
           ],
           "meme_ref": null,
-          "source_url": "https://www.bilibili.com/video/BV1Ht411u72m/",
+          "source_url": "https://www.bilibili.com/video/BV1Ht411u72m/?t=18",
           "published_at": "2019-08-02T22:59:24.000+08:00",
           "published_date": "2019-08-02",
           "observed_at": "2026-12-22T20:06:23.000+08:00",

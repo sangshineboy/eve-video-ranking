@@ -67,6 +67,7 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV12Ugi6rEiu: '炸弹仙人',
   BV167411b7vJ: ['深度解析', '炸弹仙人'],
   BV1jJ411y7x9: ['炸弹仙人', '玩家整活'],
+  BV1Ht411u72m: '炸弹仙人',
 
   // N老板名场面（BV1eW41137i1 同时归入「泰坦把自己投出去了」，BV1rK4y1H7iN 同时归入「新伊甸名曲」）
   BV1SE411R73i: 'N老板名场面',
@@ -159,7 +160,6 @@ const VIDEO_TYPE_OVERRIDES: Record<string, string | readonly string[]> = {
   BV1wb411P76h: '玩家整活',
   BV1kL411T7BU: '玩家整活',
   BV1jt9yBHEMR: '玩家整活',
-  BV1Ht411u72m: '玩家整活',
 
   // 其他
   BV1yK4y1o726: '其他',
