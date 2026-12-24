@@ -1,6 +1,6 @@
 {
   "schema": "eve-video-ranking/site-data-v1",
-  "built_at": "2026-12-23T08:05:31.730+08:00",
+  "built_at": "2026-12-24T08:08:29.338+08:00",
   "site": {
     "site_name": "星海漫游笔记 · 视频榜",
     "site_en": "新伊甸历史视频精选与导览",
@@ -75,7 +75,7 @@
       "published_at": "2026-12-07T08:00:00+08:00",
       "date": "2026.12.07",
       "observed_at": "2026-12-22T20:06:23.000+08:00",
-      "picks_updated_at": "2026-12-23T08:05:05.225+08:00",
+      "picks_updated_at": "2026-12-24T08:04:24.848+08:00",
       "deck": "收录 B 站 EVE 端游与手游高热历史视频，提供站长手选导览与 10 万+ 播放热门榜，支持按分类、服区与年份多维检索。",
       "intro": "本榜整理 B 站的 EVE 热门视频，涵盖 hitncl 欧服华人系列、欧服和国服会战、指挥语音、玩家整活与手游大事件。作品的计分拆解可查看 P/A/B/C/D 五项修正系数。",
       "stats": {
@@ -86,7 +86,7 @@
         "authors": 90,
         "total_views": 69943691,
         "excluded_noise": 10,
-        "excluded_low_views": 201,
+        "excluded_low_views": 208,
         "skipped_invalid": 0
       },
       "top_authors": [
@@ -970,7 +970,7 @@
           "summary": "盖伦特的标准节目。",
           "tags": [
             "端游",
-            "玩家整活"
+            "新伊甸名曲"
           ],
           "meme_ref": null,
           "source_url": "https://www.bilibili.com/video/BV1Z3411F7Wu/",
@@ -2815,6 +2815,53 @@
             "coinTerm": 196.8,
             "favoriteTerm": 16.92,
             "rawScore": 21296.31
+          }
+        },
+        {
+          "rank": 0,
+          "score": 21242,
+          "bvid": "BV1PW4y1c7md",
+          "aid": 966714865,
+          "title": "【EVE】我们蛋人也要有自己专属的铃声！",
+          "short_title": "【EVE】我们蛋人也要有自己专属的铃声！",
+          "author": "小蜜蜂HappyBee",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "给蛋人准备的专属闹铃。能不能叫醒老玩家，恐怕得看他平时习惯扛到哪一层。",
+          "tags": [
+            "闹铃",
+            "手机铃声",
+            "蛋人"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1PW4y1c7md/",
+          "published_at": "2024-01-24T19:00:14.000+08:00",
+          "published_date": "2024-01-24",
+          "observed_at": "2026-12-24T08:03:23.032+08:00",
+          "duration": 64,
+          "part_count": 2,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/fdf57e9ea65aa406203f8daea7ca3bfb235a3d43.png",
+          "metrics": {
+            "view": 45232,
+            "reply": 212,
+            "danmaku": 81,
+            "favorite": 765,
+            "coin": 243,
+            "like": 1259,
+            "share": 535
+          },
+          "breakdown": {
+            "P": 0.8,
+            "A": 1,
+            "B": 0.3,
+            "C": 0.1,
+            "D": 0.532,
+            "viewTerm": 36185.6,
+            "replyTerm": 3180,
+            "coinTerm": 486,
+            "favoriteTerm": 76.5,
+            "rawScore": 21241.75
           }
         },
         {
@@ -5858,6 +5905,54 @@
         },
         {
           "rank": 0,
+          "score": 8273,
+          "bvid": "BV1nK4y177Ue",
+          "aid": 885510948,
+          "title": "EVE【谐星堂】之黑夜塔《假撕逼勒》全程核能！七年了你们终于能听懂了！",
+          "short_title": "EVE【谐星堂】之黑夜塔《假撕逼勒》全程核能！七年了你…",
+          "author": "EVE雷霆救兵",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "谐星堂拿黑夜塔的老语音做了鬼畜。听过原声的，看看这回能听懂几句。",
+          "tags": [
+            "谐星堂",
+            "黑夜塔",
+            "新伊甸名曲",
+            "语音鬼畜"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1nK4y177Ue/",
+          "published_at": "2020-12-07T09:30:16.000+08:00",
+          "published_date": "2020-12-07",
+          "observed_at": "2026-12-24T08:03:23.032+08:00",
+          "duration": 199,
+          "part_count": 1,
+          "web_cover_url": "https://i0.hdslb.com/bfs/archive/8dfe144f66624a3867b9599afce673364f5cd706.jpg",
+          "metrics": {
+            "view": 11421,
+            "reply": 131,
+            "danmaku": 53,
+            "favorite": 212,
+            "coin": 254,
+            "like": 394,
+            "share": 421
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.33,
+            "C": 0.22,
+            "D": 0.561,
+            "viewTerm": 11421,
+            "replyTerm": 2161.5,
+            "coinTerm": 1117.6,
+            "favoriteTerm": 46.64,
+            "rawScore": 8272.92
+          }
+        },
+        {
+          "rank": 0,
           "score": 7812,
           "bvid": "BV1rK4y1H7iN",
           "aid": 886358080,
@@ -6097,6 +6192,54 @@
         },
         {
           "rank": 0,
+          "score": 6930,
+          "bvid": "BV1dUQYBJE9p",
+          "aid": 116400676996997,
+          "title": "我 (真) 不 是 飙 神",
+          "short_title": "我 (真) 不 是 飙 神",
+          "author": "NoSep",
+          "platform": "端游",
+          "server": "国服",
+          "category": "整活名场面",
+          "summary": "艾沙哈的泰坦飙车现场。被抓住的时候，你会换飙车装跑路，还是留下来接战？",
+          "tags": [
+            "晨曦",
+            "艾沙哈",
+            "泰坦",
+            "飙车"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1dUQYBJE9p/",
+          "published_at": "2026-04-14T10:25:28.000+08:00",
+          "published_date": "2026-04-14",
+          "observed_at": "2026-12-24T08:03:23.032+08:00",
+          "duration": 186,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/0394191337345a4ab05da480fd98171d4d8ad68d.jpg",
+          "metrics": {
+            "view": 14053,
+            "reply": 77,
+            "danmaku": 11,
+            "favorite": 56,
+            "coin": 27,
+            "like": 188,
+            "share": 85
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.08,
+            "C": 0.13,
+            "D": 0.48,
+            "viewTerm": 14053,
+            "replyTerm": 308,
+            "coinTerm": 70.2,
+            "favoriteTerm": 7.28,
+            "rawScore": 6930.47
+          }
+        },
+        {
+          "rank": 0,
           "score": 6749,
           "bvid": "BV1Fw411f7nP",
           "aid": 333604431,
@@ -6141,6 +6284,53 @@
             "coinTerm": 124.8,
             "favoriteTerm": 5.04,
             "rawScore": 6748.88
+          }
+        },
+        {
+          "rank": 0,
+          "score": 6521,
+          "bvid": "BV1M2Yv6eEEv",
+          "aid": 117262455408597,
+          "title": "兄弟因为玩EVE，已经失去了与异性正常交流的能力了",
+          "short_title": "兄弟因为玩EVE，已经失去了与异性正常交流的能力了",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "我去！不早说！",
+          "tags": [
+            "玩家整活",
+            "交友",
+            "共同话题"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1M2Yv6eEEv/",
+          "published_at": "2026-09-13T18:00:00.000+08:00",
+          "published_date": "2026-09-13",
+          "observed_at": "2026-12-24T08:04:24.848+08:00",
+          "duration": 199,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/c57afb722442f364f27852c5a40e14db47fa9922.jpg",
+          "metrics": {
+            "view": 10419,
+            "reply": 105,
+            "danmaku": 84,
+            "favorite": 111,
+            "coin": 28,
+            "like": 295,
+            "share": 271
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.16,
+            "C": 0.24,
+            "D": 0.571,
+            "viewTerm": 10419,
+            "replyTerm": 840,
+            "coinTerm": 134.4,
+            "favoriteTerm": 26.64,
+            "rawScore": 6520.84
           }
         },
         {
@@ -6235,6 +6425,100 @@
             "coinTerm": 108,
             "favoriteTerm": 6.3,
             "rawScore": 6481.45
+          }
+        },
+        {
+          "rank": 0,
+          "score": 6473,
+          "bvid": "BV1KopT6oEsE",
+          "aid": 117398485074201,
+          "title": "⚡军用馒头 世界巡演⚡【AI MV大赛】【AI音乐】",
+          "short_title": "⚡军用馒头 世界巡演⚡【AI MV大赛】【AI音乐】",
+          "author": "EVE曼努尔",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "军用馒头开世界巡演了。听过联盟频道原声的，来看看这版 AI 舞台。",
+          "tags": [
+            "军用馒头",
+            "AI音乐",
+            "新伊甸名曲"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1KopT6oEsE/",
+          "published_at": "2026-10-07T15:39:46.000+08:00",
+          "published_date": "2026-10-07",
+          "observed_at": "2026-12-24T08:04:24.848+08:00",
+          "duration": 112,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/2f61ace6ccd3adcdb111960917ac31bce82485bb.jpg",
+          "metrics": {
+            "view": 7363,
+            "reply": 134,
+            "danmaku": 165,
+            "favorite": 98,
+            "coin": 161,
+            "like": 453,
+            "share": 331
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.23,
+            "C": 0.36,
+            "D": 0.641,
+            "viewTerm": 7363,
+            "replyTerm": 1541,
+            "coinTerm": 1159.2,
+            "favoriteTerm": 35.28,
+            "rawScore": 6473.13
+          }
+        },
+        {
+          "rank": 0,
+          "score": 6387,
+          "bvid": "BV1Acud6pEHu",
+          "aid": 117070725382380,
+          "title": "［EVE］转圈圈是游戏里表达好感的方式…？",
+          "short_title": "［EVE］转圈圈是游戏里表达好感的方式…？",
+          "author": "一只咕咕叫的咕咕",
+          "platform": "端游",
+          "server": "通用",
+          "category": "整活名场面",
+          "summary": "别人转圈圈是示好，蛋人先看一眼总览，自己是不是被上反跳了？",
+          "tags": [
+            "环绕",
+            "跃迁干扰",
+            "转圈圈"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1Acud6pEHu/",
+          "published_at": "2026-08-10T18:29:24.000+08:00",
+          "published_date": "2026-08-10",
+          "observed_at": "2026-12-24T08:03:23.032+08:00",
+          "duration": 24,
+          "part_count": 1,
+          "web_cover_url": "https://i2.hdslb.com/bfs/archive/ade6054f80935ed1eaae605905a98b57fa903e5e.jpg",
+          "metrics": {
+            "view": 8679,
+            "reply": 154,
+            "danmaku": 7,
+            "favorite": 214,
+            "coin": 51,
+            "like": 507,
+            "share": 194
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.28,
+            "C": 0.38,
+            "D": 0.565,
+            "viewTerm": 8679,
+            "replyTerm": 2156,
+            "coinTerm": 387.6,
+            "favoriteTerm": 81.32,
+            "rawScore": 6386.71
           }
         },
         {
@@ -6755,6 +7039,54 @@
             "coinTerm": 117.8,
             "favoriteTerm": 5.32,
             "rawScore": 4704.14
+          }
+        },
+        {
+          "rank": 0,
+          "score": 4516,
+          "bvid": "BV1ohnw6HEAA",
+          "aid": 117471751182478,
+          "title": "EVE 什么视频能让一个20年老玩家惊叫连连！！【EVE欧服】【转载】不是这能跑了啊！！！！你打完泡泡乱动什么啊重拦",
+          "short_title": "EVE 什么视频能让一个20年老玩家惊叫连连！！【EV…",
+          "author": "呆呆跃迁扰断器",
+          "platform": "端游",
+          "server": "欧服",
+          "category": "整活名场面",
+          "summary": "泡泡放完，重拦该不该动？看这段欧服脱困录像，试试你会在哪一刻喊出声。",
+          "tags": [
+            "重拦",
+            "泡泡",
+            "脱困",
+            "第一视角"
+          ],
+          "meme_ref": null,
+          "source_url": "https://www.bilibili.com/video/BV1ohnw6HEAA/",
+          "published_at": "2026-10-20T14:14:40.000+08:00",
+          "published_date": "2026-10-20",
+          "observed_at": "2026-12-24T08:03:23.032+08:00",
+          "duration": 432,
+          "part_count": 1,
+          "web_cover_url": "https://i1.hdslb.com/bfs/archive/80eff10fa6017165cf5e90467e18d14e8d2087e9.jpg",
+          "metrics": {
+            "view": 8190,
+            "reply": 71,
+            "danmaku": 29,
+            "favorite": 55,
+            "coin": 18,
+            "like": 92,
+            "share": 129
+          },
+          "breakdown": {
+            "P": 1,
+            "A": 1,
+            "B": 0.11,
+            "C": 0.21,
+            "D": 0.521,
+            "viewTerm": 8190,
+            "replyTerm": 390.5,
+            "coinTerm": 75.6,
+            "favoriteTerm": 11.55,
+            "rawScore": 4515.85
           }
         },
         {

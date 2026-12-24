@@ -2706,7 +2706,7 @@
       "category": "整活名场面",
       "tags": [
         "端游",
-        "玩家整活"
+        "新伊甸名曲"
       ],
       "force_include": true,
       "server": "通用"
@@ -4181,6 +4181,92 @@
         "新伊甸名曲"
       ],
       "force_include": true
+    },
+    "BV1Acud6pEHu": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "环绕",
+        "跃迁干扰",
+        "转圈圈"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1ohnw6HEAA": {
+      "platform": "端游",
+      "server": "欧服",
+      "category": "整活名场面",
+      "tags": [
+        "重拦",
+        "泡泡",
+        "脱困",
+        "第一视角"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1dUQYBJE9p": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "晨曦",
+        "艾沙哈",
+        "泰坦",
+        "飙车"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1nK4y177Ue": {
+      "platform": "端游",
+      "server": "国服",
+      "category": "整活名场面",
+      "tags": [
+        "谐星堂",
+        "黑夜塔",
+        "新伊甸名曲",
+        "语音鬼畜"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1PW4y1c7md": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "闹铃",
+        "手机铃声",
+        "蛋人"
+      ],
+      "force_include": true
+    },
+    "BV1KopT6oEsE": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "军用馒头",
+        "AI音乐",
+        "新伊甸名曲"
+      ],
+      "force_include": true,
+      "pick_exception": true
+    },
+    "BV1M2Yv6eEEv": {
+      "platform": "端游",
+      "server": "通用",
+      "category": "整活名场面",
+      "tags": [
+        "玩家整活",
+        "交友",
+        "共同话题"
+      ],
+      "force_include": true,
+      "pick_exception": true
     }
   }
 }
